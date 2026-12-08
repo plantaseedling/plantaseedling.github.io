@@ -70,6 +70,12 @@ h2{font:600 clamp(26px,4vw,36px)/1.15 Fraunces,Georgia,serif;margin:0 0 10px;tex
 .note summary{cursor:pointer}
 .note q{display:block;font-style:italic;margin:8px 0}
 .dq{font:600 clamp(21px,3vw,26px)/1.35 Fraunces,Georgia,serif;margin:6px 0 12px}
+.thanks{background:var(--ai2);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:14px 0 0;font-size:17px}
+.thanks b{font:600 20px Fraunces,Georgia,serif}
+.hint a{color:var(--acc)}
+.qr{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:13px;color:var(--mute)}
+.qr svg{flex:none;background:#fff;border-radius:10px;padding:6px}
+@media(max-width:760px),(pointer:coarse){.qr{display:none}}
 .p0{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--hu);border-radius:16px;padding:16px 18px;margin:16px 0}
 .p0 q{display:block;font:600 clamp(20px,3.2vw,26px)/1.3 Fraunces,Georgia,serif;margin:4px 0}
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -97,6 +103,7 @@ footer{padding:36px 0 48px;font-size:14px;color:var(--mute)}
 </header>
 
 <main id="top">
+<div class="thanks" id="thanks" hidden><b data-t="thanksH"></b> <span data-t="thanks"></span></div>
 <div class="hero">
   <div>
     <div class="kick" id="day"></div>
@@ -108,8 +115,9 @@ footer{padding:36px 0 48px;font-size:14px;color:var(--mute)}
     <div class="plant"><svg id="plant" viewBox="0 0 210 210" role="img"></svg></div>
     <div class="price"><b>€2</b><small data-t="one"></small></div>
     <div class="count" id="count"></div>
-    <a class="go" href="https://ko-fi.com/plantaseedling" rel="noopener" data-t="go"></a>
-    <p class="hint" data-t="hint"></p>
+    <a class="go" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go"></a>
+    <p class="hint"><span data-t="hint"></span> <a href="https://ko-fi.com/plantaseedling" rel="noopener" data-t="kofi"></a></p>
+    <div class="qr"><svg viewBox="0 0 450 450" width="132" height="132" role="img" aria-label="QR code"><path transform="scale(10)" class="qrline" stroke="#1f4d2b" d="M2 2.5h7m1 0h2m2 0h3m1 0h1m6 0h1m1 0h1m1 0h2m1 0h3m1 0h7m-41 1h1m5 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h5m1 0h1m3 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h2m2 0h1m3 0h2m1 0h2m2 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m3 0h5m1 0h3m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m7 0h3m2 0h4m1 0h1m3 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h2m3 0h1m1 0h1m2 0h1m4 0h1m1 0h3m1 0h2m1 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m1 0h2m2 0h1m2 0h1m2 0h3m2 0h3m2 0h3m-31 1h3m1 0h1m1 0h2m1 0h1m8 0h1m1 0h5m1 0h2m1 0h1m1 0h3m2 0h3m-40 1h2m1 0h1m2 0h1m2 0h3m1 0h6m1 0h4m1 0h1m1 0h2m1 0h3m1 0h2m1 0h1m1 0h1m-41 1h1m1 0h1m3 0h5m2 0h2m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2m1 0h1m1 0h2m5 0h1m-38 1h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h1m2 0h4m7 0h3m2 0h3m1 0h1m-38 1h3m1 0h4m1 0h3m1 0h1m4 0h1m2 0h1m1 0h5m1 0h1m1 0h1m3 0h3m-37 1h3m1 0h1m2 0h1m4 0h1m1 0h1m2 0h2m3 0h3m4 0h1m2 0h2m1 0h1m1 0h1m-40 1h2m3 0h2m1 0h1m6 0h1m1 0h4m2 0h1m1 0h3m2 0h1m1 0h1m3 0h1m1 0h1m-40 1h1m3 0h2m1 0h1m1 0h1m2 0h1m3 0h1m4 0h1m2 0h2m1 0h1m3 0h2m1 0h2m1 0h1m-38 1h4m2 0h2m1 0h1m2 0h4m2 0h2m5 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-38 1h1m1 0h2m3 0h1m1 0h1m3 0h2m1 0h1m2 0h2m1 0h10m1 0h4m1 0h2m-38 1h1m2 0h3m1 0h2m1 0h1m1 0h2m1 0h2m1 0h3m3 0h1m1 0h1m3 0h1m2 0h1m-36 1h1m5 0h3m2 0h1m2 0h3m1 0h2m1 0h6m1 0h2m3 0h1m1 0h1m2 0h2m-39 1h1m1 0h3m1 0h4m3 0h1m1 0h1m1 0h4m2 0h2m1 0h1m2 0h1m4 0h4m-40 1h1m2 0h2m5 0h6m4 0h1m1 0h1m1 0h2m4 0h2m1 0h3m3 0h2m-40 1h1m1 0h1m1 0h2m6 0h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m4 0h2m-34 1h1m2 0h3m1 0h2m1 0h1m1 0h2m2 0h1m2 0h3m1 0h1m8 0h1m1 0h2m3 0h2m-39 1h1m2 0h2m3 0h4m1 0h2m1 0h2m1 0h5m1 0h3m1 0h1m1 0h1m1 0h1m4 0h1m-41 1h3m2 0h1m1 0h1m2 0h3m3 0h1m2 0h2m1 0h1m3 0h1m1 0h2m1 0h1m2 0h1m1 0h2m2 0h1m-41 1h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m4 0h2m4 0h3m2 0h1m1 0h1m1 0h3m2 0h1m-39 1h4m3 0h2m2 0h1m1 0h3m2 0h1m4 0h1m1 0h1m1 0h1m1 0h8m-38 1h1m1 0h1m2 0h2m2 0h3m3 0h2m2 0h1m1 0h4m4 0h4m1 0h1m2 0h2m1 0h1m-41 1h3m1 0h1m2 0h7m2 0h2m3 0h2m1 0h6m3 0h1m2 0h1m3 0h1m-41 1h1m1 0h1m3 0h1m1 0h3m1 0h3m4 0h2m2 0h1m1 0h1m3 0h1m2 0h5m2 0h1m-40 1h1m2 0h1m1 0h1m1 0h2m2 0h1m2 0h1m1 0h3m3 0h2m2 0h1m1 0h1m4 0h5m1 0h1m-40 1h1m1 0h1m1 0h5m7 0h2m6 0h1m1 0h1m1 0h1m3 0h5m1 0h1m-31 1h1m3 0h2m1 0h1m2 0h1m1 0h1m3 0h1m6 0h2m3 0h2m2 0h1m-41 1h7m2 0h1m2 0h1m1 0h2m1 0h4m2 0h6m1 0h1m1 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m3 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h2m3 0h1m2 0h1m-40 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m1 0h5m1 0h1m3 0h1m1 0h1m1 0h7m-39 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h5m1 0h3m1 0h2m2 0h1m1 0h3m1 0h1m3 0h2m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h6m2 0h2m1 0h4m2 0h1m-40 1h1m5 0h1m2 0h2m2 0h2m4 0h1m3 0h1m1 0h2m5 0h1m1 0h1m1 0h1m2 0h1m-40 1h7m2 0h4m1 0h2m1 0h3m2 0h1m2 0h3m1 0h3m2 0h3"/></svg><span data-t="scan"></span></div>
   </div>
 </div>
 
@@ -181,7 +189,8 @@ footer{padding:36px 0 48px;font-size:14px;color:var(--mute)}
 
 <div class="final">
   <h2 data-t="finalH"></h2>
-  <a class="go" href="https://ko-fi.com/plantaseedling" rel="noopener" data-t="go"></a>
+  <a class="go" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go"></a>
+  <p class="hint"><a href="https://ko-fi.com/plantaseedling" rel="noopener" data-t="kofi"></a></p>
 </div>
 </main>
 
@@ -192,7 +201,7 @@ footer{padding:36px 0 48px;font-size:14px;color:var(--mute)}
 <script src="map.js"></script>
 <script>
 {
-const KOFI = "https://ko-fi.com/plantaseedling";
+const KOFI = "https://ko-fi.com/plantaseedling", PAY = "https://buy.stripe.com/8x228t54456C7XbeoY8EM00";
 const GOAL = 1000000, START = "2026-12-08", DAYS = 30;
 const D = window.SEEDLING || {seeds:0, euros:0, byCountry:{}, updated:null};
 const T = {
@@ -201,11 +210,15 @@ const T = {
   h1:"A dream, grown by people.",
   sub:"We have a dream. Only people can make it grow.",
   lead:"We have a dream: Alma del Puente, a free haven for nature and a place to live, help and rest together. With €2 seeds from people all over the world, we want to make it grow in 30 days. An AI helped make the plan, and the public log openly shows who did what.",
-  one:"one seed",go:"Plant a seed · €2",hint:"Opens our Ko-fi page. Any card, from any country.",
+  kofi:"Use Ko-fi",
+  scan:"On a computer? Scan with your phone to plant a seed.",
+  thanksH:"Your seed is planted 🌱",
+  thanks:"Thank you! The counter and the map are updated every two hours. Sharing Seedling helps it grow even more.",
+  one:"one seed",go:"Plant a seed · €2",hint:"Apple Pay, Google Pay, iDEAL, Bizum, Bancontact or any card, from any country. Prefer Ko-fi?",
   people:(n,e)=>`${n} seeds planted · €${e} of €1,000,000`,
   howH:"How it works",
-  s1h:"Tap the button",s1:"You go to our page on Ko-fi, a safe and well-known payment site.",
-  s2h:"Plant one seed for €2",s2:"Pay with any card, from any country. No account needed.",
+  s1h:"Tap the button",s1:"You go to our secure payment page (Stripe), which says Seedling.",
+  s2h:"Plant one seed for €2",s2:"Pay with Apple Pay, Google Pay, iDEAL, Bizum or any card, from any country. No account needed. You can plant more than one seed if you like.",
   s3h:"Your country lights up",s3:"The first seed from your country turns its dot green on the world map, and it grows with every seed after that.",
   mapH:"First seed from every country",
   map:"Every dot is a country. Only totals per country are shown, never names or places. A country that is not on the map yet is added with its first seed.",
@@ -226,7 +239,7 @@ const T = {
   honH:"Honest answers",
   q1:"Where does my money go?",a1:"Every euro goes into Alma del Puente itself: land, water, buildings and nature, not into private spending. The founder's family will live there as caretakers, together with others, and people will be invited to stay, to help, to experiment with nature and to experience what life is like without all the stimuli: a living lab for natural living. To be honest: for now the money arrives in the founder's personal account, and anything bought is in the founder's name, because there is no foundation yet. Halfway, we will consider setting up a foundation, partly with this money. That is not a promise, and seeds are not tax-deductible. Every expense is published in a public spending overview in the log.",
   q2:"Is this a lottery or a prize game?",a2:"No. There is nothing to win and no hidden costs. One seed is €2. You can plant more seeds if you like, but one is plenty.",
-  q3:"Is the payment safe?",a3:"You pay on Ko-fi, with Stripe. We never see your card details, we never ask for login details, and we never message you first asking for money.",
+  q3:"Is the payment safe?",a3:"You pay on a secure Stripe page (or on Ko-fi, which also uses Stripe). We never see your card details, we never ask for login details, and we never message you first asking for money.",
   q4:"Why €2?",a4:"So that card fees take only a small part. Seedling started as \"one million times €1\". At €2, half as many seeds reach the same €1 million.",
   q5:"Will it really reach €1 million?",a5:"Honestly: probably not. It is a big experiment, and that is the point. Every seed is real, and the log shows exactly how far we get.",
   shareH:"Everyone is invited",
@@ -241,11 +254,15 @@ const T = {
   h1:"Een droom, gekweekt door mensen.",
   sub:"Wij hebben een droom. Alleen mensen kunnen hem laten groeien.",
   lead:"Wij hebben een droom: Alma del Puente, een vrijplaats voor de natuur en een plek om samen te wonen, te helpen en tot rust te komen. Met zaadjes van €2 van mensen over de hele wereld willen we hem in 30 dagen laten groeien. Een AI hielp het plan te maken, en het openbare logboek laat eerlijk zien wie wat deed.",
-  one:"één zaadje",go:"Plant een zaadje · €2",hint:"Opent onze Ko-fi-pagina. Elke pas, uit elk land.",
+  kofi:"Gebruik Ko-fi",
+  scan:"Achter een computer? Scan met je telefoon om een zaadje te planten.",
+  thanksH:"Je zaadje is geplant 🌱",
+  thanks:"Dankjewel! De teller en de kaart worden elke twee uur bijgewerkt. Seedling delen helpt hem nog harder groeien.",
+  one:"één zaadje",go:"Plant een zaadje · €2",hint:"Apple Pay, Google Pay, iDEAL, Bizum, Bancontact of elke pas, uit elk land. Liever Ko-fi?",
   people:(n,e)=>`${n} zaadjes geplant · €${e} van €1.000.000`,
   howH:"Zo werkt het",
-  s1h:"Tik op de knop",s1:"Je gaat naar onze pagina op Ko-fi, een veilige en bekende betaalsite.",
-  s2h:"Plant één zaadje voor €2",s2:"Betaal met elke pas, uit elk land. Geen account nodig.",
+  s1h:"Tik op de knop",s1:"Je gaat naar onze veilige betaalpagina (Stripe), waar Seedling op staat.",
+  s2h:"Plant één zaadje voor €2",s2:"Betaal met Apple Pay, Google Pay, iDEAL, Bizum of elke pas, uit elk land. Geen account nodig. Je mag ook meer dan één zaadje planten.",
   s3h:"Jouw land licht op",s3:"Het eerste zaadje uit jouw land kleurt de stip groen op de wereldkaart, en die groeit met elk zaadje erna.",
   mapH:"Het eerste zaadje uit elk land",
   map:"Elke stip is een land. We tonen alleen totalen per land, nooit namen of plaatsen. Een land dat nog niet op de kaart staat, komt erbij met het eerste zaadje.",
@@ -266,7 +283,7 @@ const T = {
   honH:"Eerlijke antwoorden",
   q1:"Waar gaat mijn geld naartoe?",a1:"Elke euro gaat naar Alma del Puente zelf: grond, water, gebouwen en natuur, niet naar privé-uitgaven. Het gezin van de maker gaat er wonen als beheerders, samen met anderen, en er worden mensen uitgenodigd om er te verblijven, mee te helpen, te experimenteren met de natuur en te ervaren hoe het is zonder alle prikkels: een levend lab voor natuurlijk leven. Eerlijk is eerlijk: voorlopig komt het geld binnen op de persoonlijke rekening van de maker, en wat er gekocht wordt staat op naam van de maker, want er is nog geen stichting. Halverwege overwegen we een stichting op te richten, deels met dit geld. Dat is geen belofte, en een zaadje is niet aftrekbaar van de belasting. Elke uitgave komt in een openbaar uitgavenoverzicht in het logboek.",
   q2:"Is dit een loterij of een prijsspel?",a2:"Nee. Er valt niets te winnen en er zijn geen verborgen kosten. Eén zaadje is €2. Je mag er meer planten, maar één is genoeg.",
-  q3:"Is betalen veilig?",a3:"Je betaalt op Ko-fi, met Stripe. Wij zien je kaartgegevens nooit, vragen nooit om inloggegevens en sturen je nooit uit onszelf een betaalverzoek.",
+  q3:"Is betalen veilig?",a3:"Je betaalt op een veilige pagina van Stripe (of op Ko-fi, dat ook Stripe gebruikt). Wij zien je kaartgegevens nooit, vragen nooit om inloggegevens en sturen je nooit uit onszelf een betaalverzoek.",
   q4:"Waarom €2?",a4:"Zodat de kaartkosten maar een klein deel zijn. Seedling begon als \"een miljoen keer €1\". Met €2 halen half zoveel zaadjes dezelfde €1 miljoen.",
   q5:"Wordt het echt €1 miljoen?",a5:"Eerlijk: waarschijnlijk niet. Het is een groot experiment, en daar gaat het om. Elk zaadje is echt, en het logboek laat precies zien hoe ver we komen.",
   shareH:"Iedereen is welkom",
@@ -281,11 +298,15 @@ const T = {
   h1:"Un sueño que crece gracias a la gente.",
   sub:"Tenemos un sueño. Solo las personas pueden hacerlo crecer.",
   lead:"Tenemos un sueño: Alma del Puente, un refugio libre para la naturaleza y un lugar para vivir, ayudar y descansar juntos. Con semillas de 2 € de personas de todo el mundo, queremos hacerlo crecer en 30 días. Una IA ayudó a hacer el plan, y el diario público muestra abiertamente quién hizo qué.",
-  one:"una semilla",go:"Planta una semilla · 2 €",hint:"Abre nuestra página de Ko-fi. Cualquier tarjeta, de cualquier país.",
+  kofi:"Usa Ko-fi",
+  scan:"¿En un ordenador? Escanea con tu móvil para plantar una semilla.",
+  thanksH:"Tu semilla está plantada 🌱",
+  thanks:"¡Gracias! El contador y el mapa se actualizan cada dos horas. Compartir Seedling le ayuda a crecer aún más.",
+  one:"una semilla",go:"Planta una semilla · 2 €",hint:"Apple Pay, Google Pay, iDEAL, Bizum, Bancontact o cualquier tarjeta, desde cualquier país. ¿Prefieres Ko-fi?",
   people:(n,e)=>`${n} semillas plantadas · ${e} € de 1.000.000 €`,
   howH:"Cómo funciona",
-  s1h:"Toca el botón",s1:"Vas a nuestra página en Ko-fi, una web de pago segura y conocida.",
-  s2h:"Planta una semilla por 2 €",s2:"Paga con cualquier tarjeta, desde cualquier país. Sin crear cuenta.",
+  s1h:"Toca el botón",s1:"Vas a nuestra página de pago segura (Stripe), donde pone Seedling.",
+  s2h:"Planta una semilla por 2 €",s2:"Paga con Apple Pay, Google Pay, iDEAL, Bizum o cualquier tarjeta, desde cualquier país. Sin crear cuenta. Si quieres, puedes plantar más de una semilla.",
   s3h:"Tu país se ilumina",s3:"La primera semilla de tu país pone su punto en verde en el mapa, y crece con cada semilla que llega después.",
   mapH:"La primera semilla de cada país",
   map:"Cada punto es un país. Solo mostramos totales por país, nunca nombres ni lugares. Un país que aún no está en el mapa se añade con su primera semilla.",
@@ -306,7 +327,7 @@ const T = {
   honH:"Respuestas honestas",
   q1:"¿A dónde va mi dinero?",a1:"Cada euro va a Alma del Puente en sí: tierra, agua, edificios y naturaleza, no a gastos privados. La familia del creador vivirá allí como guardesa, junto con otras personas, y se invitará a gente a quedarse, a ayudar, a experimentar con la naturaleza y a vivir cómo es la vida sin tantos estímulos: un laboratorio vivo de vida natural. Para ser sinceros: por ahora el dinero llega a la cuenta personal del creador, y lo que se compre estará a nombre del creador, porque todavía no hay fundación. A mitad del camino estudiaremos crear una fundación, en parte con este dinero. No es una promesa, y una semilla no desgrava impuestos. Cada gasto se publica en un resumen público de gastos en el diario.",
   q2:"¿Es una lotería o un sorteo?",a2:"No. No hay nada que ganar ni costes ocultos. Una semilla cuesta 2 €. Puedes plantar más si quieres, pero con una basta.",
-  q3:"¿Es seguro pagar?",a3:"Pagas en Ko-fi, con Stripe. Nunca vemos los datos de tu tarjeta, nunca pedimos datos de acceso y nunca te escribimos primero para pedirte dinero.",
+  q3:"¿Es seguro pagar?",a3:"Pagas en una página segura de Stripe (o en Ko-fi, que también usa Stripe). Nunca vemos los datos de tu tarjeta, nunca pedimos datos de acceso y nunca te escribimos primero para pedirte dinero.",
   q4:"¿Por qué 2 €?",a4:"Para que las comisiones de la tarjeta sean solo una parte pequeña. Seedling empezó como \"un millón de veces 1 €\". Con 2 €, la mitad de semillas llega al mismo millón.",
   q5:"¿De verdad llegará al millón?",a5:"Con sinceridad: probablemente no. Es un gran experimento, y de eso se trata. Cada semilla es real, y el diario muestra exactamente hasta dónde llegamos.",
   shareH:"Todo el mundo está invitado",
@@ -348,6 +369,7 @@ function leaf(x, y, ang, L, W, dark, light) {
   ${leaf(108, top, 200, 52 * s, 19 * s, '#4e7a34', '#6a9e45')}${leaf(108, top, -28, 58 * s, 20 * s, '#557f37', '#78ad4c')}</g>
   <ellipse cx="128" cy="170" rx="6" ry="3.5" fill="#c9ad79"/>`; }
 
+if (new URLSearchParams(location.search).get('planted') === '1') { $('thanks').hidden = false; }
 const on = drawSeedMap($('world'), D.byCountry || {});
 
 function render() {
