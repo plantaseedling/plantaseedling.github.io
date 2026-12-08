@@ -187,7 +187,6 @@ const SPENDING = [];   // [date, what, amount in euros], e.g. ["10 Dec","First f
 $('spend').innerHTML = SPENDING.length ? SPENDING.map(([d,w,a])=>`<li>${esc(d)}: ${esc(w)} (€${Number(a).toLocaleString('en-GB')})</li>`).join('') : '<li>No expenses yet.</li>';
 $('spend-sum').textContent = SPENDING.length ? `Total spent: €${SPENDING.reduce((t,x)=>t+Number(x[2]),0).toLocaleString('en-GB')}` : '';
 const PROMPTS = [
- ["I want one million payments of €1 within a week.","Said honestly that this is exceptional, compared famous examples, and set rules: no lottery, no fake urgency, say where the money goes."],
  ["It's a challenge. Make me a proposal, it must be easy, maybe digital.","Designed a simple challenge: one small payment, one tap, a public counter."],
  ["I want to prove what AI can do.","Made the AI itself the story: a public log of who did what."],
  ["The million is for an estate: a place to reset and restart after trauma or injury.","Wrote the green dream into every text, without health or care claims."],
