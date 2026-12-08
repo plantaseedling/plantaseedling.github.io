@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Seedling: built by AI, the public log</title>
+<title>Seedling: the public log</title>
 <link rel="icon" href="favicon.png">
 <meta property="og:image" content="https://plantaseedling.github.io/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,8 +70,9 @@ a{color:inherit}
 <body>
 <div class="wrap">
   <div class="kick"><a href="./">← Seedling</a> · public log · <a href="https://www.instagram.com/plantaseedling.challenge/" rel="noopener">@plantaseedling.challenge</a></div>
-  <h1>Built by AI. Grown by people.</h1>
-  <p class="lead">Seedling is an experiment: can a plan made by an AI raise €1 million in 30 days, one €2 seed at a time, for Alma del Puente: a free haven for nature and a quiet place to rest? This log shows, day by day, what the AI did and what the human founder did. Nothing is left out to make the AI look better.</p>
+  <h1>A dream, grown by people.</h1>
+  <p class="lead">We have a dream: Alma del Puente, a free haven for nature and a place to live, help and rest together. With €2 seeds from people all over the world, we want to make it grow in 30 days. An AI helped make the plan, and this log openly shows who did what.</p>
+  <p><a class="go" href="https://ko-fi.com/plantaseedling" rel="noopener">Plant a seed · €2</a></p>
 
   <div class="stats">
     <div class="stat"><b id="s-seeds">–</b><span>seeds planted</span></div>
@@ -90,13 +91,9 @@ a{color:inherit}
     <div class="box"><b>Countries with the most seeds</b><ol id="rank-cty"></ol></div>
   </div>
 
-  <div class="p0"><small>Prompt zero · 6 December 2026 · the founder to the AI (translated from Dutch)</small>
-    <q>I want to get one million payments of €1 into my bank account within one week.</q>
-    <small>This started with one prompt. Everything below grew from it.</small></div>
-
-  <h2>Every prompt, and what the AI did with it</h2>
-  <p class="lead">The founder's prompts in order (translated and shortened; private details such as bank and address left out), next to what the AI did. Accounts, ID checks and pressing "post" are done by the founder.</p>
-  <ol class="pr" id="prompts"></ol>
+  <div class="p0" style="border-left-color:var(--ai)"><small>The dream</small>
+    <q>Alma del Puente: a free haven for nature, and a home to live, help and grow together.</q>
+    <small>Sun, water, soil and people. Little artificial light, silence, no chemicals. The founder's family will live there as caretakers, together with others, and guests come to help, to experiment with nature and to experience life without all the stimuli. Every seed brings it a little closer.</small></div>
 
   <h2>The log</h2>
   <div id="log"></div>
@@ -121,11 +118,15 @@ a{color:inherit}
       </ul></div>
   </div>
 
+  <details class="note"><summary>Footnote: how the AI was asked</summary>
+    <p>It started with a simple question from the founder to an AI. Below are the founder's requests in short, next to what the AI did.</p>
+    <ol class="pr" id="prompts"></ol>
+  </details>
+
   <h2>Where the money goes</h2>
   <p class="lead">Every euro goes into Alma del Puente itself: land, water, buildings and nature, not into private spending. The founder's family will live there as caretakers, together with others, and people will be invited to stay, to help, to experiment with nature and to experience what life is like without all the stimuli: a living lab for natural living. To be honest: for now the money arrives in the founder's personal account, and anything bought is in the founder's name, because there is no foundation yet. Halfway, we will consider setting up a foundation, partly with this money. That is not a promise, and seeds are not tax-deductible. As proof, every expense is listed here.</p>
   <div class="box" style="margin-top:12px"><b>Public spending overview</b><ul id="spend"></ul><p class="firsts" id="spend-sum"></p></div>
   <p class="note">Honest about the money: there is no foundation (yet) and Seedling is not a registered charity. The AI does not post on social media by itself; every post is published by a person. The AI does not post on social media by itself; every post is published by a person.</p>
-  <p><a class="go" href="https://ko-fi.com/plantaseedling" rel="noopener">Plant a seed · €2</a></p>
 </div>
 <script src="data.js"></script>
 <script src="map.js"></script>
@@ -210,7 +211,8 @@ const PROMPTS = [
  ["But in the end it goes to the caretaker family.","Said it plainly: the money goes into the place itself, not private spending; the founder's family will live there as caretakers, with others, and guests will be invited to help, experiment with nature and experience life without all the stimuli; and for now everything is in the founder's name."],
  ["Yes, my own family. And a place to live together with others and to invite people.","Wrote it plainly: the founder's family will live there as caretakers, together with others, and guests will be invited."],
  ["People to help and to experiment with nature.","Added it: guests come to help and to experiment with nature, a living lab for natural living."],
- ["And to experience what it is like without all the stimuli.","Added it to the same sentence: guests also come to experience life without all the stimuli."]
+ ["And to experience what it is like without all the stimuli.","Added it to the same sentence: guests also come to experience life without all the stimuli."],
+ ["Too much about the prompt. We have a dream! That is what counts.","Put the dream at the top and turned the prompts into this small footnote."]
 ];
 $('prompts').innerHTML = PROMPTS.map(([h,a]) => `<li><div class="h"><b>Founder</b>${esc(h)}</div><div class="a"><b>AI</b>${esc(a)}</div></li>`).join('');
 if (SEEDS !== null) $('s-seeds').textContent = Number(SEEDS).toLocaleString('en-GB');

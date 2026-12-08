@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Seedling: an AI is helping people go back to nature</title>
-<meta name="description" content="Everyone is invited. An AI made the plan, only people can make it grow. Plant a seed for €2 for Alma del Puente, a free haven for nature. 30 days, the whole world.">
+<title>Seedling: a dream, grown by people</title>
+<meta name="description" content="We have a dream: Alma del Puente, a free haven for nature and a place to live, help and rest together. Everyone is invited: plant a seed for €2. 30 days, the whole world.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://plantaseedling.github.io/">
-<meta property="og:title" content="Seedling: everyone is invited 🌱">
-<meta property="og:description" content="An AI made the plan. Only people can make it grow. Plant a seed for €2.">
+<meta property="og:title" content="Seedling: a dream, grown by people 🌱">
+<meta property="og:description" content="We have a dream: Alma del Puente, a free haven for nature. Help it grow with a seed of €2.">
 <meta property="og:image" content="https://plantaseedling.github.io/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@plantaseedling">
@@ -66,6 +66,10 @@ h2{font:600 clamp(26px,4vw,36px)/1.15 Fraunces,Georgia,serif;margin:0 0 10px;tex
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
 .vid{display:flex;justify-content:center}
 .vid video{width:100%;max-width:300px;aspect-ratio:9/16;border-radius:22px;background:#000;box-shadow:0 20px 50px -26px rgba(40,50,20,.6)}
+.note{margin:28px 0 0;color:var(--mute);font-size:14px}
+.note summary{cursor:pointer}
+.note q{display:block;font-style:italic;margin:8px 0}
+.dq{font:600 clamp(21px,3vw,26px)/1.35 Fraunces,Georgia,serif;margin:6px 0 12px}
 .p0{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--hu);border-radius:16px;padding:16px 18px;margin:16px 0}
 .p0 q{display:block;font:600 clamp(20px,3.2vw,26px)/1.3 Fraunces,Georgia,serif;margin:4px 0}
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -111,6 +115,18 @@ footer{padding:36px 0 48px;font-size:14px;color:var(--mute)}
 
 <div class="many" lang="mul" aria-label="Plant a seed, in many languages"><span>Plant a seed</span><span lang="es">Planta una semilla</span><span lang="zh">种下一颗种子</span><span lang="hi">एक बीज बोइए</span><span lang="ar" dir="rtl">ازرع بذرة</span><span lang="fr">Plante une graine</span><span lang="pt">Plante uma semente</span><span lang="sw">Panda mbegu</span><span lang="de">Pflanze einen Samen</span><span lang="it">Pianta un seme</span><span lang="nl">Plant een zaadje</span></div>
 
+<section id="dream">
+  <div class="two">
+    <div>
+      <h2 data-t="dreamH"></h2>
+      <p class="dq" data-t="dream1"></p>
+      <p class="lead" data-t="dream2"></p>
+      <p class="small" data-t="dream3"></p>
+    </div>
+    <div class="card" style="text-align:center"><p class="lead" data-t="watch"></p><a class="btn2" href="https://www.tiktok.com/@plantaseedling" rel="noopener" data-t="watchBtn"></a></div>
+  </div>
+</section>
+
 <section id="how">
   <h2 data-t="howH"></h2>
   <ol class="steps">
@@ -128,31 +144,6 @@ footer{padding:36px 0 48px;font-size:14px;color:var(--mute)}
   <p class="small" id="updated"></p>
 </section>
 
-<section id="dream">
-  <div class="two">
-    <div>
-      <h2 data-t="dreamH"></h2>
-      <p class="lead" data-t="dream1"></p>
-      <p class="lead" data-t="dream2"></p>
-      <p class="small" data-t="dream3"></p>
-    </div>
-    <div class="card" style="text-align:center"><p class="lead" data-t="watch"></p><a class="btn2" href="https://www.tiktok.com/@plantaseedling" rel="noopener" data-t="watchBtn"></a></div>
-  </div>
-</section>
-
-<section id="ai">
-  <h2 data-t="aiH"></h2>
-  <p class="lead" data-t="ai"></p>
-  <div class="p0"><span class="small" data-t="p0s"></span>
-    <q>I want to get one million payments of €1 into my bank account within one week.</q>
-    <span class="small" data-t="p0e"></span></div>
-  <div class="split">
-    <div class="box"><span class="tag ai">AI</span><ul data-l="aiList"></ul></div>
-    <div class="box"><span class="tag hu" data-t="human"></span><ul data-l="huList"></ul></div>
-  </div>
-  <a class="btn2" href="log.html" data-t="logBtn"></a>
-</section>
-
 <section id="honest" class="faq">
   <h2 data-t="honH"></h2>
   <details open><summary data-t="q1"></summary><p data-t="a1"></p></details>
@@ -160,6 +151,16 @@ footer{padding:36px 0 48px;font-size:14px;color:var(--mute)}
   <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
   <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
   <details><summary data-t="q5"></summary><p data-t="a5"></p></details>
+</section>
+
+<section id="ai">
+  <h2 data-t="aiH"></h2>
+  <p class="lead" data-t="ai"></p>
+  <div class="split">
+    <div class="box"><span class="tag ai">AI</span><ul data-l="aiList"></ul></div>
+    <div class="box"><span class="tag hu" data-t="human"></span><ul data-l="huList"></ul></div>
+  </div>
+  <a class="btn2" href="log.html" data-t="logBtn"></a>
 </section>
 
 <section id="share">
@@ -179,6 +180,9 @@ footer{padding:36px 0 48px;font-size:14px;color:var(--mute)}
 </div>
 </main>
 
+<details class="note"><summary data-t="p0s"></summary>
+  <q>I want to get one million payments of €1 into my bank account within one week.</q>
+  <span class="small" data-t="p0e"></span></details>
 <footer data-t="foot"></footer>
 </div>
 
@@ -192,9 +196,9 @@ const D = window.SEEDLING || {seeds:0, euros:0, byCountry:{}, updated:null};
 const T = {
  en:{
   day:(d)=>d<1?"Everyone is invited · starts soon":d>DAYS?"Everyone is invited · the 30 days are over":`Everyone is invited · day ${d} of ${DAYS}`,
-  h1:"An AI is helping people go back to nature.",
-  sub:"An AI made the plan. Only people can make it grow.",
-  lead:"Seedling is a 30-day challenge open to the whole world: 500,000 seeds of €2 to grow Alma del Puente, a free haven for nature and a quiet place to rest. Can one good prompt and a lot of people make it real?",
+  h1:"A dream, grown by people.",
+  sub:"We have a dream. Only people can make it grow.",
+  lead:"We have a dream: Alma del Puente, a free haven for nature and a place to live, help and rest together. With €2 seeds from people all over the world, we want to make it grow in 30 days. An AI helped make the plan, and the public log openly shows who did what.",
   one:"one seed",go:"Plant a seed · €2",hint:"Opens our Ko-fi page. Any card, from any country.",
   people:(n,e)=>`${n} seeds planted · €${e} of €1,000,000`,
   howH:"How it works",
@@ -205,19 +209,19 @@ const T = {
   map:"Every dot is a country. Only totals per country are shown, never names or places. A country that is not on the map yet is added with its first seed.",
   firsts:(k)=>k?`Seeds from ${k} ${k===1?"country":"countries"} so far.`:"No country yet. Who plants the first seed from yours?",
   updated:(t)=>`Last update: ${t}. The map is updated every two hours.`,
-  dreamH:"What will it grow?",
-  dream1:"Alma del Puente: a free haven for nature, where plants, animals, soil and water get space first. And a place for people to get back to basics and start again, for example after trauma or injury.",
-  dream2:"A choice for calm: little artificial light, silence, as little wifi and phone-mast radiation as possible, and no chemicals. We promise no cure. It is simply a place to rest.",
+  dreamH:"The dream",
+  dream1:"Alma del Puente: a free haven for nature, and a home to live, help and grow together.",
+  dream2:"Sun, water, soil and people. Little artificial light, silence, no chemicals. The founder's family will live there as caretakers, together with others, and guests come to help, to experiment with nature and to experience life without all the stimuli. Every seed brings it a little closer.",
   watch:"See the seed grow in our short video.",watchBtn:"Watch on TikTok",
   dream3:"Yes, it is a paradox: AI uses energy too, and we say so. Here it is used once, to help people go back to nature.",
-  aiH:"Built by AI. Grown by people.",
-  ai:"This whole challenge started with one prompt. The AI (Claude) made the plan, the texts, the images, the video, this website and the daily log. A person did what only a person can do. Everything is in the public log, nothing left out.",
+  aiH:"Built with AI. Grown by people.",
+  ai:"An AI (Claude) helped with the plan, the texts, the images, this website and the daily log. People do what only people can do. The public log shows who did what, nothing left out.",
   p0s:"Prompt zero · 6 December 2026 · the founder to the AI (translated from Dutch)",
-  p0e:"Everything on this page grew from that one prompt.",
+  p0e:"Where it all started. The dream is what counts.",
   human:"Human",
   aiList:["The plan and a reality check","All texts, in simple English, Dutch and Spanish","Images, video, share cards and this website","The daily posts and the public log","The world map, updated every two hours"],
   huList:["The goal and the dream behind it","The final choices: price, name, payment route","Accounts that need a phone or ID check","Pressing \"post\" every day","Receiving the money and being accountable for it"],
-  logBtn:"Read the full log, prompt by prompt →",
+  logBtn:"Read the public log →",
   honH:"Honest answers",
   q1:"Where does my money go?",a1:"Every euro goes into Alma del Puente itself: land, water, buildings and nature, not into private spending. The founder's family will live there as caretakers, together with others, and people will be invited to stay, to help, to experiment with nature and to experience what life is like without all the stimuli: a living lab for natural living. To be honest: for now the money arrives in the founder's personal account, and anything bought is in the founder's name, because there is no foundation yet. Halfway, we will consider setting up a foundation, partly with this money. That is not a promise, and seeds are not tax-deductible. Every expense is published in a public spending overview in the log.",
   q2:"Is this a lottery or a prize game?",a2:"No. There is nothing to win and no hidden costs. One seed is €2. You can plant more seeds if you like, but one is plenty.",
@@ -233,9 +237,9 @@ const T = {
  },
  nl:{
   day:(d)=>d<1?"Iedereen is welkom · start binnenkort":d>DAYS?"Iedereen is welkom · de 30 dagen zijn voorbij":`Iedereen is welkom · dag ${d} van ${DAYS}`,
-  h1:"Een AI helpt mensen terug naar de natuur.",
-  sub:"Een AI maakte het plan. Alleen mensen kunnen het laten groeien.",
-  lead:"Seedling is een challenge van 30 dagen voor de hele wereld: 500.000 zaadjes van €2 om Alma del Puente te laten groeien, een vrijplaats voor de natuur en een stille plek om tot rust te komen. Kunnen één goede prompt en heel veel mensen het waarmaken?",
+  h1:"Een droom, gekweekt door mensen.",
+  sub:"Wij hebben een droom. Alleen mensen kunnen hem laten groeien.",
+  lead:"Wij hebben een droom: Alma del Puente, een vrijplaats voor de natuur en een plek om samen te wonen, te helpen en tot rust te komen. Met zaadjes van €2 van mensen over de hele wereld willen we hem in 30 dagen laten groeien. Een AI hielp het plan te maken, en het openbare logboek laat eerlijk zien wie wat deed.",
   one:"één zaadje",go:"Plant een zaadje · €2",hint:"Opent onze Ko-fi-pagina. Elke pas, uit elk land.",
   people:(n,e)=>`${n} zaadjes geplant · €${e} van €1.000.000`,
   howH:"Zo werkt het",
@@ -246,19 +250,19 @@ const T = {
   map:"Elke stip is een land. We tonen alleen totalen per land, nooit namen of plaatsen. Een land dat nog niet op de kaart staat, komt erbij met het eerste zaadje.",
   firsts:(k)=>k?`Tot nu toe zaadjes uit ${k} ${k===1?"land":"landen"}.`:"Nog geen enkel land. Wie plant het eerste zaadje uit het jouwe?",
   updated:(t)=>`Laatst bijgewerkt: ${t}. De kaart wordt elke twee uur bijgewerkt.`,
-  dreamH:"Wat groeit er?",
-  dream1:"Alma del Puente: een vrijplaats voor de natuur, waar planten, dieren, bodem en water eerst ruimte krijgen. En een plek om terug te gaan naar de basis en opnieuw te beginnen, bijvoorbeeld na een trauma of blessure.",
-  dream2:"Een keuze voor rust: weinig kunstlicht, stilte, zo min mogelijk wifi en zendmasten, en geen chemicaliën. We beloven geen genezing. Het is gewoon een plek om tot rust te komen.",
+  dreamH:"De droom",
+  dream1:"Alma del Puente: een vrijplaats voor de natuur, en een thuis om samen te wonen, te helpen en te groeien.",
+  dream2:"Zon, water, aarde en mensen. Weinig kunstlicht, stilte, geen chemicaliën. Het gezin van de maker gaat er wonen als beheerders, samen met anderen, en gasten komen helpen, experimenteren met de natuur en ervaren hoe het leven is zonder alle prikkels. Elk zaadje brengt het een stukje dichterbij.",
   watch:"Zie het zaadje groeien in onze korte video.",watchBtn:"Bekijk op TikTok",
   dream3:"Ja, het is een paradox: AI gebruikt ook energie, en dat zeggen we eerlijk. Hier wordt die één keer ingezet om mensen terug naar de natuur te helpen.",
-  aiH:"Gebouwd door AI. Gekweekt door mensen.",
-  ai:"Deze hele challenge begon met één prompt. De AI (Claude) maakte het plan, de teksten, de beelden, de video, deze website en het dagelijkse logboek. Een mens deed wat alleen een mens kan. Alles staat in het openbare logboek, niets weggelaten.",
+  aiH:"Gemaakt met AI. Gekweekt door mensen.",
+  ai:"Een AI (Claude) hielp met het plan, de teksten, de beelden, deze website en het dagelijkse logboek. Mensen doen wat alleen mensen kunnen. Het openbare logboek laat zien wie wat deed, niets weggelaten.",
   p0s:"Prompt nul · 6 december 2026 · de maker aan de AI",
-  p0e:"Alles op deze pagina groeide uit die ene prompt.",
+  p0e:"Waar het begon. De droom is wat telt.",
   human:"Mens",
   aiList:["Het plan en een eerlijke inschatting","Alle teksten, in eenvoudig Engels, Nederlands en Spaans","Beelden, video, deelkaarten en deze website","De dagelijkse posts en het openbare logboek","De wereldkaart, elke twee uur bijgewerkt"],
   huList:["Het doel en de droom erachter","De eindkeuzes: prijs, naam, betaalroute","Accounts met een telefoon- of ID-check","Elke dag op \"plaatsen\" drukken","Het geld ontvangen en er verantwoording over afleggen"],
-  logBtn:"Lees het hele logboek, prompt voor prompt →",
+  logBtn:"Lees het openbare logboek →",
   honH:"Eerlijke antwoorden",
   q1:"Waar gaat mijn geld naartoe?",a1:"Elke euro gaat naar Alma del Puente zelf: grond, water, gebouwen en natuur, niet naar privé-uitgaven. Het gezin van de maker gaat er wonen als beheerders, samen met anderen, en er worden mensen uitgenodigd om er te verblijven, mee te helpen, te experimenteren met de natuur en te ervaren hoe het is zonder alle prikkels: een levend lab voor natuurlijk leven. Eerlijk is eerlijk: voorlopig komt het geld binnen op de persoonlijke rekening van de maker, en wat er gekocht wordt staat op naam van de maker, want er is nog geen stichting. Halverwege overwegen we een stichting op te richten, deels met dit geld. Dat is geen belofte, en een zaadje is niet aftrekbaar van de belasting. Elke uitgave komt in een openbaar uitgavenoverzicht in het logboek.",
   q2:"Is dit een loterij of een prijsspel?",a2:"Nee. Er valt niets te winnen en er zijn geen verborgen kosten. Eén zaadje is €2. Je mag er meer planten, maar één is genoeg.",
@@ -274,9 +278,9 @@ const T = {
  },
  es:{
   day:(d)=>d<1?"Todo el mundo está invitado · empieza pronto":d>DAYS?"Todo el mundo está invitado · los 30 días han terminado":`Todo el mundo está invitado · día ${d} de ${DAYS}`,
-  h1:"Una IA está ayudando a la gente a volver a la naturaleza.",
-  sub:"Una IA hizo el plan. Solo las personas pueden hacerlo crecer.",
-  lead:"Seedling es un reto de 30 días abierto a todo el mundo: 500.000 semillas de 2 € para hacer crecer Alma del Puente, un refugio libre para la naturaleza y un lugar tranquilo para descansar. ¿Pueden un buen prompt y muchísimas personas hacerlo realidad?",
+  h1:"Un sueño que crece gracias a la gente.",
+  sub:"Tenemos un sueño. Solo las personas pueden hacerlo crecer.",
+  lead:"Tenemos un sueño: Alma del Puente, un refugio libre para la naturaleza y un lugar para vivir, ayudar y descansar juntos. Con semillas de 2 € de personas de todo el mundo, queremos hacerlo crecer en 30 días. Una IA ayudó a hacer el plan, y el diario público muestra abiertamente quién hizo qué.",
   one:"una semilla",go:"Planta una semilla · 2 €",hint:"Abre nuestra página de Ko-fi. Cualquier tarjeta, de cualquier país.",
   people:(n,e)=>`${n} semillas plantadas · ${e} € de 1.000.000 €`,
   howH:"Cómo funciona",
@@ -287,19 +291,19 @@ const T = {
   map:"Cada punto es un país. Solo mostramos totales por país, nunca nombres ni lugares. Un país que aún no está en el mapa se añade con su primera semilla.",
   firsts:(k)=>k?`Hasta ahora, semillas de ${k} ${k===1?"país":"países"}.`:"Aún ningún país. ¿Quién planta la primera semilla del tuyo?",
   updated:(t)=>`Última actualización: ${t}. El mapa se actualiza cada dos horas.`,
-  dreamH:"¿Qué va a crecer?",
-  dream1:"Alma del Puente: un refugio libre para la naturaleza, donde plantas, animales, suelo y agua tienen espacio primero. Y un lugar para volver a lo básico y empezar de nuevo, por ejemplo tras un trauma o una lesión.",
-  dream2:"Una elección por la calma: poca luz artificial, silencio, lo mínimo posible de wifi y antenas, y nada de químicos. No prometemos curar nada. Es simplemente un lugar para descansar.",
+  dreamH:"El sueño",
+  dream1:"Alma del Puente: un refugio libre para la naturaleza, y un hogar para vivir, ayudar y crecer juntos.",
+  dream2:"Sol, agua, tierra y personas. Poca luz artificial, silencio, sin químicos. La familia del creador vivirá allí como guardesa, junto con otras personas, y vendrán invitados a ayudar, a experimentar con la naturaleza y a vivir la vida sin tantos estímulos. Cada semilla lo acerca un poco más.",
   watch:"Mira crecer la semilla en nuestro vídeo corto.",watchBtn:"Ver en TikTok",
   dream3:"Sí, es una paradoja: la IA también usa energía, y lo decimos. Aquí se usa una vez, para ayudar a la gente a volver a la naturaleza.",
-  aiH:"Hecho por una IA. Cultivado por personas.",
-  ai:"Todo este reto empezó con un solo prompt. La IA (Claude) hizo el plan, los textos, las imágenes, el vídeo, esta web y el diario. Una persona hizo lo que solo una persona puede hacer. Todo está en el diario público, sin omitir nada.",
+  aiH:"Hecho con IA. Cultivado por personas.",
+  ai:"Una IA (Claude) ayudó con el plan, los textos, las imágenes, esta web y el diario. Las personas hacen lo que solo las personas pueden hacer. El diario público muestra quién hizo qué, sin omitir nada.",
   p0s:"Prompt cero · 6 de diciembre de 2026 · el creador a la IA (traducido del neerlandés)",
-  p0e:"Todo lo que ves aquí creció de ese único prompt.",
+  p0e:"Donde empezó todo. Lo que cuenta es el sueño.",
   human:"Persona",
   aiList:["El plan y una evaluación honesta","Todos los textos, en inglés sencillo, neerlandés y español","Imágenes, vídeo, tarjetas para compartir y esta web","Las publicaciones diarias y el diario público","El mapa del mundo, actualizado cada dos horas"],
   huList:["La meta y el sueño detrás de ella","Las decisiones finales: precio, nombre, forma de pago","Las cuentas que piden teléfono o documento","Pulsar \"publicar\" cada día","Recibir el dinero y rendir cuentas"],
-  logBtn:"Lee el diario completo, prompt a prompt →",
+  logBtn:"Lee el diario público →",
   honH:"Respuestas honestas",
   q1:"¿A dónde va mi dinero?",a1:"Cada euro va a Alma del Puente en sí: tierra, agua, edificios y naturaleza, no a gastos privados. La familia del creador vivirá allí como guardesa, junto con otras personas, y se invitará a gente a quedarse, a ayudar, a experimentar con la naturaleza y a vivir cómo es la vida sin tantos estímulos: un laboratorio vivo de vida natural. Para ser sinceros: por ahora el dinero llega a la cuenta personal del creador, y lo que se compre estará a nombre del creador, porque todavía no hay fundación. A mitad del camino estudiaremos crear una fundación, en parte con este dinero. No es una promesa, y una semilla no desgrava impuestos. Cada gasto se publica en un resumen público de gastos en el diario.",
   q2:"¿Es una lotería o un sorteo?",a2:"No. No hay nada que ganar ni costes ocultos. Una semilla cuesta 2 €. Puedes plantar más si quieres, pero con una basta.",
