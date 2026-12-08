@@ -26,9 +26,8 @@ a{color:var(--acc)}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 20px Fraunces,Georgia,serif}
 .brand img{width:36px;height:36px;border-radius:50%}
-.lang{display:flex;gap:4px}
-.lang button{font:600 13px Archivo,sans-serif;min-width:44px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.lang{display:flex;align-items:center;gap:6px;font-size:18px}
+.lang select{font:600 14px Archivo,system-ui,sans-serif;min-height:40px;max-width:46vw;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;padding:10px 0 4px}
 .kick{font-size:15px;color:var(--mute);font-weight:600}
@@ -76,10 +75,11 @@ h2{font:600 clamp(26px,4vw,36px)/1.15 Fraunces,Georgia,serif;margin:0 0 12px;tex
 @media(max-width:560px){.build{grid-template-columns:1fr}.build svg{width:120px}}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 18px}
 .gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.gal img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;background:var(--ai2)}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--ai2)}
 .gal figcaption{padding:8px 10px 10px;font-size:14px;line-height:1.35}
 .gal figcaption small{display:block;color:var(--mute);font-size:12px;margin-top:3px}.gal figcaption a{color:var(--mute)}
 @media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+h2.group{scroll-margin-top:84px}
 .small{font-size:14px;color:var(--mute);margin:12px 0 4px}
 footer{padding:36px 0 48px;font-size:14px;color:var(--mute)}
 @media(max-width:900px){.ladder{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -89,8 +89,8 @@ footer{padding:36px 0 48px;font-size:14px;color:var(--mute)}
 <body>
 <div class="wrap">
 <header>
-  <a class="brand" href="./"><img src="icon-180.jpg" alt="" width="36" height="36">Seedling</a>
-  <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="nl">NL</button><button data-l="es">ES</button></div>
+  <a class="brand notranslate" translate="no" href="./"><img src="icon-180.jpg" alt="" width="36" height="36">Seedling</a>
+  <label class="lang"><span aria-hidden="true">🌐</span><select id="langSel" aria-label="Language"></select></label>
 </header>
 <main>
 <div class="hero">
@@ -156,8 +156,8 @@ footer{padding:36px 0 48px;font-size:14px;color:var(--mute)}
 </div>
 <script>
 const D = {
-"SRC":[["WSU Extension: Bokashi composting", "https://extension.wsu.edu/kitsap/bokashi-composting/"], ["Wikipedia: Effective microorganism (incl. Mayer et al., Zürich field trial 2003–2006)", "https://en.wikipedia.org/wiki/Effective_microorganism"], ["Greenpeace Malaysia: eco-enzyme recipe", "https://www.greenpeace.org/malaysia/?p=3227"], ["Hawaii News Now: Hawaii Pacific University study on genki balls (2025)", "https://www.hawaiinewsnow.com/2025/09/20/debate-over-genki-balls-clean-waterways/?outputType=amp"], ["Livingetc: copper garden tools, claims and evidence", "https://www.livingetc.com/advice/copper-garden-tools"], ["PKS: Viktor Schauberger's ideas in practice", "https://pks.or.at/?p=162"], ["EU Regulation 2018/1981: copper compounds, max. 28 kg/ha over 7 years", "https://www.legislation.gov.uk/eur/2018/1981/adopted/data.html"], ["RHS: how to stop slugs and snails, what works?", "https://www.rhs.org.uk/science/articles/stop-slugs-and-snails"], ["University of Wisconsin Extension: black walnut toxicity", "https://hort.extension.wisc.edu/articles/black-walnut-toxicity/"], ["University of Arizona Extension: companion planting", "https://extension.arizona.edu/publication/companion-planting"], ["Mississippi State University Extension: companion planting, myth or truth?", "https://extension.msstate.edu/node/58899"], ["Fabbri, Morel & Gallipoli (2018): Assessing the performance of earth building materials, a review", "https://iris.unige.it/retrieve/e268c4cb-d84f-a6b7-e053-3a05fe0adea1/Fabbri%2c%20Morel%20and%20Gallipoli%20%282018%29.pdf"]],
-"CARDS":[{"i": "🫙", "b": "ok", "s": [0], "k": "bokashi"}, {"i": "🦠", "b": "mix", "s": [1], "k": "em"}, {"i": "🍊", "b": "folk", "s": [2], "k": "enzyme"}, {"i": "🌊", "b": "no", "s": [3], "k": "water"}, {"i": "🪙", "b": "folk", "s": [4, 5], "k": "ctools"}, {"i": "🍇", "b": "mix", "s": [6], "k": "cfung"}, {"i": "🐌", "b": "no", "s": [7], "k": "ctape"}, {"i": "🌳", "b": "ok", "s": [8, 9], "k": "fight"}, {"i": "🌽", "b": "ok", "s": [9, 10], "k": "friends"}],
+"SRC":[["WSU Extension: Bokashi composting", "https://extension.wsu.edu/kitsap/bokashi-composting/"], ["Wikipedia: Effective microorganism (incl. Mayer et al., Zürich field trial 2003–2006)", "https://en.wikipedia.org/wiki/Effective_microorganism"], ["Greenpeace Malaysia: eco-enzyme recipe", "https://www.greenpeace.org/malaysia/?p=3227"], ["Hawaii News Now: Hawaii Pacific University study on genki balls (2025)", "https://www.hawaiinewsnow.com/2025/09/20/debate-over-genki-balls-clean-waterways/?outputType=amp"], ["Livingetc: copper garden tools, claims and evidence", "https://www.livingetc.com/advice/copper-garden-tools"], ["PKS: Viktor Schauberger's ideas in practice", "https://pks.or.at/?p=162"], ["EU Regulation 2018/1981: copper compounds, max. 28 kg/ha over 7 years", "https://www.legislation.gov.uk/eur/2018/1981/adopted/data.html"], ["RHS: how to stop slugs and snails, what works?", "https://www.rhs.org.uk/science/articles/stop-slugs-and-snails"], ["University of Wisconsin Extension: black walnut toxicity", "https://hort.extension.wisc.edu/articles/black-walnut-toxicity/"], ["University of Arizona Extension: companion planting", "https://extension.arizona.edu/publication/companion-planting"], ["Mississippi State University Extension: companion planting, myth or truth?", "https://extension.msstate.edu/node/58899"], ["Fabbri, Morel & Gallipoli (2018): Assessing the performance of earth building materials, a review", "https://iris.unige.it/retrieve/e268c4cb-d84f-a6b7-e053-3a05fe0adea1/Fabbri%2c%20Morel%20and%20Gallipoli%20%282018%29.pdf"], ["NOAA: What is a dead zone?", "https://oceanservice.noaa.gov/facts/deadzone.html"], ["TU Delft / Meijer et al. (2021): 1,000 rivers emit nearly 80% of ocean plastic from rivers", "https://tudelft.nl/en/2021/tu-delft/1000-rivers-emit-nearly-80-of-global-ocean-plastic-pollution"], ["Oregon State University Extension: water quality swales", "https://extension.oregonstate.edu/catalog/pub/em-9209-water-quality-swales-low-impact-development-fact-sheet"], ["US EPA: riparian buffers and nitrogen removal", "https://archive.epa.gov/ada/web/pdf/riparian_buffer.pdf"], ["US EPA: free water surface wetlands", "https://www.epa.gov/sites/production/files/2015-06/documents/free_water_surface_wetlands.pdf"]],
+"CARDS":[{"i": "🫙", "b": "ok", "s": [0], "k": "bokashi"}, {"i": "🦠", "b": "mix", "s": [1], "k": "em"}, {"i": "🍊", "b": "folk", "s": [2], "k": "enzyme"}, {"i": "🌊", "b": "no", "s": [3], "k": "water"}, {"i": "🪙", "b": "folk", "s": [4, 5], "k": "ctools"}, {"i": "🍇", "b": "mix", "s": [6], "k": "cfung"}, {"i": "🐌", "b": "no", "s": [7], "k": "ctape"}, {"i": "🌳", "b": "ok", "s": [8, 9], "k": "fight"}, {"i": "🌽", "b": "ok", "s": [9, 10], "k": "friends"}, {"i": "🌊", "b": "ok", "s": [12, 13], "k": "sea"}, {"i": "〰️", "b": "ok", "s": [14], "k": "swale"}, {"i": "🌿", "b": "ok", "s": [15], "k": "buffer"}, {"i": "🪷", "b": "ok", "s": [16], "k": "reed"}],
 "PHOTOS":[{"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Jorddomer_-_earth_domes_-_raw_house_-_rekkehus_-_-_Dyssekilde_%C3%B8kolandsby_ecovillage_Denmark.jpg/960px-Jorddomer_-_earth_domes_-_raw_house_-_rekkehus_-_-_Dyssekilde_%C3%B8kolandsby_ecovillage_Denmark.jpg", "by": "Øyvind Holmstad", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Jorddomer_-_earth_domes_-_raw_house_-_rekkehus_-_-_Dyssekilde_%C3%B8kolandsby_ecovillage_Denmark.jpg", "c": {"en": "Earth domes in the Dyssekilde ecovillage, Denmark", "nl": "Aardekoepels in ecodorp Dyssekilde, Denemarken", "es": "Cúpulas de tierra en la ecoaldea Dyssekilde, Dinamarca"}}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Earth_Homes.JPG/960px-Earth_Homes.JPG", "by": "DanielleLevi", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Earth_Homes.JPG", "c": {"en": "Small round earth homes", "nl": "Kleine ronde huisjes van aarde", "es": "Pequeñas casas redondas de tierra"}}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Agroforestry_in_Masaka._VI_Agroforestry.jpg/960px-Agroforestry_in_Masaka._VI_Agroforestry.jpg", "by": "NatureDan", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Agroforestry_in_Masaka._VI_Agroforestry.jpg", "c": {"en": "Bananas, trees and crops growing together, Masaka, Uganda", "nl": "Bananen, bomen en gewassen samen, Masaka, Oeganda", "es": "Plátanos, árboles y cultivos juntos, Masaka, Uganda"}}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Agroforesterie_%28ma%C3%AFs_et_ch%C3%A2taigner%29%282%29.jpg/960px-Agroforesterie_%28ma%C3%AFs_et_ch%C3%A2taigner%29%282%29.jpg", "by": "DEFI-Écologique", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Agroforesterie_(ma%C3%AFs_et_ch%C3%A2taigner)(2).jpg", "c": {"en": "Maize growing between chestnut trees", "nl": "Mais tussen kastanjebomen", "es": "Maíz entre castaños"}}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Straw_bale_house02.jpg/960px-Straw_bale_house02.jpg", "by": "philipp", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Straw_bale_house02.jpg", "c": {"en": "Building a straw bale house together", "nl": "Samen een strobalenhuis bouwen", "es": "Construyendo juntos una casa de balas de paja"}}, {"f": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Cordwood_wall_with_bottles_J2.JPG/960px-Cordwood_wall_with_bottles_J2.JPG", "by": "Jamain", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Cordwood_wall_with_bottles_J2.JPG", "c": {"en": "A wall of wood rounds, clay and glass bottles", "nl": "Een muur van houtschijven, klei en glazen flessen", "es": "Un muro de rodajas de madera, barro y botellas de vidrio"}}],
 "T":{
 "en":{
@@ -233,7 +233,23 @@ const D = {
 "buildNote":"Honest: clay is weak against rain and frost, so it needs a good roof and a dry footing, and every building needs a permit and a sound design. This is an idea, not a promise.",
 "galH":"Inspiration from elsewhere",
 "gal":"Real places and projects that inspire us. They have no connection to Seedling.",
-"photo":"Photo"},
+"photo":"Photo",
+"sea_h":"The sea starts on land",
+"sea_p":"Much of what harms the sea comes from land. Surplus fertiliser and wastewater feed algae that use up the oxygen, creating \"dead zones\" along coasts. And most plastic reaches the ocean through rivers, many of them small.",
+"sea_how":["Our choice at Alma del Puente: no chemical fertiliser or pesticides, no plastic left in the field.", "Keep rainwater on the land as long as possible, so it sinks into the soil instead of rushing off with soil and nutrients.", "Pick up plastic along streams and paths, and use as little as possible."],
+"sea_sci":"Dead zones caused by nutrient runoff are well documented by NOAA. A 2021 study found that about 1,000 rivers, mostly small and medium ones, carry nearly 80% of river plastic into the sea. One small place cannot save an ocean; it can stop adding to the problem and show how.",
+"swale_h":"Slow the water: swales and small dams",
+"swale_p":"A swale is a shallow, planted ditch that follows the slope's contour. Rain is slowed down, can sink in, and loses sediment along the way.",
+"swale_how":["Dig along the contour line, so the water spreads out instead of running downhill.", "Plant it densely; leave it unmown where you can.", "Add small stone or wood check dams so the water pools for a while."],
+"swale_sci":"Extension estimates: about 25 to 35% less nitrogen and 20 to 40% less phosphorus in the water, and good removal of fine sediment. Dense planting and check dams help. How much runoff they really prevent is hardly studied, so we say \"helps\", not \"solves\".",
+"buffer_h":"Green banks along streams",
+"buffer_p":"A strip of trees, shrubs and grass along a stream catches soil and nutrients before they reach the water.",
+"buffer_how":["Let the banks grow wild, on both sides if possible.", "Wider is better: aim for tens of metres, not a narrow hedge.", "Keep animals and fertiliser away from the water's edge."],
+"buffer_sci":"A US EPA review found buffers can strongly reduce nitrogen, but results vary a lot. Buffers wider than 50 metres worked more consistently than narrow ones, and most nitrogen is removed below ground.",
+"reed_h":"Reed beds and ponds",
+"reed_p":"Shallow ponds with reeds and other plants let water rest, so dirt settles and plants and microbes take up part of the pollution.",
+"reed_how":["Let water from roofs, paths and fields pass through a planted pond before it flows on.", "Give it space and time: the longer the water stays, the cleaner it gets.", "Never use it for drinking or swimming."],
+"reed_sci":"EPA: constructed wetlands reliably remove sediment and organic load, and also metals, but they need a lot of land, work less in cold weather, and phosphorus and metals build up in the mud. They can attract mosquitoes. They make water cleaner, not drinkable."},
 "nl":{
 "title":"Het levende lab · Seedling",
 "back":"← Seedling",
@@ -307,7 +323,23 @@ const D = {
 "buildNote":"Eerlijk: klei kan slecht tegen regen en vorst, dus het heeft een goed dak en een droge voet nodig, en elk gebouw vraagt een vergunning en een degelijk ontwerp. Dit is een idee, geen belofte.",
 "galH":"Inspiratie van elders",
 "gal":"Echte plekken en projecten die ons inspireren. Ze hebben geen band met Seedling.",
-"photo":"Foto"},
+"photo":"Foto",
+"sea_h":"De zee begint op het land",
+"sea_p":"Veel van wat de zee schaadt, komt van het land. Overtollige mest en afvalwater voeden algen die de zuurstof opmaken, waardoor \"dode zones\" langs kusten ontstaan. En het meeste plastic bereikt de oceaan via rivieren, vaak kleine.",
+"sea_how":["Onze keuze op Alma del Puente: geen kunstmest of bestrijdingsmiddelen, geen plastic achterlaten op het land.", "Regenwater zo lang mogelijk op het land houden, zodat het de grond in zakt in plaats van met aarde en voedingsstoffen weg te stromen.", "Plastic langs beken en paden opruimen, en zo min mogelijk gebruiken."],
+"sea_sci":"Dode zones door weglekkende voedingsstoffen zijn goed gedocumenteerd door NOAA. Een studie uit 2021 vond dat zo'n 1.000 rivieren, vooral kleine en middelgrote, bijna 80% van het rivierplastic naar zee brengen. Eén kleine plek redt geen oceaan; hij kan wel stoppen met bijdragen aan het probleem en laten zien hoe.",
+"swale_h":"Water vertragen: wadi's en kleine dammen",
+"swale_p":"Een wadi (swale) is een ondiepe, begroeide greppel langs de hoogtelijn. Regen stroomt trager, kan de grond in zakken en verliest onderweg slib.",
+"swale_how":["Graaf langs de hoogtelijn, zodat het water zich spreidt in plaats van naar beneden te stromen.", "Beplant hem dicht en maai hem zo weinig mogelijk.", "Leg kleine dammetjes van steen of hout, zodat het water even blijft staan."],
+"swale_sci":"Schattingen uit voorlichtingsgidsen: zo'n 25 tot 35% minder stikstof en 20 tot 40% minder fosfor in het water, en fijn slib wordt goed tegengehouden. Dichte beplanting en dammetjes helpen. Hoeveel afstroming ze echt voorkomen is nauwelijks onderzocht, dus we zeggen \"helpt\", niet \"lost op\".",
+"buffer_h":"Groene oevers langs beken",
+"buffer_p":"Een strook bomen, struiken en gras langs een beek vangt aarde en voedingsstoffen op voordat ze het water bereiken.",
+"buffer_how":["Laat de oevers verwilderen, liefst aan beide kanten.", "Breder is beter: denk aan tientallen meters, geen smalle heg.", "Houd dieren en mest weg van de waterkant."],
+"buffer_sci":"Een overzicht van de Amerikaanse EPA vond dat oeverstroken stikstof sterk kunnen verminderen, maar de resultaten lopen sterk uiteen. Stroken breder dan 50 meter werkten consequenter dan smalle, en de meeste stikstof verdwijnt onder de grond.",
+"reed_h":"Rietvelden en poelen",
+"reed_p":"Ondiepe poelen met riet en andere planten laten water tot rust komen, zodat vuil bezinkt en planten en microben een deel van de vervuiling opnemen.",
+"reed_how":["Laat water van daken, paden en velden eerst door een beplante poel stromen.", "Geef het ruimte en tijd: hoe langer het water blijft, hoe schoner het wordt.", "Nooit gebruiken om te drinken of te zwemmen."],
+"reed_sci":"EPA: aangelegde moerassen halen slib en organische vervuiling betrouwbaar weg, en ook metalen, maar ze vragen veel grond, werken minder bij kou, en fosfor en metalen hopen zich op in de modder. Ze kunnen muggen aantrekken. Ze maken water schoner, niet drinkbaar."},
 "es":{
 "title":"El laboratorio vivo · Seedling",
 "back":"← Seedling",
@@ -381,13 +413,34 @@ const D = {
 "buildNote":"Con honestidad: el barro aguanta mal la lluvia y la helada, así que necesita un buen tejado y una base seca, y todo edificio requiere permiso y un buen diseño. Es una idea, no una promesa.",
 "galH":"Inspiración de otros lugares",
 "gal":"Lugares y proyectos reales que nos inspiran. No tienen ninguna relación con Seedling.",
-"photo":"Foto"}}};
-const GROUPS = {en:["Ferments and microbes","Water","Copper","Plants that help, plants that fight"],nl:["Fermenten en microben","Water","Koper","Planten die helpen, planten die vechten"],es:["Fermentos y microbios","Agua","Cobre","Plantas que se ayudan, plantas que se combaten"]};
-const GSTART = {0:0,3:1,4:2,7:3};
+"photo":"Foto",
+"sea_h":"El mar empieza en la tierra",
+"sea_p":"Mucho de lo que daña el mar viene de la tierra. El exceso de abono y las aguas residuales alimentan algas que agotan el oxígeno y crean \"zonas muertas\" en las costas. Y la mayor parte del plástico llega al océano por los ríos, muchos de ellos pequeños.",
+"sea_how":["Nuestra elección en Alma del Puente: sin abonos químicos ni pesticidas, sin dejar plástico en el campo.", "Retener el agua de lluvia en la tierra el mayor tiempo posible, para que se filtre en vez de escaparse con tierra y nutrientes.", "Recoger plástico junto a arroyos y caminos, y usar el mínimo posible."],
+"sea_sci":"Las zonas muertas por escorrentía de nutrientes están bien documentadas por la NOAA. Un estudio de 2021 halló que unos 1.000 ríos, sobre todo pequeños y medianos, llevan casi el 80% del plástico fluvial al mar. Un lugar pequeño no salva un océano; sí puede dejar de sumar al problema y mostrar cómo.",
+"swale_h":"Frenar el agua: zanjas de infiltración y pequeños diques",
+"swale_p":"Una zanja de infiltración (swale) es una cuneta poco profunda y plantada que sigue la curva de nivel. La lluvia corre más despacio, puede infiltrarse y deja sedimento por el camino.",
+"swale_how":["Cava siguiendo la curva de nivel, para que el agua se reparta en vez de bajar por la pendiente.", "Plántala densamente y siégala lo menos posible.", "Pon pequeños diques de piedra o madera para que el agua se detenga un rato."],
+"swale_sci":"Estimaciones de extensión agraria: alrededor de un 25 a 35% menos de nitrógeno y un 20 a 40% menos de fósforo en el agua, y buena retención de sedimento fino. La plantación densa y los diques ayudan. Cuánta escorrentía evitan de verdad apenas se ha estudiado, así que decimos \"ayuda\", no \"lo resuelve\".",
+"buffer_h":"Orillas verdes junto a los arroyos",
+"buffer_p":"Una franja de árboles, arbustos y hierba junto a un arroyo atrapa tierra y nutrientes antes de que lleguen al agua.",
+"buffer_how":["Deja que las orillas crezcan salvajes, a ambos lados si es posible.", "Cuanto más ancha, mejor: piensa en decenas de metros, no en un seto estrecho.", "Mantén animales y abono lejos de la orilla."],
+"buffer_sci":"Una revisión de la EPA de EE. UU. halló que estas franjas pueden reducir mucho el nitrógeno, pero los resultados varían mucho. Las de más de 50 metros funcionaron de forma más constante que las estrechas, y la mayor parte del nitrógeno se elimina bajo tierra.",
+"reed_h":"Carrizales y charcas",
+"reed_p":"Las charcas poco profundas con carrizo y otras plantas dejan reposar el agua, de modo que la suciedad se asienta y plantas y microbios absorben parte de la contaminación.",
+"reed_how":["Haz pasar el agua de tejados, caminos y campos por una charca plantada antes de que siga su curso.", "Dale espacio y tiempo: cuanto más tiempo se queda el agua, más limpia sale.", "Nunca para beber ni para bañarse."],
+"reed_sci":"EPA: los humedales construidos eliminan de forma fiable sedimento y carga orgánica, y también metales, pero necesitan mucho terreno, funcionan peor con frío, y el fósforo y los metales se acumulan en el lodo. Pueden atraer mosquitos. Dejan el agua más limpia, no potable."}}};
+const GROUPS = {en:["Ferments and microbes","Water","Copper","Plants that help, plants that fight","Rivers and oceans: clean water starts on land"],nl:["Fermenten en microben","Water","Koper","Planten die helpen, planten die vechten","Rivieren en oceanen: schoon water begint op het land"],es:["Fermentos y microbios","Agua","Cobre","Plantas que se ayudan, plantas que se combaten","Ríos y océanos: el agua limpia empieza en la tierra"]};
+const GSTART = {0:0,3:1,4:2,7:3,9:4};
+const VIAGT = /translate\.goog$/.test(location.hostname);
+const NAMES = {en:"English", nl:"Nederlands", es:"Español"};
+const GT = {fr:"Français", de:"Deutsch", pt:"Português", it:"Italiano", ar:"العربية", hi:"हिन्दी", bn:"বাংলা", ur:"اردو", zh:"中文", ja:"日本語", ko:"한국어", ru:"Русский", tr:"Türkçe", id:"Bahasa Indonesia", sw:"Kiswahili", pl:"Polski", uk:"Українська", ro:"Română", el:"Ελληνικά", vi:"Tiếng Việt", th:"ไทย", fa:"فارسی", he:"עברית", tl:"Filipino", ms:"Bahasa Melayu", ha:"Hausa", yo:"Yorùbá", am:"አማርኛ", ta:"தமிழ்", te:"తెలుగు", mr:"मराठी", pa:"ਪੰਜਾਬੀ", sv:"Svenska", da:"Dansk", no:"Norsk", fi:"Suomi", cs:"Čeština", hu:"Magyar"};
+const gtURL = l => "https://plantaseedling-github-io.translate.goog" + location.pathname + "?_x_tr_sl=en&_x_tr_tl=" + l + "&_x_tr_hl=" + l;
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function pick(){
   const h = location.hash.slice(1);
+  if (VIAGT) return "en";
   if (D.T[h]) return h;
   const b = (navigator.language || "en").slice(0,2);
   return D.T[b] ? b : "en";
@@ -397,12 +450,12 @@ function render(l){
   document.documentElement.lang = l;
   document.title = t.title;
   document.querySelectorAll("[data-t]").forEach(e => { e.textContent = t[e.dataset.t]; });
-  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+  $("langSel").value = l;
   $("legend").innerHTML = "<b>" + esc(t.legend) + "</b>" + ["ok","mix","folk","no"].map(k => '<span class="badge ' + k + '">' + esc(t["b_" + k]) + "</span>").join("");
   $("gal").innerHTML = D.PHOTOS.map(p => '<figure><img loading="lazy" src="' + p.f + '" alt="' + esc(p.c[l]) + '" width="800" height="600"><figcaption>' + esc(p.c[l]) + '<small>' + esc(t.photo) + ': ' + esc(p.by) + ', <a href="' + p.page + '" rel="noopener">' + p.lic + '</a>, Wikimedia Commons</small></figcaption></figure>').join("");
   let html = "";
   D.CARDS.forEach((c, i) => {
-    if (i in GSTART) html += (i ? "</div>" : "") + '<h2 class="group">' + esc(GROUPS[l][GSTART[i]]) + '</h2><div class="grid">';
+    if (i in GSTART) html += (i ? "</div>" : "") + '<h2 class="group" id="g' + GSTART[i] + '">' + esc(GROUPS[l][GSTART[i]]) + '</h2><div class="grid">';
     const how = t[c.k + "_how"].map(x => "<li>" + esc(x) + "</li>").join("");
     const src = c.s.map(n => '<a href="#src' + (n + 1) + '">[' + (n + 1) + "]</a>").join(" ");
     html += '<article class="exp ' + c.b + '"><div class="top"><span class="ico" aria-hidden="true">' + c.i + '</span><span class="badge ' + c.b + '">' + esc(t["b_" + c.b]) + "</span></div>"
@@ -414,8 +467,17 @@ function render(l){
   $("exps").innerHTML = html + "</div>";
   $("srcs").innerHTML = D.SRC.map((s, i) => '<li id="src' + (i + 1) + '"><a href="' + s[1] + '" rel="noopener">' + esc(s[0]) + "</a></li>").join("");
 }
-document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { history.replaceState(null, "", "#" + b.dataset.l); render(b.dataset.l); });
+{ const sel = $("langSel");
+  for (const [l, n] of Object.entries(NAMES)) sel.add(new Option(n, l));
+  const g = document.createElement("optgroup"); g.label = "Google Translate";
+  for (const [l, n] of Object.entries(GT)) g.appendChild(new Option(n + " ↗", "gt:" + l));
+  sel.appendChild(g);
+  sel.addEventListener("change", () => { const v = sel.value;
+    if (v.startsWith("gt:")) { location.href = gtURL(v.slice(3)); return; }
+    if (VIAGT) { location.href = "https://plantaseedling.github.io" + location.pathname + "#" + v; return; }
+    history.replaceState(null, "", "#" + v); render(v); }); }
 render(pick());
+{ const h = location.hash.slice(1); const go = () => { if (/^g\d$/.test(h) && $(h)) $(h).scrollIntoView(); }; go(); addEventListener("load", go); }
 </script>
 </body>
 </html>
