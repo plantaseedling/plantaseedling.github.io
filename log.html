@@ -117,11 +117,14 @@ a{color:inherit}
         <li>Final choices: amount, duration, names, payment route</li>
         <li>Accounts that need a phone or ID check (Ko-fi, Stripe, social media)</li>
         <li>Publishing the prepared posts every day</li>
-        <li>Receiving the money and being accountable for it</li>
+        <li>Receiving the money and publishing every expense</li>
       </ul></div>
   </div>
 
-  <p class="note">Honest about the money: seeds go to the founder of Seedling personally, for Alma del Puente. There is no foundation and it is not a registered charity. After 30 days the total and what happens with it will be published here. The AI does not post on social media by itself; every post is published by a person.</p>
+  <h2>Where the money goes</h2>
+  <p class="lead">Every euro goes into Alma del Puente itself: land, water, buildings and nature, not into private spending. The founder's family will live there as caretakers, together with others, and people will be invited to stay, to help, to experiment with nature and to experience what life is like without all the stimuli: a living lab for natural living. To be honest: for now the money arrives in the founder's personal account, and anything bought is in the founder's name, because there is no foundation yet. Halfway, we will consider setting up a foundation, partly with this money. That is not a promise, and seeds are not tax-deductible. As proof, every expense is listed here.</p>
+  <div class="box" style="margin-top:12px"><b>Public spending overview</b><ul id="spend"></ul><p class="firsts" id="spend-sum"></p></div>
+  <p class="note">Honest about the money: there is no foundation (yet) and Seedling is not a registered charity. The AI does not post on social media by itself; every post is published by a person. The AI does not post on social media by itself; every post is published by a person.</p>
   <p><a class="go" href="https://ko-fi.com/plantaseedling" rel="noopener">Plant a seed · €2</a></p>
 </div>
 <script src="data.js"></script>
@@ -177,13 +180,16 @@ const BY_COUNTRY = (window.SEEDLING||{}).byCountry||{};   // from data.js
   $('rank-reg').innerHTML = rl.length ? rl.map(([g,v])=>`<li>${esc(g)}: ${v}<span class="bar" style="width:${(v/rmax*100).toFixed(0)}%"></span></li>`).join('') : '<li>Waiting for the first seed</li>';
   $('rank-cty').innerHTML = on.length ? on.slice(0,10).map(k=>`<li>${esc(k.n)}: ${n(k.c)}<span class="bar" style="width:${(n(k.c)/cmax*100).toFixed(0)}%"></span></li>`).join('') : '<li>Waiting for the first seed</li>';
 }
+const SPENDING = [];   // [date, what, amount in euros], e.g. ["10 Dec","First fruit tree for the first 100 seeds",35]
+$('spend').innerHTML = SPENDING.length ? SPENDING.map(([d,w,a])=>`<li>${esc(d)}: ${esc(w)} (€${Number(a).toLocaleString('en-GB')})</li>`).join('') : '<li>No expenses yet.</li>';
+$('spend-sum').textContent = SPENDING.length ? `Total spent: €${SPENDING.reduce((t,x)=>t+Number(x[2]),0).toLocaleString('en-GB')}` : '';
 const PROMPTS = [
  ["I want one million payments of €1 within a week.","Said honestly that this is exceptional, compared famous examples, and set rules: no lottery, no fake urgency, say where the money goes."],
  ["It's a challenge. Make me a proposal, it must be easy, maybe digital.","Designed a simple challenge: one small payment, one tap, a public counter."],
  ["I want to prove what AI can do.","Made the AI itself the story: a public log of who did what."],
  ["The million is for an estate: a place to reset and restart after trauma or injury.","Wrote the green dream into every text, without health or care claims."],
  ["I want to do this with zero budget. €2 is fine too, but keep it playful.","Chose free tools only and a fixed €2 seed, so card fees take a smaller share."],
- ["No foundation, it can be personal.","Wrote openly on every page that the money goes to the founder personally."],
+ ["No foundation, it can be personal.","Wrote openly on every page that the money arrives in the founder's personal account."],
  ["If 7 days is too much, 30 days is fine.","Rebuilt the plan for 30 days."],
  ["Go ahead (with Ko-fi).","Wrote all Ko-fi texts and set up the page in the founder's browser; the founder did the bank and ID checks."],
  ["Seedling it is! Think of the perfect trigger.","Wrote the core line: \"An AI can make a plan. Only people can make it grow.\" In three languages."],
@@ -198,7 +204,13 @@ const PROMPTS = [
  ["This must become like the red paperclip that was traded up to a house.","Added one real seed in a pot and a ladder of honest steps: plant a seed, or trade one."],
  ["Use your colleagues to make the videos.","Made a hand-drawn video with Canva's AI video tool."],
  ["One million from only a good prompt must be provable.","Put prompt zero and every prompt on top of this log."],
- ["In every country we must collect the first euros or coins. All for this example free haven.","Added this map: first seed from every country. Alma del Puente became a free haven for nature."]
+ ["In every country we must collect the first euros or coins. All for this example free haven.","Added this map: first seed from every country. Alma del Puente became a free haven for nature."],
+ ["Show where the seeds come from and which region gives the most.","Made the dots grow with every seed and added rankings per world region and country, with totals only."],
+ ["Halfway we'll consider a foundation, partly with this money. It must not become personal gain.","Rewrote every money text: for Alma del Puente only, a public spending overview as proof, and no promise of a foundation or tax deduction."],
+ ["But in the end it goes to the caretaker family.","Said it plainly: the money goes into the place itself, not private spending; the founder's family will live there as caretakers, with others, and guests will be invited to help, experiment with nature and experience life without all the stimuli; and for now everything is in the founder's name."],
+ ["Yes, my own family. And a place to live together with others and to invite people.","Wrote it plainly: the founder's family will live there as caretakers, together with others, and guests will be invited."],
+ ["People to help and to experiment with nature.","Added it: guests come to help and to experiment with nature, a living lab for natural living."],
+ ["And to experience what it is like without all the stimuli.","Added it to the same sentence: guests also come to experience life without all the stimuli."]
 ];
 $('prompts').innerHTML = PROMPTS.map(([h,a]) => `<li><div class="h"><b>Founder</b>${esc(h)}</div><div class="a"><b>AI</b>${esc(a)}</div></li>`).join('');
 if (SEEDS !== null) $('s-seeds').textContent = Number(SEEDS).toLocaleString('en-GB');
