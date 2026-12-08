@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seedling: an AI is helping people go back to nature</title>
+<meta name="description" content="Everyone is invited. An AI made the plan, only people can make it grow. Plant a seed for €2 for Alma del Puente, a free haven for nature. 30 days, the whole world.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://plantaseedling.github.io/">
+<meta property="og:title" content="Seedling: everyone is invited 🌱">
+<meta property="og:description" content="An AI made the plan. Only people can make it grow. Plant a seed for €2.">
+<meta property="og:image" content="https://plantaseedling.github.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@plantaseedling">
+<meta name="theme-color" content="#4e7a34">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-180.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, open, eerlijk; een uitnodiging, geen druk
+   IDEA: een AI tekent de tuin, mensen planten hem
+   PICTURE: een kiemplantje in echte aarde, en een wereld vol stippen die groen worden
+   COLOUR and TYPE: crème naar salie, bladgroen, aarde; Fraunces + Archivo (zelfde huisstijl als Ko-fi en het logboek)
+   LAYOUT: telefoon eerst; één kolom, op groot scherm held in twee kolommen */
+:root{color-scheme:light dark;--bg:light-dark(#efeadb,#101a13);--bg2:light-dark(#dbe3cb,#0b140e);--card:light-dark(#fbf8ef,#17241b);--ink:light-dark(#2c3e26,#e8efe2);--mute:light-dark(#6b6550,#a9b6a2);--leaf:#5e9a42;--leaf2:#4e7a34;--vein:#cfe39a;--stem:#86ad52;--soil:#6e5037;--line:light-dark(#e2dcc8,#2a3a2e);--acc:light-dark(#3f6e2c,#9fd17a);--ai:#4e7a34;--ai2:light-dark(#e3eed6,#20351f);--hu:#8a6440;--hu2:light-dark(#f1e6d6,#2e2419)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2)) fixed;color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 20px Fraunces,Georgia,serif}
+.brand img{width:36px;height:36px;border-radius:50%}
+.lang{display:flex;gap:4px}
+.lang button{font:600 13px Archivo,sans-serif;min-width:44px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;padding:18px 0 8px}
+.kick{font-size:15px;color:var(--mute);font-weight:600}
+h1{font:600 clamp(36px,6.4vw,60px)/1.04 Fraunces,Georgia,serif;margin:8px 0 14px;text-wrap:balance}
+.sub{font-size:clamp(18px,2.4vw,22px);margin:0 0 6px;text-wrap:pretty}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:0 20px 50px -26px rgba(40,50,20,.45)}
+.plant{display:flex;justify-content:center}.plant svg{width:200px;height:200px}
+.price{text-align:center}.price b{font:600 46px/1 Fraunces,Georgia,serif;display:block}.price small{color:var(--mute);font-size:14px}
+.go{display:grid;place-items:center;text-decoration:none;margin-top:14px;width:100%;min-height:58px;border-radius:16px;background:var(--leaf2);color:#fbf8ef;font:600 18px Archivo,sans-serif;text-align:center;padding:0 12px}
+.go:hover{background:#3f6e2c}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0;text-align:center}
+.count{margin:14px 0 0;font-size:14px;color:var(--mute)}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;min-width:3px;background:linear-gradient(90deg,var(--leaf2),var(--leaf))}
+.many{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;padding:22px 0 6px;font:600 clamp(16px,2.2vw,20px)/1.3 Fraunces,Georgia,serif;color:var(--mute)}
+.many span:nth-child(odd){color:var(--acc)}
+section{padding:34px 0 6px}
+h2{font:600 clamp(26px,4vw,36px)/1.15 Fraunces,Georgia,serif;margin:0 0 10px;text-wrap:balance}
+.lead{max-width:64ch;margin:0 0 6px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ai2);color:var(--acc);font:600 18px Fraunces,Georgia,serif;margin-bottom:8px}
+.steps b{display:block}
+.map{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin:14px 0 6px}
+.map svg{width:100%;height:auto;display:block}
+.map .c{fill:color-mix(in srgb,var(--mute) 35%,transparent)}
+.map .on{fill:var(--ai);filter:drop-shadow(0 0 4px var(--ai))}
+.map text{font:600 9px Archivo,sans-serif;fill:var(--ink)}
+.small{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+.vid{display:flex;justify-content:center}
+.vid video{width:100%;max-width:300px;aspect-ratio:9/16;border-radius:22px;background:#000;box-shadow:0 20px 50px -26px rgba(40,50,20,.6)}
+.p0{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--hu);border-radius:16px;padding:16px 18px;margin:16px 0}
+.p0 q{display:block;font:600 clamp(20px,3.2vw,26px)/1.3 Fraunces,Georgia,serif;margin:4px 0}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.box ul{margin:8px 0 0;padding-left:18px}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px}
+.tag.ai{background:var(--ai2);color:var(--acc)}.tag.hu{background:var(--hu2);color:light-dark(#8a6440,#d6b48c)}
+.btn2{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Archivo,sans-serif;text-decoration:none;cursor:pointer;margin:6px 8px 0 0}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 8px}
+.faq summary{font-weight:600;cursor:pointer}
+.faq p{margin:8px 0 0}
+.social{display:flex;flex-wrap:wrap;gap:0}
+footer{padding:36px 0 48px;font-size:14px;color:var(--mute)}
+.final{text-align:center;padding:40px 0 10px}
+.final .go{max-width:420px;margin:16px auto 0}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}.steps,.split{grid-template-columns:1fr}.hero{gap:10px}}
+@media(prefers-reduced-motion:no-preference){.grow{transform-origin:105px 172px;animation:g .8s ease-out}@keyframes g{from{transform:scale(.85);opacity:.4}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="#top"><img src="icon-180.jpg" alt="" width="36" height="36">Seedling</a>
+  <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="nl">NL</button><button data-l="es">ES</button></div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div>
+    <div class="kick" id="day"></div>
+    <h1 data-t="h1"></h1>
+    <p class="sub" data-t="sub"></p>
+    <p class="lead" data-t="lead"></p>
+  </div>
+  <div class="card">
+    <div class="plant"><svg id="plant" viewBox="0 0 210 210" role="img"></svg></div>
+    <div class="price"><b>€2</b><small data-t="one"></small></div>
+    <div class="count" id="count"></div>
+    <a class="go" href="https://ko-fi.com/plantaseedling" rel="noopener" data-t="go"></a>
+    <p class="hint" data-t="hint"></p>
+  </div>
+</div>
+
+<div class="many" lang="mul" aria-label="Plant a seed, in many languages"><span>Plant a seed</span><span lang="es">Planta una semilla</span><span lang="zh">种下一颗种子</span><span lang="hi">एक बीज बोइए</span><span lang="ar" dir="rtl">ازرع بذرة</span><span lang="fr">Plante une graine</span><span lang="pt">Plante uma semente</span><span lang="sw">Panda mbegu</span><span lang="de">Pflanze einen Samen</span><span lang="it">Pianta un seme</span><span lang="nl">Plant een zaadje</span></div>
+
+<section id="how">
+  <h2 data-t="howH"></h2>
+  <ol class="steps">
+    <li><b data-t="s1h"></b><span data-t="s1"></span></li>
+    <li><b data-t="s2h"></b><span data-t="s2"></span></li>
+    <li><b data-t="s3h"></b><span data-t="s3"></span></li>
+  </ol>
+</section>
+
+<section id="map">
+  <h2 data-t="mapH"></h2>
+  <p class="lead" data-t="map"></p>
+  <div class="map"><svg id="world" viewBox="0 20 720 250" role="img" aria-label="World map: countries with a first seed"></svg></div>
+  <p class="small" id="firsts"></p>
+  <p class="small" id="updated"></p>
+</section>
+
+<section id="dream">
+  <div class="two">
+    <div>
+      <h2 data-t="dreamH"></h2>
+      <p class="lead" data-t="dream1"></p>
+      <p class="lead" data-t="dream2"></p>
+      <p class="small" data-t="dream3"></p>
+    </div>
+    <div class="card" style="text-align:center"><p class="lead" data-t="watch"></p><a class="btn2" href="https://www.tiktok.com/@plantaseedling" rel="noopener" data-t="watchBtn"></a></div>
+  </div>
+</section>
+
+<section id="ai">
+  <h2 data-t="aiH"></h2>
+  <p class="lead" data-t="ai"></p>
+  <div class="p0"><span class="small" data-t="p0s"></span>
+    <q>I want to get one million payments of €1 into my bank account within one week.</q>
+    <span class="small" data-t="p0e"></span></div>
+  <div class="split">
+    <div class="box"><span class="tag ai">AI</span><ul data-l="aiList"></ul></div>
+    <div class="box"><span class="tag hu" data-t="human"></span><ul data-l="huList"></ul></div>
+  </div>
+  <a class="btn2" href="log.html" data-t="logBtn"></a>
+</section>
+
+<section id="honest" class="faq">
+  <h2 data-t="honH"></h2>
+  <details open><summary data-t="q1"></summary><p data-t="a1"></p></details>
+  <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+  <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+  <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+  <details><summary data-t="q5"></summary><p data-t="a5"></p></details>
+</section>
+
+<section id="share">
+  <h2 data-t="shareH"></h2>
+  <p class="lead" data-t="share"></p>
+  <button class="btn2" id="shareBtn" type="button" data-t="shareBtn"></button>
+  <div class="social">
+    <a class="btn2" href="https://www.instagram.com/plantaseedling.challenge/" rel="noopener">Instagram @plantaseedling.challenge</a>
+    <a class="btn2" href="https://www.tiktok.com/@plantaseedling" rel="noopener">TikTok @plantaseedling</a>
+    <a class="btn2" href="https://x.com/plantaseedling" rel="noopener">X @plantaseedling</a>
+  </div>
+</section>
+
+<div class="final">
+  <h2 data-t="finalH"></h2>
+  <a class="go" href="https://ko-fi.com/plantaseedling" rel="noopener" data-t="go"></a>
+</div>
+</main>
+
+<footer data-t="foot"></footer>
+</div>
+
+<script src="data.js"></script>
+<script src="map.js"></script>
+<script>
+{
+const KOFI = "https://ko-fi.com/plantaseedling";
+const GOAL = 1000000, START = "2026-12-08", DAYS = 30;
+const D = window.SEEDLING || {seeds:0, euros:0, byCountry:{}, updated:null};
+const T = {
+ en:{
+  day:(d)=>d<1?"Everyone is invited · starts soon":d>DAYS?"Everyone is invited · the 30 days are over":`Everyone is invited · day ${d} of ${DAYS}`,
+  h1:"An AI is helping people go back to nature.",
+  sub:"An AI made the plan. Only people can make it grow.",
+  lead:"Seedling is a 30-day challenge open to the whole world: 500,000 seeds of €2 to grow Alma del Puente, a free haven for nature and a quiet place to rest. Can one good prompt and a lot of people make it real?",
+  one:"one seed",go:"Plant a seed · €2",hint:"Opens our Ko-fi page. Any card, from any country.",
+  people:(n,e)=>`${n} seeds planted · €${e} of €1,000,000`,
+  howH:"How it works",
+  s1h:"Tap the button",s1:"You go to our page on Ko-fi, a safe and well-known payment site.",
+  s2h:"Plant one seed for €2",s2:"Pay with any card, from any country. No account needed.",
+  s3h:"Your country lights up",s3:"The first seed from your country turns its dot green on the world map, and it grows with every seed after that.",
+  mapH:"First seed from every country",
+  map:"Every dot is a country. Only totals per country are shown, never names or places. A country that is not on the map yet is added with its first seed.",
+  firsts:(k)=>k?`Seeds from ${k} ${k===1?"country":"countries"} so far.`:"No country yet. Who plants the first seed from yours?",
+  updated:(t)=>`Last update: ${t}. The map is updated every two hours.`,
+  dreamH:"What will it grow?",
+  dream1:"Alma del Puente: a free haven for nature, where plants, animals, soil and water get space first. And a place for people to get back to basics and start again, for example after trauma or injury.",
+  dream2:"A choice for calm: little artificial light, silence, as little wifi and phone-mast radiation as possible, and no chemicals. We promise no cure. It is simply a place to rest.",
+  watch:"See the seed grow in our short video.",watchBtn:"Watch on TikTok",
+  dream3:"Yes, it is a paradox: AI uses energy too, and we say so. Here it is used once, to help people go back to nature.",
+  aiH:"Built by AI. Grown by people.",
+  ai:"This whole challenge started with one prompt. The AI (Claude) made the plan, the texts, the images, the video, this website and the daily log. A person did what only a person can do. Everything is in the public log, nothing left out.",
+  p0s:"Prompt zero · 6 December 2026 · the founder to the AI (translated from Dutch)",
+  p0e:"Everything on this page grew from that one prompt.",
+  human:"Human",
+  aiList:["The plan and a reality check","All texts, in simple English, Dutch and Spanish","Images, video, share cards and this website","The daily posts and the public log","The world map, updated every two hours"],
+  huList:["The goal and the dream behind it","The final choices: price, name, payment route","Accounts that need a phone or ID check","Pressing \"post\" every day","Receiving the money and being accountable for it"],
+  logBtn:"Read the full log, prompt by prompt →",
+  honH:"Honest answers",
+  q1:"Where does my money go?",a1:"To the creator of Seedling personally, for Alma del Puente. There is no foundation and it is not a registered charity. After 30 days we publish here how much was raised and what happens with it.",
+  q2:"Is this a lottery or a prize game?",a2:"No. There is nothing to win and no hidden costs. One seed is €2. You can plant more seeds if you like, but one is plenty.",
+  q3:"Is the payment safe?",a3:"You pay on Ko-fi, with Stripe. We never see your card details, we never ask for login details, and we never message you first asking for money.",
+  q4:"Why €2?",a4:"So that card fees take only a small part. Seedling started as \"one million times €1\". At €2, half as many seeds reach the same €1 million.",
+  q5:"Will it really reach €1 million?",a5:"Honestly: probably not. It is a big experiment, and that is the point. Every seed is real, and the log shows exactly how far we get.",
+  shareH:"Everyone is invited",
+  share:"Seedling only grows when people pass it on. Sharing is free and counts just as much.",
+  shareBtn:"Share Seedling",shared:"Link copied ✓",
+  shareText:"An AI made the plan. Only people can make it grow 🌱 Plant a seed for €2:",
+  finalH:"Plant your seed. Let it grow.",
+  foot:"Seedling · a 30-day challenge, 8 December 2026 to 6 January 2027 · made by an AI, grown by people · no tracking, no cookies on this site"
+ },
+ nl:{
+  day:(d)=>d<1?"Iedereen is welkom · start binnenkort":d>DAYS?"Iedereen is welkom · de 30 dagen zijn voorbij":`Iedereen is welkom · dag ${d} van ${DAYS}`,
+  h1:"Een AI helpt mensen terug naar de natuur.",
+  sub:"Een AI maakte het plan. Alleen mensen kunnen het laten groeien.",
+  lead:"Seedling is een challenge van 30 dagen voor de hele wereld: 500.000 zaadjes van €2 om Alma del Puente te laten groeien, een vrijplaats voor de natuur en een stille plek om tot rust te komen. Kunnen één goede prompt en heel veel mensen het waarmaken?",
+  one:"één zaadje",go:"Plant een zaadje · €2",hint:"Opent onze Ko-fi-pagina. Elke pas, uit elk land.",
+  people:(n,e)=>`${n} zaadjes geplant · €${e} van €1.000.000`,
+  howH:"Zo werkt het",
+  s1h:"Tik op de knop",s1:"Je gaat naar onze pagina op Ko-fi, een veilige en bekende betaalsite.",
+  s2h:"Plant één zaadje voor €2",s2:"Betaal met elke pas, uit elk land. Geen account nodig.",
+  s3h:"Jouw land licht op",s3:"Het eerste zaadje uit jouw land kleurt de stip groen op de wereldkaart, en die groeit met elk zaadje erna.",
+  mapH:"Het eerste zaadje uit elk land",
+  map:"Elke stip is een land. We tonen alleen totalen per land, nooit namen of plaatsen. Een land dat nog niet op de kaart staat, komt erbij met het eerste zaadje.",
+  firsts:(k)=>k?`Tot nu toe zaadjes uit ${k} ${k===1?"land":"landen"}.`:"Nog geen enkel land. Wie plant het eerste zaadje uit het jouwe?",
+  updated:(t)=>`Laatst bijgewerkt: ${t}. De kaart wordt elke twee uur bijgewerkt.`,
+  dreamH:"Wat groeit er?",
+  dream1:"Alma del Puente: een vrijplaats voor de natuur, waar planten, dieren, bodem en water eerst ruimte krijgen. En een plek om terug te gaan naar de basis en opnieuw te beginnen, bijvoorbeeld na een trauma of blessure.",
+  dream2:"Een keuze voor rust: weinig kunstlicht, stilte, zo min mogelijk wifi en zendmasten, en geen chemicaliën. We beloven geen genezing. Het is gewoon een plek om tot rust te komen.",
+  watch:"Zie het zaadje groeien in onze korte video.",watchBtn:"Bekijk op TikTok",
+  dream3:"Ja, het is een paradox: AI gebruikt ook energie, en dat zeggen we eerlijk. Hier wordt die één keer ingezet om mensen terug naar de natuur te helpen.",
+  aiH:"Gebouwd door AI. Gekweekt door mensen.",
+  ai:"Deze hele challenge begon met één prompt. De AI (Claude) maakte het plan, de teksten, de beelden, de video, deze website en het dagelijkse logboek. Een mens deed wat alleen een mens kan. Alles staat in het openbare logboek, niets weggelaten.",
+  p0s:"Prompt nul · 6 december 2026 · de maker aan de AI",
+  p0e:"Alles op deze pagina groeide uit die ene prompt.",
+  human:"Mens",
+  aiList:["Het plan en een eerlijke inschatting","Alle teksten, in eenvoudig Engels, Nederlands en Spaans","Beelden, video, deelkaarten en deze website","De dagelijkse posts en het openbare logboek","De wereldkaart, elke twee uur bijgewerkt"],
+  huList:["Het doel en de droom erachter","De eindkeuzes: prijs, naam, betaalroute","Accounts met een telefoon- of ID-check","Elke dag op \"plaatsen\" drukken","Het geld ontvangen en er verantwoording over afleggen"],
+  logBtn:"Lees het hele logboek, prompt voor prompt →",
+  honH:"Eerlijke antwoorden",
+  q1:"Waar gaat mijn geld naartoe?",a1:"Naar de maker van Seedling persoonlijk, voor Alma del Puente. Er is geen stichting en het is geen erkend goed doel. Na 30 dagen maken we hier openbaar hoeveel er binnenkwam en wat ermee gebeurt.",
+  q2:"Is dit een loterij of een prijsspel?",a2:"Nee. Er valt niets te winnen en er zijn geen verborgen kosten. Eén zaadje is €2. Je mag er meer planten, maar één is genoeg.",
+  q3:"Is betalen veilig?",a3:"Je betaalt op Ko-fi, met Stripe. Wij zien je kaartgegevens nooit, vragen nooit om inloggegevens en sturen je nooit uit onszelf een betaalverzoek.",
+  q4:"Waarom €2?",a4:"Zodat de kaartkosten maar een klein deel zijn. Seedling begon als \"een miljoen keer €1\". Met €2 halen half zoveel zaadjes dezelfde €1 miljoen.",
+  q5:"Wordt het echt €1 miljoen?",a5:"Eerlijk: waarschijnlijk niet. Het is een groot experiment, en daar gaat het om. Elk zaadje is echt, en het logboek laat precies zien hoe ver we komen.",
+  shareH:"Iedereen is welkom",
+  share:"Seedling groeit alleen als mensen het doorgeven. Delen is gratis en telt net zo goed.",
+  shareBtn:"Deel Seedling",shared:"Link gekopieerd ✓",
+  shareText:"Een AI maakte het plan. Alleen mensen kunnen het laten groeien 🌱 Plant een zaadje voor €2:",
+  finalH:"Plant je zaadje. Laat het groeien.",
+  foot:"Seedling · een challenge van 30 dagen, 8 december 2026 tot 6 januari 2027 · gemaakt door een AI, gekweekt door mensen · geen tracking, geen cookies op deze site"
+ },
+ es:{
+  day:(d)=>d<1?"Todo el mundo está invitado · empieza pronto":d>DAYS?"Todo el mundo está invitado · los 30 días han terminado":`Todo el mundo está invitado · día ${d} de ${DAYS}`,
+  h1:"Una IA está ayudando a la gente a volver a la naturaleza.",
+  sub:"Una IA hizo el plan. Solo las personas pueden hacerlo crecer.",
+  lead:"Seedling es un reto de 30 días abierto a todo el mundo: 500.000 semillas de 2 € para hacer crecer Alma del Puente, un refugio libre para la naturaleza y un lugar tranquilo para descansar. ¿Pueden un buen prompt y muchísimas personas hacerlo realidad?",
+  one:"una semilla",go:"Planta una semilla · 2 €",hint:"Abre nuestra página de Ko-fi. Cualquier tarjeta, de cualquier país.",
+  people:(n,e)=>`${n} semillas plantadas · ${e} € de 1.000.000 €`,
+  howH:"Cómo funciona",
+  s1h:"Toca el botón",s1:"Vas a nuestra página en Ko-fi, una web de pago segura y conocida.",
+  s2h:"Planta una semilla por 2 €",s2:"Paga con cualquier tarjeta, desde cualquier país. Sin crear cuenta.",
+  s3h:"Tu país se ilumina",s3:"La primera semilla de tu país pone su punto en verde en el mapa, y crece con cada semilla que llega después.",
+  mapH:"La primera semilla de cada país",
+  map:"Cada punto es un país. Solo mostramos totales por país, nunca nombres ni lugares. Un país que aún no está en el mapa se añade con su primera semilla.",
+  firsts:(k)=>k?`Hasta ahora, semillas de ${k} ${k===1?"país":"países"}.`:"Aún ningún país. ¿Quién planta la primera semilla del tuyo?",
+  updated:(t)=>`Última actualización: ${t}. El mapa se actualiza cada dos horas.`,
+  dreamH:"¿Qué va a crecer?",
+  dream1:"Alma del Puente: un refugio libre para la naturaleza, donde plantas, animales, suelo y agua tienen espacio primero. Y un lugar para volver a lo básico y empezar de nuevo, por ejemplo tras un trauma o una lesión.",
+  dream2:"Una elección por la calma: poca luz artificial, silencio, lo mínimo posible de wifi y antenas, y nada de químicos. No prometemos curar nada. Es simplemente un lugar para descansar.",
+  watch:"Mira crecer la semilla en nuestro vídeo corto.",watchBtn:"Ver en TikTok",
+  dream3:"Sí, es una paradoja: la IA también usa energía, y lo decimos. Aquí se usa una vez, para ayudar a la gente a volver a la naturaleza.",
+  aiH:"Hecho por una IA. Cultivado por personas.",
+  ai:"Todo este reto empezó con un solo prompt. La IA (Claude) hizo el plan, los textos, las imágenes, el vídeo, esta web y el diario. Una persona hizo lo que solo una persona puede hacer. Todo está en el diario público, sin omitir nada.",
+  p0s:"Prompt cero · 6 de diciembre de 2026 · el creador a la IA (traducido del neerlandés)",
+  p0e:"Todo lo que ves aquí creció de ese único prompt.",
+  human:"Persona",
+  aiList:["El plan y una evaluación honesta","Todos los textos, en inglés sencillo, neerlandés y español","Imágenes, vídeo, tarjetas para compartir y esta web","Las publicaciones diarias y el diario público","El mapa del mundo, actualizado cada dos horas"],
+  huList:["La meta y el sueño detrás de ella","Las decisiones finales: precio, nombre, forma de pago","Las cuentas que piden teléfono o documento","Pulsar \"publicar\" cada día","Recibir el dinero y rendir cuentas"],
+  logBtn:"Lee el diario completo, prompt a prompt →",
+  honH:"Respuestas honestas",
+  q1:"¿A dónde va mi dinero?",a1:"Al creador de Seedling personalmente, para Alma del Puente. No hay fundación y no es una ONG registrada. Tras 30 días publicaremos aquí cuánto se reunió y qué se hace con ello.",
+  q2:"¿Es una lotería o un sorteo?",a2:"No. No hay nada que ganar ni costes ocultos. Una semilla cuesta 2 €. Puedes plantar más si quieres, pero con una basta.",
+  q3:"¿Es seguro pagar?",a3:"Pagas en Ko-fi, con Stripe. Nunca vemos los datos de tu tarjeta, nunca pedimos datos de acceso y nunca te escribimos primero para pedirte dinero.",
+  q4:"¿Por qué 2 €?",a4:"Para que las comisiones de la tarjeta sean solo una parte pequeña. Seedling empezó como \"un millón de veces 1 €\". Con 2 €, la mitad de semillas llega al mismo millón.",
+  q5:"¿De verdad llegará al millón?",a5:"Con sinceridad: probablemente no. Es un gran experimento, y de eso se trata. Cada semilla es real, y el diario muestra exactamente hasta dónde llegamos.",
+  shareH:"Todo el mundo está invitado",
+  share:"Seedling solo crece si la gente lo comparte. Compartir es gratis y cuenta igual.",
+  shareBtn:"Comparte Seedling",shared:"Enlace copiado ✓",
+  shareText:"Una IA hizo el plan. Solo las personas pueden hacerlo crecer 🌱 Planta una semilla por 2 €:",
+  finalH:"Planta tu semilla. Déjala crecer.",
+  foot:"Seedling · un reto de 30 días, del 8 de diciembre de 2026 al 6 de enero de 2027 · hecho por una IA, cultivado por personas · sin rastreo ni cookies en esta web"
+ }
+};
+const $ = id => document.getElementById(id);
+const LOC = {en:'en-GB', nl:'nl-NL', es:'es-ES'};
+let lang = 'en';
+const nav = (navigator.language || 'en').slice(0, 2); if (T[nav]) lang = nav;
+const h0 = location.hash.slice(1); if (T[h0]) lang = h0;
+
+// plant, same drawing as the payment page; grows a little with the number of seeds
+const soilDots = (() => { let s = '', r = 11; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  const c = ['#5a4130', '#8b6847', '#4a3526', '#9c7a55'];
+  for (let i = 0; i < 170; i++) { const x = -74 + rnd() * 148, ym = -22 * (1 - (x / 78) ** 2), y = ym * 0.85 + rnd() * (5 - ym * 0.85);
+    s += `<circle cx="${(105 + x).toFixed(1)}" cy="${(180 + y).toFixed(1)}" r="${(0.8 + rnd() * 1.6).toFixed(1)}" fill="${c[i % 4]}"/>`; }
+  return s; })();
+function leaf(x, y, ang, L, W, dark, light) {
+  const a = ang * Math.PI / 180;
+  const p = (u, v) => (x + u * Math.cos(a) - v * Math.sin(a)).toFixed(1) + ',' + (y + u * Math.sin(a) + v * Math.cos(a)).toFixed(1);
+  const up = [], lo = [], hi = [], mid = [];
+  for (let i = 0; i <= 24; i++) { const t = i / 24, sw = Math.sin(Math.PI * t) ** 0.8;
+    up.push(p(L * t, W * sw * (1 - .25 * t))); lo.unshift(p(L * t, -W * .85 * sw)); hi.push(p(L * t, W * .85 * sw * (1 - .25 * t))); mid.unshift(p(L * t, 0)); }
+  let veins = '';
+  for (let k = 1; k < 6; k++) { const t = k / 6.5;
+    veins += `<polyline points="${p(L * t, 0)} ${p(L * (t + .1), W * .55 * Math.sin(Math.PI * t))}" stroke="#d6e9a6" stroke-opacity=".5" stroke-width="1" fill="none"/><polyline points="${p(L * t, 0)} ${p(L * (t + .1), -W * .5 * Math.sin(Math.PI * t))}" stroke="#d6e9a6" stroke-opacity=".4" stroke-width="1" fill="none"/>`; }
+  return `<polygon points="${up.join(' ')} ${lo.join(' ')}" fill="${dark}"/><polygon points="${hi.join(' ')} ${mid.join(' ')}" fill="${light}"/><polyline points="${p(0, 0)} ${p(L, 0)}" stroke="var(--vein)" stroke-width="1.6" fill="none"/>${veins}`;
+}
+{ const g = Math.min(1, Math.log10(1 + (D.seeds || 0)) / 5.7); // 0 at 0 seeds, 1 at 500,000
+  const top = Math.round(84 - g * 40), s = 1 + g * .5;
+  $('plant').innerHTML = `<ellipse cx="108" cy="190" rx="86" ry="9" fill="#000" opacity=".12"/>
+  <path d="M29 186 Q105 142 181 186 Z" fill="var(--soil)"/>${soilDots}
+  <g class="grow"><path d="M104 178 C 99 150, 114 ${top + 30}, 108 ${top}" stroke="var(--stem)" stroke-width="6" fill="none" stroke-linecap="round"/>
+  ${leaf(108, top, 200, 52 * s, 19 * s, '#4e7a34', '#6a9e45')}${leaf(108, top, -28, 58 * s, 20 * s, '#557f37', '#78ad4c')}</g>
+  <ellipse cx="128" cy="170" rx="6" ry="3.5" fill="#c9ad79"/>`; }
+
+const on = drawSeedMap($('world'), D.byCountry || {});
+
+function render() {
+  const t = T[lang], loc = LOC[lang];
+  document.documentElement.lang = lang;
+  for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', b.dataset.l === lang);
+  for (const el of document.querySelectorAll('[data-t]')) { const v = t[el.dataset.t]; if (typeof v === 'string') el.textContent = v; }
+  for (const el of document.querySelectorAll('ul[data-l]')) { el.textContent = ''; for (const x of t[el.dataset.l]) { const li = document.createElement('li'); li.textContent = x; el.appendChild(li); } }
+  const [y, m, d] = START.split('-').map(Number);
+  const day = Math.floor((Date.now() - new Date(y, m - 1, d)) / 864e5) + 1;
+  $('day').textContent = t.day(day);
+  $('plant').setAttribute('aria-label', lang === 'nl' ? 'Een kiemplantje' : lang === 'es' ? 'Un brote' : 'A seedling');
+  $('count').textContent = t.people(Number(D.seeds || 0).toLocaleString(loc), Number(D.euros || 0).toLocaleString(loc));
+  const bar = document.createElement('div'); bar.className = 'bar';
+  const fill = document.createElement('i'); fill.style.width = Math.min(100, (D.euros || 0) / GOAL * 100).toFixed(3) + '%';
+  bar.appendChild(fill); $('count').appendChild(bar);
+  $('firsts').textContent = t.firsts(on.length);
+  $('updated').textContent = D.updated ? t.updated(new Date(D.updated).toLocaleString(loc, {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit', timeZoneName:'short'})) : '';
+}
+for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => { lang = b.dataset.l; try { history.replaceState(null, '', '#' + lang); } catch (e) {} render(); });
+$('shareBtn').addEventListener('click', async () => {
+  const url = 'https://plantaseedling.github.io/', t = T[lang];
+  if (navigator.share) { try { await navigator.share({title: 'Seedling', text: t.shareText, url}); } catch (e) {} return; }
+  try { await navigator.clipboard.writeText(t.shareText + ' ' + url); $('shareBtn').textContent = t.shared; setTimeout(render, 2500); } catch (e) { location.href = 'https://x.com/intent/post?text=' + encodeURIComponent(t.shareText + ' ' + url); }
+});
+render();
+}
+</script>
+</body>
+</html>
