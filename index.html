@@ -127,6 +127,11 @@ footer{padding:36px 0 48px;font-size:14px;color:var(--mute)}
   </div>
 </section>
 
+<section id="who">
+  <h2 data-t="whoH"></h2>
+  <p class="lead" data-t="who"></p>
+</section>
+
 <section id="how">
   <h2 data-t="howH"></h2>
   <ol class="steps">
@@ -209,6 +214,7 @@ const T = {
   map:"Every dot is a country. Only totals per country are shown, never names or places. A country that is not on the map yet is added with its first seed.",
   firsts:(k)=>k?`Seeds from ${k} ${k===1?"country":"countries"} so far.`:"No country yet. Who plants the first seed from yours?",
   updated:(t)=>`Last update: ${t}. The map is updated every two hours.`,
+  whoH:"Who we are",who:"A family of four, with a little dog and a few rescued cats who had nowhere else to go. We dream of a quiet place close to nature, where we can live together with others, welcome guests and give the land back to plants, animals, soil and water. That place is Alma del Puente.",
   dreamH:"The dream",
   dream1:"Alma del Puente: a free haven for nature, and a home to live, help and grow together.",
   dream2:"Sun, water, soil and people. Little artificial light, silence, no chemicals. The founder's family will live there as caretakers, together with others, and guests come to help, to experiment with nature and to experience life without all the stimuli. Every seed brings it a little closer.",
@@ -250,6 +256,7 @@ const T = {
   map:"Elke stip is een land. We tonen alleen totalen per land, nooit namen of plaatsen. Een land dat nog niet op de kaart staat, komt erbij met het eerste zaadje.",
   firsts:(k)=>k?`Tot nu toe zaadjes uit ${k} ${k===1?"land":"landen"}.`:"Nog geen enkel land. Wie plant het eerste zaadje uit het jouwe?",
   updated:(t)=>`Laatst bijgewerkt: ${t}. De kaart wordt elke twee uur bijgewerkt.`,
+  whoH:"Wie wij zijn",who:"Een gezin van vier, met een hondje en een paar opgevangen katten die nergens anders heen konden. We dromen van een rustige plek dicht bij de natuur, waar we samen met anderen wonen, gasten ontvangen en de grond teruggeven aan planten, dieren, bodem en water. Die plek is Alma del Puente.",
   dreamH:"De droom",
   dream1:"Alma del Puente: een vrijplaats voor de natuur, en een thuis om samen te wonen, te helpen en te groeien.",
   dream2:"Zon, water, aarde en mensen. Weinig kunstlicht, stilte, geen chemicaliën. Het gezin van de maker gaat er wonen als beheerders, samen met anderen, en gasten komen helpen, experimenteren met de natuur en ervaren hoe het leven is zonder alle prikkels. Elk zaadje brengt het een stukje dichterbij.",
@@ -291,6 +298,7 @@ const T = {
   map:"Cada punto es un país. Solo mostramos totales por país, nunca nombres ni lugares. Un país que aún no está en el mapa se añade con su primera semilla.",
   firsts:(k)=>k?`Hasta ahora, semillas de ${k} ${k===1?"país":"países"}.`:"Aún ningún país. ¿Quién planta la primera semilla del tuyo?",
   updated:(t)=>`Última actualización: ${t}. El mapa se actualiza cada dos horas.`,
+  whoH:"Quiénes somos",who:"Una familia de cuatro, con un perrito y unos gatos rescatados que no tenían otro lugar adonde ir. Soñamos con un lugar tranquilo cerca de la naturaleza, donde vivir junto a otras personas, recibir a invitados y devolver la tierra a las plantas, los animales, el suelo y el agua. Ese lugar es Alma del Puente.",
   dreamH:"El sueño",
   dream1:"Alma del Puente: un refugio libre para la naturaleza, y un hogar para vivir, ayudar y crecer juntos.",
   dream2:"Sol, agua, tierra y personas. Poca luz artificial, silencio, sin químicos. La familia del creador vivirá allí como guardesa, junto con otras personas, y vendrán invitados a ayudar, a experimentar con la naturaleza y a vivir la vida sin tantos estímulos. Cada semilla lo acerca un poco más.",

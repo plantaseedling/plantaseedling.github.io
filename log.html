@@ -82,6 +82,8 @@ a{color:inherit}
 
   <div class="legend"><span><span class="tag ai">AI</span> work and decisions by the AI (Claude)</span><span><span class="tag hu">Human</span> work and decisions by the founder</span></div>
 
+  <div class="box" style="margin:12px 0 6px"><b>Who we are</b><p style="margin:6px 0 0">A family of four, with a little dog and a few rescued cats who had nowhere else to go. We dream of a quiet place close to nature, where we can live together with others, welcome guests and give the land back to plants, animals, soil and water. That place is Alma del Puente.</p></div>
+
   <h2>First seed from every country</h2>
   <p class="lead">Every dot is a country. It turns green when the first seed from there is planted, and grows with every seed after that. Only totals per country are shown, never names or places. Anyone can join with a card from any country: Ko-fi takes the payment in euros and your bank converts it. Only the country is shown, never a name.</p>
   <div class="map"><svg id="map" viewBox="0 20 720 250" role="img" aria-label="World map of countries with a first seed"></svg></div>
@@ -212,7 +214,8 @@ const PROMPTS = [
  ["Yes, my own family. And a place to live together with others and to invite people.","Wrote it plainly: the founder's family will live there as caretakers, together with others, and guests will be invited."],
  ["People to help and to experiment with nature.","Added it: guests come to help and to experiment with nature, a living lab for natural living."],
  ["And to experience what it is like without all the stimuli.","Added it to the same sentence: guests also come to experience life without all the stimuli."],
- ["Too much about the prompt. We have a dream! That is what counts.","Put the dream at the top and turned the prompts into this small footnote."]
+ ["Too much about the prompt. We have a dream! That is what counts.","Put the dream at the top and turned the prompts into this small footnote."],
+ ["Add who we are, without our names: a family of four, a little dog and rescued cats.","Wrote a short 'Who we are', using only what the founder told."]
 ];
 $('prompts').innerHTML = PROMPTS.map(([h,a]) => `<li><div class="h"><b>Founder</b>${esc(h)}</div><div class="a"><b>AI</b>${esc(a)}</div></li>`).join('');
 if (SEEDS !== null) $('s-seeds').textContent = Number(SEEDS).toLocaleString('en-GB');
