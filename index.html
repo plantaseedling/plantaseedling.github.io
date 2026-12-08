@@ -88,6 +88,8 @@ h2{font:600 clamp(26px,4vw,36px)/1.15 Fraunces,Georgia,serif;margin:0 0 10px;tex
 .faq summary{font-weight:600;cursor:pointer}
 .faq p{margin:8px 0 0}
 .social{display:flex;flex-wrap:wrap;gap:0}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 0}.pics figure{margin:0;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line)}.pics img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.pics figcaption{font-size:12px;color:var(--mute);padding:6px 10px}.pics figcaption a{color:var(--mute)}
+@media(max-width:560px){.pics{grid-template-columns:1fr 1fr}.pics figure:nth-child(3){display:none}}
 footer{padding:36px 0 48px;font-size:14px;color:var(--mute)}
 .final{text-align:center;padding:40px 0 10px}
 .final .go{max-width:420px;margin:16px auto 0}
@@ -134,6 +136,12 @@ footer{padding:36px 0 48px;font-size:14px;color:var(--mute)}
     </div>
     <div class="card" style="text-align:center"><p class="lead" data-t="watch"></p><a class="btn2" href="https://www.tiktok.com/@plantaseedling" rel="noopener" data-t="watchBtn"></a></div>
   </div>
+  <div class="pics">
+    <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Jorddomer_-_earth_domes_-_raw_house_-_rekkehus_-_-_Dyssekilde_%C3%B8kolandsby_ecovillage_Denmark.jpg/960px-Jorddomer_-_earth_domes_-_raw_house_-_rekkehus_-_-_Dyssekilde_%C3%B8kolandsby_ecovillage_Denmark.jpg" alt="" width="800" height="600"><figcaption>Dyssekilde, Denmark · Øyvind Holmstad, <a href="https://commons.wikimedia.org/wiki/File:Jorddomer_-_earth_domes_-_raw_house_-_rekkehus_-_-_Dyssekilde_%C3%B8kolandsby_ecovillage_Denmark.jpg" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+    <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Agroforestry_in_Masaka._VI_Agroforestry.jpg/960px-Agroforestry_in_Masaka._VI_Agroforestry.jpg" alt="" width="800" height="600"><figcaption>Masaka, Uganda · NatureDan, <a href="https://commons.wikimedia.org/wiki/File:Agroforestry_in_Masaka._VI_Agroforestry.jpg" rel="noopener">CC BY-SA 3.0</a></figcaption></figure>
+    <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Cordwood_wall_with_bottles_J2.JPG/960px-Cordwood_wall_with_bottles_J2.JPG" alt="" width="800" height="600"><figcaption>Jamain, <a href="https://commons.wikimedia.org/wiki/File:Cordwood_wall_with_bottles_J2.JPG" rel="noopener">CC BY-SA 3.0</a></figcaption></figure>
+  </div>
+  <p class="small"><span data-t="picsNote"></span> <a href="lab.html" data-t="picsMore"></a></p>
 </section>
 
 <section id="who">
@@ -228,8 +236,10 @@ const T = {
   whoH:"Who we are",who:"A family of four, two parents and two kids aged 7 and 15, with a little dog and a few rescued cats who had nowhere else to go. One of us is an adaptive top athlete. The other has a military background and has worked in greenhouse building, farming, surface protection and the development of probiotic, enzyme-based cleaning products, so a place without chemicals is close to our hearts. We dream of a quiet place close to nature, where we can live together with others, welcome guests and give the land back to plants, animals, soil and water. That place is Alma del Puente.",
   dreamH:"The dream",
   dream1:"Alma del Puente: a free haven for nature, and a home to live, help and grow together.",
-  dream2:"Sun, water, soil and people. Little artificial light, silence, no chemicals. The founder's family will live there as caretakers, together with others, and guests come to help, to experiment with nature and to experience life without all the stimuli. Every seed brings it a little closer.",
+  dream2:"Sun, water, soil and people. Little artificial light, silence, no chemicals. The founder's family will live there as caretakers, together with others, and guests come to help, to experiment with nature and to experience life without all the stimuli. Where exactly is still open: preferably in Spain, in an unspoiled natural spot, away from wind farms and solar parks. Every seed brings it a little closer.",
   watch:"See the seed grow in our short video.",watchBtn:"Watch on TikTok",
+  picsNote:"Inspiration from elsewhere: earth domes, food forests, natural building. No connection to Seedling.",
+  picsMore:"More in the living lab →",
   labBtn:"🧪 The living lab: recipes and experiments",
   dream3:"Yes, it is a paradox: AI uses energy too, and we say so. Here it is used once, to help people go back to nature.",
   aiH:"Built with AI. Grown by people.",
@@ -273,8 +283,10 @@ const T = {
   whoH:"Wie wij zijn",who:"Een gezin van vier, twee ouders en twee kinderen van 7 en 15, met een hondje en een paar opgevangen katten die nergens anders heen konden. Een van ons is adaptive topsporter. De ander heeft een militaire achtergrond en werkte in de kassenbouw, de landbouw, oppervlaktebescherming en de ontwikkeling van probiotische, enzymatische reinigingsmiddelen. Een plek zonder chemicaliën ligt ons dus na aan het hart. We dromen van een rustige plek dicht bij de natuur, waar we samen met anderen wonen, gasten ontvangen en de grond teruggeven aan planten, dieren, bodem en water. Die plek is Alma del Puente.",
   dreamH:"De droom",
   dream1:"Alma del Puente: een vrijplaats voor de natuur, en een thuis om samen te wonen, te helpen en te groeien.",
-  dream2:"Zon, water, aarde en mensen. Weinig kunstlicht, stilte, geen chemicaliën. Het gezin van de maker gaat er wonen als beheerders, samen met anderen, en gasten komen helpen, experimenteren met de natuur en ervaren hoe het leven is zonder alle prikkels. Elk zaadje brengt het een stukje dichterbij.",
+  dream2:"Zon, water, aarde en mensen. Weinig kunstlicht, stilte, geen chemicaliën. Het gezin van de maker gaat er wonen als beheerders, samen met anderen, en gasten komen helpen, experimenteren met de natuur en ervaren hoe het leven is zonder alle prikkels. Waar precies staat nog open: het liefst in Spanje, op een ongerepte plek in de natuur, ver van windmolens en zonneparken. Elk zaadje brengt het een stukje dichterbij.",
   watch:"Zie het zaadje groeien in onze korte video.",watchBtn:"Bekijk op TikTok",
+  picsNote:"Inspiratie van elders: aardekoepels, voedselbossen, natuurlijk bouwen. Geen band met Seedling.",
+  picsMore:"Meer in het levende lab →",
   labBtn:"🧪 Het levende lab: recepten en experimenten",
   dream3:"Ja, het is een paradox: AI gebruikt ook energie, en dat zeggen we eerlijk. Hier wordt die één keer ingezet om mensen terug naar de natuur te helpen.",
   aiH:"Gemaakt met AI. Gekweekt door mensen.",
@@ -318,8 +330,10 @@ const T = {
   whoH:"Quiénes somos",who:"Una familia de cuatro, una pareja con dos hijos de 7 y 15 años, con un perrito y unos gatos rescatados que no tenían otro lugar adonde ir. Una de nosotros es deportista adaptada de alto nivel. El otro tiene experiencia militar y ha trabajado en la construcción de invernaderos, la agricultura, la protección de superficies y el desarrollo de productos de limpieza probióticos y enzimáticos, así que un lugar sin químicos nos toca el corazón. Soñamos con un lugar tranquilo cerca de la naturaleza, donde vivir junto a otras personas, recibir a invitados y devolver la tierra a las plantas, los animales, el suelo y el agua. Ese lugar es Alma del Puente.",
   dreamH:"El sueño",
   dream1:"Alma del Puente: un refugio libre para la naturaleza, y un hogar para vivir, ayudar y crecer juntos.",
-  dream2:"Sol, agua, tierra y personas. Poca luz artificial, silencio, sin químicos. La familia del creador vivirá allí como guardesa, junto con otras personas, y vendrán invitados a ayudar, a experimentar con la naturaleza y a vivir la vida sin tantos estímulos. Cada semilla lo acerca un poco más.",
+  dream2:"Sol, agua, tierra y personas. Poca luz artificial, silencio, sin químicos. La familia del creador vivirá allí como guardesa, junto con otras personas, y vendrán invitados a ayudar, a experimentar con la naturaleza y a vivir la vida sin tantos estímulos. El lugar exacto aún está abierto: preferiblemente en España, en un rincón natural intacto, lejos de parques eólicos y solares. Cada semilla lo acerca un poco más.",
   watch:"Mira crecer la semilla en nuestro vídeo corto.",watchBtn:"Ver en TikTok",
+  picsNote:"Inspiración de otros lugares: cúpulas de tierra, bosques comestibles, bioconstrucción. Sin relación con Seedling.",
+  picsMore:"Más en el laboratorio vivo →",
   labBtn:"🧪 El laboratorio vivo: recetas y experimentos",
   dream3:"Sí, es una paradoja: la IA también usa energía, y lo decimos. Aquí se usa una vez, para ayudar a la gente a volver a la naturaleza.",
   aiH:"Hecho con IA. Cultivado por personas.",

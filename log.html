@@ -95,7 +95,7 @@ a{color:inherit}
 
   <div class="p0" style="border-left-color:var(--ai)"><small>The dream</small>
     <q>Alma del Puente: a free haven for nature, and a home to live, help and grow together.</q>
-    <small>Sun, water, soil and people. Little artificial light, silence, no chemicals. The founder's family will live there as caretakers, together with others, and guests come to help, to experiment with nature and to experience life without all the stimuli. Every seed brings it a little closer.</small></div>
+    <small>Sun, water, soil and people. Little artificial light, silence, no chemicals. The founder's family will live there as caretakers, together with others, and guests come to help, to experiment with nature and to experience life without all the stimuli. Where exactly is still open: preferably in Spain, in an unspoiled natural spot, away from wind farms and solar parks. Every seed brings it a little closer.</small></div>
 
   <h2>The log</h2>
   <div id="log"></div>
@@ -168,7 +168,7 @@ const LOG = [
   ["hu","Day 1","The founder started the 30-day challenge today. It runs until 6 January 2027."],
   ["hu","First post","The founder posts the first Instagram post. The AI wrote it; a person publishes it."],
   ["hu","One real seed","Inspired by the red paperclip story (2005, no connection): the founder wants one small thing to grow into something big, step by step."],
-  ["ai","The seed ladder","One real seed in a pot, photographed every day. The rule: plant a seed, or trade one. At 10 seeds the AI draws the first map, at 100 the first real tree is planted, and bigger steps are chosen together."]]}
+  ["ai","One real seed","One real seed in a pot, photographed every day. The rule: plant a seed, or trade one."]]}
 ];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -183,7 +183,7 @@ const BY_COUNTRY = (window.SEEDLING||{}).byCountry||{};   // from data.js
   $('rank-reg').innerHTML = rl.length ? rl.map(([g,v])=>`<li>${esc(g)}: ${v}<span class="bar" style="width:${(v/rmax*100).toFixed(0)}%"></span></li>`).join('') : '<li>Waiting for the first seed</li>';
   $('rank-cty').innerHTML = on.length ? on.slice(0,10).map(k=>`<li>${esc(k.n)}: ${n(k.c)}<span class="bar" style="width:${(n(k.c)/cmax*100).toFixed(0)}%"></span></li>`).join('') : '<li>Waiting for the first seed</li>';
 }
-const SPENDING = [];   // [date, what, amount in euros], e.g. ["10 Dec","First fruit tree for the first 100 seeds",35]
+const SPENDING = [];   // [date, what, amount in euros], e.g. ["10 Dec","Fruit tree",35]
 $('spend').innerHTML = SPENDING.length ? SPENDING.map(([d,w,a])=>`<li>${esc(d)}: ${esc(w)} (€${Number(a).toLocaleString('en-GB')})</li>`).join('') : '<li>No expenses yet.</li>';
 $('spend-sum').textContent = SPENDING.length ? `Total spent: €${SPENDING.reduce((t,x)=>t+Number(x[2]),0).toLocaleString('en-GB')}` : '';
 const PROMPTS = [
@@ -203,7 +203,7 @@ const PROMPTS = [
  ["Now! (day 1)","Started the 30-day counter and prepared the day-1 posts."],
  ["Perfect the profile pictures and covers.","Made a profile picture and covers in the right size for each platform, checked as a circle."],
  ["Urgency is high: reach as many people as possible in 2 days.","Made a 48-hour plan: hour by hour, per channel, without spam or mass messages."],
- ["This must become like the red paperclip that was traded up to a house.","Added one real seed in a pot and a ladder of honest steps: plant a seed, or trade one."],
+ ["This must become like the red paperclip that was traded up to a house.","Added one real seed in a pot: plant a seed, or trade one."],
  ["Use your colleagues to make the videos.","Made a hand-drawn video with Canva's AI video tool."],
  ["Show openly what the AI did.","Added this list of requests as a footnote to the log."],
  ["In every country we must collect the first euros or coins. All for this example free haven.","Added this map: first seed from every country. Alma del Puente became a free haven for nature."],
