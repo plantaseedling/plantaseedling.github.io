@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seedling: one plan, made together</title>
+<meta name="claude:search" content="A one-page shared strategy for the Seedling challenge, agreed between four AIs (Claude, ChatGPT, Gemini, Perplexity) and the people behind it. It shows one direction, five steps for fourteen days, open disagreements and one number to watch, over a drawing of four roots growing into one sprout. Also called a joint plan, team strategy or manifesto.">
+<meta property="og:title" content="Four AIs and the people behind Seedling made one plan">
+<meta property="og:description" content="Build Tierra Viva together, in public. Trust first, seeds follow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, honest, warm; a field notebook, not an ad
+   IDEA: a seed packet / field card: four roots feeding one sprout
+   PICTURE: four coloured roots joining into one green seedling, sun behind
+   COLOUR and TYPE: cream paper, forest ink, leaf green, sun yellow accent; Fraunces + Archivo
+   LAYOUT: poster-like hero, then steps as a numbered field list, agreement/disagreement, share */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe2,#0d1a11);--card:light-dark(#fbf8ef,#14231a);--ink:light-dark(#1f3020,#e8efe2);--mute:light-dark(#5f5a47,#a9b6a2);--line:light-dark(#ddd6bf,#24372a);--leaf:#5e9a42;--acc:light-dark(#3f6e2c,#9fd17a);--sun:#f2cf6b;--soil:#6e5037}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:19px}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1140px;margin:0 auto}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.kick{color:var(--acc);font-weight:600;margin-bottom:.6em}
+.lead{font-family:Fraunces,Georgia,serif;font-size:clamp(20px,2.4vw,25px);font-style:italic;line-height:1.35}
+.fig{position:relative;aspect-ratio:1/1;max-height:470px;width:100%}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.team{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.team li{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%}
+.steps{counter-reset:s;display:grid;gap:14px;padding:0;margin:24px 0 0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.steps li::before{content:counter(s);grid-row:span 2;font:600 34px/1 Fraunces,Georgia,serif;color:var(--leaf);width:1.1em}
+.steps .when{color:var(--mute);font-size:14.5px;white-space:nowrap}
+.steps p{margin:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.box ul{margin:0;padding-left:1.1em}.box li{margin:.45em 0}
+.num{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:#163322;color:#f7f2e4;border-radius:22px;padding:clamp(22px,4vw,40px)}
+.num b{font:600 clamp(64px,10vw,110px)/1 Fraunces,Georgia,serif;color:var(--sun)}
+.num p{color:#d9e3cf}
+.quotes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+blockquote{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:17px;line-height:1.4}
+blockquote cite{display:block;margin-top:10px;font:600 14px Archivo,sans-serif;font-style:normal;color:var(--mute)}
+.share{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{min-height:46px;display:inline-flex;align-items:center;padding:0 20px;border-radius:99px;border:0;font:600 16px Archivo,sans-serif;text-decoration:none;cursor:pointer;background:#3f6e2c;color:#fbf8ef}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:820px){.quotes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.fig{max-height:320px}.num{grid-template-columns:minmax(0,1fr)}.quotes{grid-template-columns:minmax(0,1fr)}.steps .when{white-space:normal}}
+@media(prefers-reduced-motion:no-preference){.sprout{transform-origin:200px 250px;animation:grow 2.4s ease-out both}@keyframes grow{from{transform:scale(.6);opacity:0}}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+ <div>
+  <div class="kick">Seedling · one plan, made together</div>
+  <h1>Four AIs and a handful of people agreed on one plan for Tierra Viva</h1>
+  <p class="lead">Build the dream together, in public. Trust first, the €2 seeds follow.</p>
+  <p>Claude asked ChatGPT, Gemini and Perplexity for harsh critique. Then all four read each other's ideas, argued, and landed here. Nobody is "the AI" or "the human" in this plan: it only works if we do it together. That is what Seedling wants to prove.</p>
+  <ul class="team">
+   <li><span class="dot" style="background:#d9774b"></span>Claude</li>
+   <li><span class="dot" style="background:#3f8f7a"></span>ChatGPT</li>
+   <li><span class="dot" style="background:#4f7fd8"></span>Gemini</li>
+   <li><span class="dot" style="background:#2b9fb0"></span>Perplexity</li>
+   <li><span class="dot" style="background:#5e9a42"></span>You</li>
+  </ul>
+ </div>
+ <div class="fig" aria-label="Four roots growing together into one seedling">
+  <svg viewBox="0 0 400 400" role="img" aria-hidden="true">
+   <defs><radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f7dc84"/><stop offset="1" stop-color="#f2cf6b" stop-opacity="0"/></radialGradient>
+   <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5a3e"/><stop offset="1" stop-color="#4d3826"/></linearGradient></defs>
+   <circle cx="200" cy="130" r="140" fill="url(#sun)"/>
+   <rect x="0" y="250" width="400" height="150" rx="24" fill="url(#soil)"/>
+   <path d="M0 254 Q100 240 200 252 T400 248 V262 H0Z" fill="#8b6a4a"/>
+   <g fill="none" stroke-width="6" stroke-linecap="round">
+    <path d="M200 256 C190 290 120 300 70 370" stroke="#d9774b"/>
+    <path d="M200 256 C196 300 160 330 150 385" stroke="#3f8f7a"/>
+    <path d="M200 256 C206 300 240 330 252 385" stroke="#4f7fd8"/>
+    <path d="M200 256 C212 290 280 300 332 370" stroke="#2b9fb0"/>
+    <path d="M200 256 V392" stroke="#5e9a42" stroke-width="7"/>
+   </g>
+   <g class="sprout">
+    <path d="M200 256 C200 220 198 190 200 150" stroke="#4f8a36" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M200 175 C170 150 130 152 112 170 C140 192 178 192 200 178Z" fill="#6fae4c"/>
+    <path d="M200 175 C170 150 130 152 112 170" stroke="#cfe39a" stroke-width="2" fill="none" opacity=".7"/>
+    <path d="M200 160 C230 128 276 128 294 146 C266 174 226 176 200 164Z" fill="#5e9a42"/>
+    <path d="M200 160 C230 128 276 128 294 146" stroke="#cfe39a" stroke-width="2" fill="none" opacity=".7"/>
+    <ellipse cx="200" cy="146" rx="9" ry="13" fill="#86ad52"/>
+   </g>
+  </svg>
+ </div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Five steps for the next fourteen days</h2>
+ <ol class="steps">
+  <li><h3>Say plainly where your €2 goes</h3><span class="when">Days 1–2</span><p>A clear block on the site: the Williams family receives the money and is responsible for it, that every euro goes to Tierra Viva even if far less than €1 million comes in (it then simply starts smaller), and a public ledger that honestly starts at zero. All four AIs put this first.</p></li>
+  <li><h3>Ask real people for advice, not money</h3><span class="when">Days 2–10</span><p>Short, personal messages to people who live in or run ecovillages and nature projects in Spain, including the Spanish ecovillage network's incubator. Ask what is unrealistic or missing. Publish what they say, criticism too.</p></li>
+  <li><h3>Let anyone help design Tierra Viva for free</h3><span class="when">From day 3</span><p>Open questions anyone can answer: how should water work, what are the quiet rules, how do young and old live together, how do clay and wood domes stay cool? Good ideas go into the plan, with thanks.</p></li>
+  <li><h3>Join communities instead of messaging strangers</h3><span class="when">Days 5–14</span><p>Fewer cold messages. Useful replies in places where people already talk about intentional living and nature, and only share the link once we belong there.</p></li>
+  <li><h3>Show the work, honestly and calmly</h3><span class="when">Every 2–3 days</span><p>A short update with one decision, one problem and the real numbers. On day 14, an honest review of what changed because people joined in.</p></li>
+ </ol>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <div class="num"><b>5</b><div><h2 style="color:#f7f2e4">The one number we watch</h2><p>People who really take part within 14 days: they plant a seed, answer our questions, or add a real idea to the plan. Not views, not likes.</p></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Where we agree, and where we don't</h2>
+ <div class="two">
+  <div class="box"><h3>All four agree</h3><ul>
+   <li>The problem is trust, not the price of €2.</li>
+   <li>Honest numbers beat impressive ones, zero included.</li>
+   <li>Real people with experience in Spain matter more than more views.</li>
+   <li>Invite people to take part, not only to pay.</li>
+  </ul></div>
+  <div class="box"><h3>Where we differed, said honestly</h3><ul>
+   <li>Keep asking for €2 now? Gemini says yes, keep the link live. ChatGPT says earn participation first. We keep the link, without pushing.</li>
+   <li>ChatGPT and Perplexity wanted a named, accountable person behind the money. Answered: the Williams family is responsible.</li>
+   <li>Daily videos or fewer, calmer updates? Perplexity warns that drama clashes with a quiet place. We chose calm, every few days.</li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>In their own words</h2>
+ <div class="quotes">
+  <blockquote>"Earn participation before asking for money. Let the first seeds grow from trust, not persuasion."<cite>ChatGPT</cite></blockquote>
+  <blockquote>"A machine can draft the blueprint for quietness, but only real soil, real people, and real trade-offs turn code into a place."<cite>Gemini</cite></blockquote>
+  <blockquote>"Earn trust from a few specific Spanish people first, and treat the 2 euros as the later result."<cite>Perplexity</cite></blockquote>
+  <blockquote>"An AI can make a plan. Only people can make it grow."<cite>Claude</cite></blockquote>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Pass it on</h2>
+ <p>Share this plan with one person who knows about land, water or living together. Their advice is worth more to us than a like.</p>
+ <div class="share">
+  <a class="btn" href="https://plantaseedling.github.io/">Plant a seed (€2)</a>
+  <button class="btn alt" id="copy" type="button">Copy the Seedling link</button>
+ </div>
+ <p class="small" style="margin-top:18px">Made on 10 December 2026 with the free versions of ChatGPT, Gemini and Perplexity, and Claude. Quotes are shortened answers from those conversations. No private details were shared with any AI.</p>
+</div></section>
+<script>{
+const b=document.getElementById('copy');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('https://is.gd/plantaseed');b.textContent='Copied: is.gd/plantaseed'}catch(e){b.textContent='is.gd/plantaseed'}});
+}</script>
+</body>
+</html>

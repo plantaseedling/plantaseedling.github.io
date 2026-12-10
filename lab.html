@@ -89,7 +89,7 @@ footer{padding:36px 0 48px;font-size:14px;color:var(--mute)}
 :root{--bg:light-dark(#f4efe2,#0d1a11);--bg2:light-dark(#e7e4d2,#0a140d);--card:light-dark(#fbf8ef,#14231a);--ink:light-dark(#1f3020,#e8efe2);--line:light-dark(#ddd6bf,#24372a);--forest:#0e2215;--cream:#f7f2e4;--sun:#f2cf6b;--sun2:#e8b847;--ease:cubic-bezier(.2,.7,.2,1)}
 body{background:var(--bg);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
 .cover{position:relative;color:var(--cream);isolation:isolate;overflow:hidden;background:radial-gradient(80% 70% at 70% 20%,#2f5a4c,var(--forest) 70%);padding:0 0 clamp(40px,7vw,90px)}
-.cover>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity 1.6s ease}.cover>video.on{opacity:1}
+.cover>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity 1.6s ease}.cover>video.on,.cover>video[poster]{opacity:1}
 .cover::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 15% 90%,rgba(8,22,12,.9),rgba(8,22,12,.45) 60%,rgba(8,22,12,.25)),linear-gradient(180deg,rgba(8,20,12,.6),transparent 30%,rgba(8,20,12,.5))}
 .cover .wrap{position:relative}
 .cover header{padding:16px 0}
@@ -135,7 +135,7 @@ footer a{color:rgba(247,242,228,.85)}
 </head>
 <body>
 <div class="cover">
-<video src="https://videos.pexels.com/video-files/10706309/10706309-hd_1280_720_30fps.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+<video poster="https://images.pexels.com/videos/10706309/pictures/preview-0.jpeg?auto=compress&amp;w=1280" src="https://videos.pexels.com/video-files/10706309/10706309-hd_1280_720_30fps.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
 <div class="wrap">
 <header>
   <a class="brand notranslate" translate="no" href="./"><img src="icon-180.jpg" alt="" width="36" height="36">Seedling</a>
@@ -143,11 +143,11 @@ footer a{color:rgba(247,242,228,.85)}
 </header>
 <div class="hero">
   <div>
-    <a class="kick" href="./" data-t="back"></a>
-    <div class="kick" data-t="kick"></div>
-    <h1 data-t="h1"></h1>
-    <p class="sub" data-t="sub"></p>
-    <p class="lead" data-t="lead"></p>
+    <a class="kick" href="./" data-t="back">← Seedling</a>
+    <div class="kick" data-t="kick">Tierra Viva · the living lab</div>
+    <h1 data-t="h1">The living lab.</h1>
+    <p class="sub" data-t="sub">Learning from soil, microbes and plants. Together, and honestly.</p>
+    <p class="lead" data-t="lead">At Tierra Viva we want to learn by doing: fermenting kitchen scraps, cleaning without chemicals, and finding out which plants help each other. Here we collect recipes and old garden wisdom, each with its source, and we say plainly what science supports and what it does not. These are experiments and experiences, not proven cures. Try them with us.</p>
   </div>
   <div class="art" aria-hidden="true">
     <svg viewBox="0 0 240 240">
@@ -166,47 +166,47 @@ footer a{color:rgba(247,242,228,.85)}
 <div class="wrap">
 <main>
 <section>
-  <h2 data-t="goalH"></h2>
-  <p class="lead" data-t="goal"></p>
-  <p class="small" data-t="goalNote"></p>
+  <h2 data-t="goalH">What we want to achieve, together</h2>
+  <p class="lead" data-t="goal">Our dream is Tierra Viva: a free haven for nature and a calm place to live, with little artificial light, quiet and no chemicals. The founder's family will live there as caretakers, together with others, and people will be invited to stay, to help, to experiment with nature and to experience what life is like without all the stimuli: a living lab for natural living. Older people are welcome to live there too, in the middle of nature, in a community where young and old look out for each other. This page is where that lab starts, today, wherever you are. Where exactly is still open: preferably in Spain, in an unspoiled natural spot, away from wind farms and solar parks.</p>
+  <p class="small" data-t="goalNote">The big goal: 500,000 seeds of €2 in 30 days. We make no promises of steps or an estate; every euro goes to the place itself, and we show every expense in public.</p>
   <div class="build">
     <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M10 70h100" stroke="var(--soil)" stroke-width="4" stroke-linecap="round"/><path d="M20 70a40 40 0 0 1 80 0z" fill="#c9a27a"/><path d="M60 30v40M34 42q26 -12 52 0M24 58q36 -10 72 0" stroke="var(--soil)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 70v-14a8 8 0 0 1 16 0v14z" fill="var(--soil)"/><path d="M86 30c0-8 6-14 14-14-1 8-6 14-14 14z" fill="var(--leaf)"/></svg>
-    <div><h3 class="lh" data-t="buildH"></h3><p data-t="build"></p><p class="small"><span data-t="buildNote"></span> <a href="#src12">[12]</a></p></div>
+    <div><h3 class="lh" data-t="buildH">For example: domes of wood and clay</h3><p data-t="build">One thing we would love to build together: small round houses from local wood and clay, made by many hands. Earth and clay are among the oldest building materials in the world, and clay walls help keep indoor air humidity stable.</p><p class="small"><span data-t="buildNote">Honest: clay is weak against rain and frost, so it needs a good roof and a dry footing, and every building needs a permit and a sound design. This is an idea, not a promise.</span> <a href="#src12">[12]</a></p></div>
   </div>
-  <h3 class="lh" data-t="galH"></h3>
-  <p class="small" data-t="gal" style="margin-top:0"></p>
+  <h3 class="lh" data-t="galH">Inspiration from elsewhere</h3>
+  <p class="small" data-t="gal" style="margin-top:0">Real places and projects that inspire us. They have no connection to Seedling.</p>
   <div class="gal" id="gal"></div>
-  <p class="lead"><b data-t="labStart"></b></p>
+  <p class="lead"><b data-t="labStart">The recipes below are the first experiments of that lab.</b></p>
   <div class="legend" id="legend"></div>
 </section>
 
 <div id="exps"></div>
 
 <section>
-  <h2 data-t="joinH"></h2>
+  <h2 data-t="joinH">Experiment with us</h2>
   <ol class="steps">
-    <li><b data-t="join1h"></b><span data-t="join1"></span></li>
-    <li><b data-t="join2h"></b><span data-t="join2"></span></li>
-    <li><b data-t="join3h"></b><span data-t="join3"></span></li>
+    <li><b data-t="join1h">Pick a recipe</b><span data-t="join1">Choose one experiment from this page.</span></li>
+    <li><b data-t="join2h">Compare honestly</b><span data-t="join2">Always keep a control: the same bed or bucket without the trick.</span></li>
+    <li><b data-t="join3h">Share what happened</b><span data-t="join3">Post a photo with #seedlinglab and tag @plantaseedling.challenge. Failures count too.</span></li>
   </ol>
-  <p class="safe" data-t="safe"></p>
+  <p class="safe" data-t="safe">Honest and safe: these are experiments and experiences, not proven effects. We make no health claims. Nothing here makes water drinkable. Label every ferment and keep it away from children.</p>
 </section>
 
 <section>
   <div class="seed">
-    <div><h2 data-t="seedH"></h2><p class="lead" data-t="seed"></p></div>
-    <div><a class="go" id="go" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" data-t="go"></a><a class="alt" href="https://ko-fi.com/plantaseedling" data-t="kofi"></a></div>
+    <div><h2 data-t="seedH">Help the lab grow</h2><p class="lead" data-t="seed">Every €2 seed brings Tierra Viva, and this lab, a little closer.</p></div>
+    <div><a class="go" id="go" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" data-t="go">Plant a seed · €2</a><a class="alt" href="https://ko-fi.com/plantaseedling" data-t="kofi">or use Ko-fi</a></div>
   </div>
 </section>
 
 <section>
-  <h2 data-t="srcw"></h2>
+  <h2 data-t="srcw">Sources</h2>
   <ol class="srcs" id="srcs"></ol>
 </section>
 </main>
 
 </div>
-<footer><div class="wrap"><span data-t="foot"></span> · <a href="./">plantaseedling.github.io</a></div></footer>
+<footer><div class="wrap"><span data-t="foot">Seedling · the living lab of Tierra Viva · sources checked December 2026</span> · <a href="./">plantaseedling.github.io</a></div></footer>
 <script>
 const D = {
 "SRC":[["WSU Extension: Bokashi composting", "https://extension.wsu.edu/kitsap/bokashi-composting/"], ["Wikipedia: Effective microorganism (incl. Mayer et al., Zürich field trial 2003–2006)", "https://en.wikipedia.org/wiki/Effective_microorganism"], ["Greenpeace Malaysia: eco-enzyme recipe", "https://www.greenpeace.org/malaysia/?p=3227"], ["Hawaii News Now: Hawaii Pacific University study on genki balls (2025)", "https://www.hawaiinewsnow.com/2025/09/20/debate-over-genki-balls-clean-waterways/?outputType=amp"], ["Livingetc: copper garden tools, claims and evidence", "https://www.livingetc.com/advice/copper-garden-tools"], ["PKS: Viktor Schauberger's ideas in practice", "https://pks.or.at/?p=162"], ["EU Regulation 2018/1981: copper compounds, max. 28 kg/ha over 7 years", "https://www.legislation.gov.uk/eur/2018/1981/adopted/data.html"], ["RHS: how to stop slugs and snails, what works?", "https://www.rhs.org.uk/science/articles/stop-slugs-and-snails"], ["University of Wisconsin Extension: black walnut toxicity", "https://hort.extension.wisc.edu/articles/black-walnut-toxicity/"], ["University of Arizona Extension: companion planting", "https://extension.arizona.edu/publication/companion-planting"], ["Mississippi State University Extension: companion planting, myth or truth?", "https://extension.msstate.edu/node/58899"], ["Fabbri, Morel & Gallipoli (2018): Assessing the performance of earth building materials, a review", "https://iris.unige.it/retrieve/e268c4cb-d84f-a6b7-e053-3a05fe0adea1/Fabbri%2c%20Morel%20and%20Gallipoli%20%282018%29.pdf"], ["NOAA: What is a dead zone?", "https://oceanservice.noaa.gov/facts/deadzone.html"], ["TU Delft / Meijer et al. (2021): 1,000 rivers emit nearly 80% of ocean plastic from rivers", "https://tudelft.nl/en/2021/tu-delft/1000-rivers-emit-nearly-80-of-global-ocean-plastic-pollution"], ["Oregon State University Extension: water quality swales", "https://extension.oregonstate.edu/catalog/pub/em-9209-water-quality-swales-low-impact-development-fact-sheet"], ["US EPA: riparian buffers and nitrogen removal", "https://archive.epa.gov/ada/web/pdf/riparian_buffer.pdf"], ["US EPA: free water surface wetlands", "https://www.epa.gov/sites/production/files/2015-06/documents/free_water_surface_wetlands.pdf"]],
@@ -532,6 +532,6 @@ function render(l){
 render(pick());
 { const h = location.hash.slice(1); const go = () => { if (/^g\d$/.test(h) && $(h)) $(h).scrollIntoView(); }; go(); addEventListener("load", go); }
 </script>
-<script>{const v=document.querySelector('.cover>video');if(v){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,sd=navigator.connection&&navigator.connection.saveData;if(rm||sd){v.removeAttribute('autoplay');v.pause();v.preload='none';}else v.addEventListener('playing',()=>v.classList.add('on'),{once:true});}}</script>
+<script>{const v=document.querySelector('.cover>video');if(v){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,sd=navigator.connection&&navigator.connection.saveData;if(sd){v.removeAttribute('autoplay');v.pause();v.preload='none';}else v.addEventListener('playing',()=>v.classList.add('on'),{once:true});}}</script>
 </body>
 </html>

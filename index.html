@@ -30,7 +30,7 @@ html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:var(--acc)}
 img,video,svg{display:block;max-width:100%}
-video{opacity:0;transition:opacity 1.6s ease}video.on{opacity:1}
+video{opacity:0;transition:opacity 1.6s ease}video.on,video[poster]{opacity:1}
 .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
 button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .serif{font-family:Fraunces,Georgia,serif}
@@ -240,6 +240,14 @@ footer a{color:rgba(247,242,228,.85)}
  .qr svg{width:128px}
 }
 
+
+/* money */
+.money .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:30px 0 22px}
+.money .grid4>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px}
+.money .grid4 b{display:block;font:600 19px/1.25 Fraunces,Georgia,serif;margin-bottom:8px}
+.money .grid4 p{margin:0;color:var(--mute);font-size:15.5px}
+@media (max-width:980px){.money .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.money .grid4{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -248,36 +256,36 @@ footer a{color:rgba(247,242,228,.85)}
   <a class="brand notranslate" translate="no" href="#top"><img src="icon-180.jpg" alt="" width="36" height="36">Seedling</a>
   <div class="tr">
    <label class="lang"><select id="langSel" aria-label="Language"></select></label>
-   <a class="pill" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go"></a>
+   <a class="pill" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go">Plant a seed · €2</a>
   </div>
  </div>
 </header>
 
-<div class="thanks" id="thanks" role="status" hidden><button type="button" aria-label="Close" id="thanksX">×</button><b data-t="thanksH"></b> <span data-t="thanks"></span></div>
+<div class="thanks" id="thanks" role="status" hidden><button type="button" aria-label="Close" id="thanksX">×</button><b data-t="thanksH">Your seed is planted 🌱</b> <span data-t="thanks">Thank you! The counter and the map are updated every two hours. Sharing Seedling helps it grow even more.</span></div>
 
 <main id="top">
 <div class="hero">
-  <video class="bgv" id="heroV" src="https://videos.pexels.com/video-files/856325/856325-hd_1280_720_24fps.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <video poster="https://images.pexels.com/videos/856325/free-video-856325.jpg?auto=compress&amp;cs=tinysrgb&amp;w=1280" class="bgv" id="heroV" src="https://videos.pexels.com/video-files/856325/856325-hd_1280_720_24fps.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
   <div class="wrap">
     <div>
       <div class="kick" id="day"></div>
-      <h1 data-t="h1"></h1>
-      <p class="sub" data-t="sub"></p>
-      <p class="lead" data-t="lead"></p>
+      <h1 data-t="h1">A dream, grown by people.</h1>
+      <p class="sub" data-t="sub">We have a dream. Only people can make it grow.</p>
+      <p class="lead" data-t="lead">We have a dream: Tierra Viva, a free haven for nature and a place to live, help and rest together. With €2 seeds from people all over the world, we want to make it grow in 30 days. An AI helped make the plan, and the public log openly shows who did what.</p>
       <div class="cta">
-        <a class="go" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go"></a>
-        <a class="ghost" href="#dream" data-t="dreamH"></a>
+        <a class="go" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go">Plant a seed · €2</a>
+        <a class="ghost" href="#dream" data-t="dreamH">The dream</a>
       </div>
     </div>
     <div class="glass" id="payCard">
       <div class="row">
         <div class="plant"><svg id="plant" viewBox="0 0 210 210" role="img"></svg></div>
-        <div class="price"><b>€2</b><small data-t="one"></small></div>
+        <div class="price"><b>€2</b><small data-t="one">one seed</small></div>
       </div>
       <div class="count" id="count"></div>
-      <div class="qr"><svg viewBox="0 0 450 450" width="230" height="230" role="img" aria-label="QR code"><path transform="scale(10)" class="qrline" stroke="#1f4d2b" d="M2 2.5h7m1 0h2m2 0h3m1 0h1m6 0h1m1 0h1m1 0h2m1 0h3m1 0h7m-41 1h1m5 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h5m1 0h1m3 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h2m2 0h1m3 0h2m1 0h2m2 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m3 0h5m1 0h3m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m7 0h3m2 0h4m1 0h1m3 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h2m3 0h1m1 0h1m2 0h1m4 0h1m1 0h3m1 0h2m1 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m1 0h2m2 0h1m2 0h1m2 0h3m2 0h3m2 0h3m-31 1h3m1 0h1m1 0h2m1 0h1m8 0h1m1 0h5m1 0h2m1 0h1m1 0h3m2 0h3m-40 1h2m1 0h1m2 0h1m2 0h3m1 0h6m1 0h4m1 0h1m1 0h2m1 0h3m1 0h2m1 0h1m1 0h1m-41 1h1m1 0h1m3 0h5m2 0h2m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2m1 0h1m1 0h2m5 0h1m-38 1h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h1m2 0h4m7 0h3m2 0h3m1 0h1m-38 1h3m1 0h4m1 0h3m1 0h1m4 0h1m2 0h1m1 0h5m1 0h1m1 0h1m3 0h3m-37 1h3m1 0h1m2 0h1m4 0h1m1 0h1m2 0h2m3 0h3m4 0h1m2 0h2m1 0h1m1 0h1m-40 1h2m3 0h2m1 0h1m6 0h1m1 0h4m2 0h1m1 0h3m2 0h1m1 0h1m3 0h1m1 0h1m-40 1h1m3 0h2m1 0h1m1 0h1m2 0h1m3 0h1m4 0h1m2 0h2m1 0h1m3 0h2m1 0h2m1 0h1m-38 1h4m2 0h2m1 0h1m2 0h4m2 0h2m5 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-38 1h1m1 0h2m3 0h1m1 0h1m3 0h2m1 0h1m2 0h2m1 0h10m1 0h4m1 0h2m-38 1h1m2 0h3m1 0h2m1 0h1m1 0h2m1 0h2m1 0h3m3 0h1m1 0h1m3 0h1m2 0h1m-36 1h1m5 0h3m2 0h1m2 0h3m1 0h2m1 0h6m1 0h2m3 0h1m1 0h1m2 0h2m-39 1h1m1 0h3m1 0h4m3 0h1m1 0h1m1 0h4m2 0h2m1 0h1m2 0h1m4 0h4m-40 1h1m2 0h2m5 0h6m4 0h1m1 0h1m1 0h2m4 0h2m1 0h3m3 0h2m-40 1h1m1 0h1m1 0h2m6 0h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m4 0h2m-34 1h1m2 0h3m1 0h2m1 0h1m1 0h2m2 0h1m2 0h3m1 0h1m8 0h1m1 0h2m3 0h2m-39 1h1m2 0h2m3 0h4m1 0h2m1 0h2m1 0h5m1 0h3m1 0h1m1 0h1m1 0h1m4 0h1m-41 1h3m2 0h1m1 0h1m2 0h3m3 0h1m2 0h2m1 0h1m3 0h1m1 0h2m1 0h1m2 0h1m1 0h2m2 0h1m-41 1h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m4 0h2m4 0h3m2 0h1m1 0h1m1 0h3m2 0h1m-39 1h4m3 0h2m2 0h1m1 0h3m2 0h1m4 0h1m1 0h1m1 0h1m1 0h8m-38 1h1m1 0h1m2 0h2m2 0h3m3 0h2m2 0h1m1 0h4m4 0h4m1 0h1m2 0h2m1 0h1m-41 1h3m1 0h1m2 0h7m2 0h2m3 0h2m1 0h6m3 0h1m2 0h1m3 0h1m-41 1h1m1 0h1m3 0h1m1 0h3m1 0h3m4 0h2m2 0h1m1 0h1m3 0h1m2 0h5m2 0h1m-40 1h1m2 0h1m1 0h1m1 0h2m2 0h1m2 0h1m1 0h3m3 0h2m2 0h1m1 0h1m4 0h5m1 0h1m-40 1h1m1 0h1m1 0h5m7 0h2m6 0h1m1 0h1m1 0h1m3 0h5m1 0h1m-31 1h1m3 0h2m1 0h1m2 0h1m1 0h1m3 0h1m6 0h2m3 0h2m2 0h1m-41 1h7m2 0h1m2 0h1m1 0h2m1 0h4m2 0h6m1 0h1m1 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m3 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h2m3 0h1m2 0h1m-40 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m1 0h5m1 0h1m3 0h1m1 0h1m1 0h7m-39 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h5m1 0h3m1 0h2m2 0h1m1 0h3m1 0h1m3 0h2m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h6m2 0h2m1 0h4m2 0h1m-40 1h1m5 0h1m2 0h2m2 0h2m4 0h1m3 0h1m1 0h2m5 0h1m1 0h1m1 0h1m2 0h1m-40 1h7m2 0h4m1 0h2m1 0h3m2 0h1m2 0h3m1 0h3m2 0h3"/></svg><span data-t="scan"></span></div>
-      <a class="go" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go"></a>
-      <p class="hint"><span data-t="hint"></span> <a href="https://ko-fi.com/plantaseedling" rel="noopener" data-t="kofi"></a></p>
+      <div class="qr"><svg viewBox="0 0 450 450" width="230" height="230" role="img" aria-label="QR code"><path transform="scale(10)" class="qrline" stroke="#1f4d2b" d="M2 2.5h7m1 0h2m2 0h3m1 0h1m6 0h1m1 0h1m1 0h2m1 0h3m1 0h7m-41 1h1m5 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h5m1 0h1m3 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h2m2 0h1m3 0h2m1 0h2m2 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m3 0h5m1 0h3m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m7 0h3m2 0h4m1 0h1m3 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h2m3 0h1m1 0h1m2 0h1m4 0h1m1 0h3m1 0h2m1 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m1 0h2m2 0h1m2 0h1m2 0h3m2 0h3m2 0h3m-31 1h3m1 0h1m1 0h2m1 0h1m8 0h1m1 0h5m1 0h2m1 0h1m1 0h3m2 0h3m-40 1h2m1 0h1m2 0h1m2 0h3m1 0h6m1 0h4m1 0h1m1 0h2m1 0h3m1 0h2m1 0h1m1 0h1m-41 1h1m1 0h1m3 0h5m2 0h2m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2m1 0h1m1 0h2m5 0h1m-38 1h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h1m2 0h4m7 0h3m2 0h3m1 0h1m-38 1h3m1 0h4m1 0h3m1 0h1m4 0h1m2 0h1m1 0h5m1 0h1m1 0h1m3 0h3m-37 1h3m1 0h1m2 0h1m4 0h1m1 0h1m2 0h2m3 0h3m4 0h1m2 0h2m1 0h1m1 0h1m-40 1h2m3 0h2m1 0h1m6 0h1m1 0h4m2 0h1m1 0h3m2 0h1m1 0h1m3 0h1m1 0h1m-40 1h1m3 0h2m1 0h1m1 0h1m2 0h1m3 0h1m4 0h1m2 0h2m1 0h1m3 0h2m1 0h2m1 0h1m-38 1h4m2 0h2m1 0h1m2 0h4m2 0h2m5 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-38 1h1m1 0h2m3 0h1m1 0h1m3 0h2m1 0h1m2 0h2m1 0h10m1 0h4m1 0h2m-38 1h1m2 0h3m1 0h2m1 0h1m1 0h2m1 0h2m1 0h3m3 0h1m1 0h1m3 0h1m2 0h1m-36 1h1m5 0h3m2 0h1m2 0h3m1 0h2m1 0h6m1 0h2m3 0h1m1 0h1m2 0h2m-39 1h1m1 0h3m1 0h4m3 0h1m1 0h1m1 0h4m2 0h2m1 0h1m2 0h1m4 0h4m-40 1h1m2 0h2m5 0h6m4 0h1m1 0h1m1 0h2m4 0h2m1 0h3m3 0h2m-40 1h1m1 0h1m1 0h2m6 0h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m4 0h2m-34 1h1m2 0h3m1 0h2m1 0h1m1 0h2m2 0h1m2 0h3m1 0h1m8 0h1m1 0h2m3 0h2m-39 1h1m2 0h2m3 0h4m1 0h2m1 0h2m1 0h5m1 0h3m1 0h1m1 0h1m1 0h1m4 0h1m-41 1h3m2 0h1m1 0h1m2 0h3m3 0h1m2 0h2m1 0h1m3 0h1m1 0h2m1 0h1m2 0h1m1 0h2m2 0h1m-41 1h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m4 0h2m4 0h3m2 0h1m1 0h1m1 0h3m2 0h1m-39 1h4m3 0h2m2 0h1m1 0h3m2 0h1m4 0h1m1 0h1m1 0h1m1 0h8m-38 1h1m1 0h1m2 0h2m2 0h3m3 0h2m2 0h1m1 0h4m4 0h4m1 0h1m2 0h2m1 0h1m-41 1h3m1 0h1m2 0h7m2 0h2m3 0h2m1 0h6m3 0h1m2 0h1m3 0h1m-41 1h1m1 0h1m3 0h1m1 0h3m1 0h3m4 0h2m2 0h1m1 0h1m3 0h1m2 0h5m2 0h1m-40 1h1m2 0h1m1 0h1m1 0h2m2 0h1m2 0h1m1 0h3m3 0h2m2 0h1m1 0h1m4 0h5m1 0h1m-40 1h1m1 0h1m1 0h5m7 0h2m6 0h1m1 0h1m1 0h1m3 0h5m1 0h1m-31 1h1m3 0h2m1 0h1m2 0h1m1 0h1m3 0h1m6 0h2m3 0h2m2 0h1m-41 1h7m2 0h1m2 0h1m1 0h2m1 0h4m2 0h6m1 0h1m1 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m3 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h2m3 0h1m2 0h1m-40 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m1 0h5m1 0h1m3 0h1m1 0h1m1 0h7m-39 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h5m1 0h3m1 0h2m2 0h1m1 0h3m1 0h1m3 0h2m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h6m2 0h2m1 0h4m2 0h1m-40 1h1m5 0h1m2 0h2m2 0h2m4 0h1m3 0h1m1 0h2m5 0h1m1 0h1m1 0h1m2 0h1m-40 1h7m2 0h4m1 0h2m1 0h3m2 0h1m2 0h3m1 0h3m2 0h3"/></svg><span data-t="scan">Scan with a phone camera to plant a seed for €2, or tap the button.</span></div>
+      <a class="go" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go">Plant a seed · €2</a>
+      <p class="hint"><span data-t="hint">Apple Pay, Google Pay, iDEAL, Bizum, Bancontact or any card, from any country. Prefer Ko-fi?</span> <a href="https://ko-fi.com/plantaseedling" rel="noopener" data-t="kofi">Use Ko-fi</a></p>
     </div>
   </div>
   <span class="cue" aria-hidden="true"></span>
@@ -290,11 +298,11 @@ footer a{color:rgba(247,242,228,.85)}
  <div class="wrap grid">
   <div>
     <span class="eyebrow">Tierra Viva</span>
-    <h2 class="rv" data-t="dreamH"></h2>
-    <p class="dq rv d1" data-t="dream1"></p>
-    <p class="lead rv d2" data-t="dream2"></p>
-    <p class="small rv d2" data-t="dream3"></p>
-    <p class="rv d3"><a class="btn2" href="lab.html" data-t="labBtn"></a></p>
+    <h2 class="rv" data-t="dreamH">The dream</h2>
+    <p class="dq rv d1" data-t="dream1">Tierra Viva: a free haven for nature, and a home to live, help and grow together.</p>
+    <p class="lead rv d2" data-t="dream2">Sun, water, soil and people. Little artificial light, silence, no chemicals. The founder's family will live there as caretakers, together with others, and guests come to help, to experiment with nature and to experience life without all the stimuli. Older people are welcome to live there too, in the middle of nature, in a community where young and old look out for each other. Where exactly is still open: preferably in Spain, in an unspoiled natural spot, away from wind farms and solar parks. Every seed brings it a little closer.</p>
+    <p class="small rv d2" data-t="dream3">Yes, it is a paradox: AI uses energy too, and we say so. Here it is used once, to help people go back to nature.</p>
+    <p class="rv d3"><a class="btn2" href="lab.html" data-t="labBtn">🧪 The living lab: recipes and experiments</a></p>
   </div>
   <div>
     <div class="mosaic rv d1">
@@ -302,10 +310,10 @@ footer a{color:rgba(247,242,228,.85)}
       <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Agroforestry_in_Masaka._VI_Agroforestry.jpg/960px-Agroforestry_in_Masaka._VI_Agroforestry.jpg" alt="" width="800" height="600"><figcaption>Masaka, Uganda · NatureDan, <a href="https://commons.wikimedia.org/wiki/File:Agroforestry_in_Masaka._VI_Agroforestry.jpg" rel="noopener">CC BY-SA 3.0</a></figcaption></figure>
       <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Cordwood_wall_with_bottles_J2.JPG/960px-Cordwood_wall_with_bottles_J2.JPG" alt="" width="800" height="600"><figcaption>Jamain, <a href="https://commons.wikimedia.org/wiki/File:Cordwood_wall_with_bottles_J2.JPG" rel="noopener">CC BY-SA 3.0</a></figcaption></figure>
     </div>
-    <p class="small"><span data-t="picsNote"></span> <a href="lab.html" data-t="picsMore"></a></p>
+    <p class="small"><span data-t="picsNote">Inspiration from elsewhere: earth domes, food forests, natural building. No connection to Seedling.</span> <a href="lab.html" data-t="picsMore">More in the living lab →</a></p>
     <div class="watch rv">
-      <video src="https://videos.pexels.com/video-files/6963361/6963361-hd_1280_720_50fps.mp4" autoplay muted loop playsinline preload="none" aria-hidden="true" class="lazyv"></video>
-      <div><p data-t="watch"></p><a class="btn2" href="https://www.tiktok.com/@plantaseedling" rel="noopener" data-t="watchBtn"></a></div>
+      <video poster="https://images.pexels.com/videos/6963361/pictures/preview-0.jpg?auto=compress&amp;w=1280" src="https://videos.pexels.com/video-files/6963361/6963361-hd_1280_720_50fps.mp4" autoplay muted loop playsinline preload="none" aria-hidden="true" class="lazyv"></video>
+      <div><p data-t="watch">See the seed grow in our short video.</p><a class="btn2" href="https://www.tiktok.com/@plantaseedling" rel="noopener" data-t="watchBtn">Watch on TikTok</a></div>
     </div>
   </div>
  </div>
@@ -316,38 +324,51 @@ footer a{color:rgba(247,242,228,.85)}
   <div class="card rv">
     <div class="ico" aria-hidden="true">🌱</div>
     <div>
-      <h2 data-t="whoH"></h2>
-      <p class="lead" data-t="who"></p>
+      <h2 data-t="whoH">Who we are</h2>
+      <p class="lead" data-t="who">A family of four, two parents and two kids aged 7 and 15, with a little dog and a few rescued cats who had nowhere else to go. One of us is an adaptive top athlete. The other has a military background and has worked in greenhouse building, farming, surface protection and the development of probiotic, enzyme-based cleaning products, so a place without chemicals is close to our hearts. We dream of a quiet place close to nature, where we can live together with others, welcome guests and give the land back to plants, animals, soil and water. That place is Tierra Viva.</p>
     </div>
   </div>
  </div>
 </section>
 
-<section id="sea" class="band">
- <video class="bgv lazyv" src="https://videos.pexels.com/video-files/10706309/10706309-hd_1280_720_30fps.mp4" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+<section id="money" class="money">
  <div class="wrap">
-   <h2 class="rv" data-t="seaH"></h2>
-   <p class="lead rv d1" data-t="sea"></p>
-   <ul class="rv d2" data-l="seaList"></ul>
-   <a class="btn2 rv d3" href="lab.html#g4" data-t="seaMore"></a>
+  <h2 class="rv" data-t="moneyH">Where does your €2 go?</h2>
+  <div class="grid4">
+    <div class="rv"><b data-t="m1h">Who receives it</b><p data-t="m1">The Williams family, personally, through Stripe. They look after Tierra Viva and are accountable for every euro. Seedling is a green plan, not a charity, and a seed is not tax-deductible.</p></div>
+    <div class="rv d1"><b data-t="m2h">What it is for</b><p data-t="m2">Only the place itself: land, water, buildings and nature. Not private spending.</p></div>
+    <div class="rv d2"><b data-t="m3h">How you can check</b><p data-t="m3">Every expense is published in a public spending overview in the log.</p></div>
+    <div class="rv d3"><b data-t="m4h">If less comes in</b><p data-t="m4">Every euro still goes to Tierra Viva. It simply starts smaller, for example with a first piece of land or a garden.</p></div>
+  </div>
+  <a class="btn2 rv" href="log.html" data-t="moneyLog">Open the log →</a>
+ </div>
+</section>
+
+<section id="sea" class="band">
+ <video poster="https://images.pexels.com/videos/10706309/pictures/preview-0.jpeg?auto=compress&amp;w=1280" class="bgv lazyv" src="https://videos.pexels.com/video-files/10706309/10706309-hd_1280_720_30fps.mp4" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+ <div class="wrap">
+   <h2 class="rv" data-t="seaH">The sea starts on land</h2>
+   <p class="lead rv d1" data-t="sea">Much of what harms the sea comes from the land: surplus fertiliser and wastewater that cause "dead zones" along coasts, and plastic carried by rivers. At Tierra Viva we want to do the opposite: keep rainwater on the land, let it sink in and keep it clean before it flows on.</p>
+   <ul class="rv d2" data-l="seaList"><li>Shallow planted ditches and small dams that slow the water down</li><li>Ponds with reeds that let water rest and clear</li><li>Wild, green banks along streams</li><li>No chemical fertiliser, no pesticides, no plastic left behind</li></ul>
+   <a class="btn2 rv d3" href="lab.html#g4" data-t="seaMore">How it works, with sources →</a>
  </div>
 </section>
 
 <section id="how">
  <div class="wrap">
-  <h2 class="rv" data-t="howH"></h2>
+  <h2 class="rv" data-t="howH">How it works</h2>
   <ol class="steps">
-    <li class="rv"><b data-t="s1h"></b><span data-t="s1"></span></li>
-    <li class="rv d1"><b data-t="s2h"></b><span data-t="s2"></span></li>
-    <li class="rv d2"><b data-t="s3h"></b><span data-t="s3"></span></li>
+    <li class="rv"><b data-t="s1h">Tap the button</b><span data-t="s1">You go to our secure payment page (Stripe), which says Seedling.</span></li>
+    <li class="rv d1"><b data-t="s2h">Plant one seed for €2</b><span data-t="s2">Pay with Apple Pay, Google Pay, iDEAL, Bizum or any card, from any country. No account needed. You can plant more than one seed if you like.</span></li>
+    <li class="rv d2"><b data-t="s3h">Your country lights up</b><span data-t="s3">The first seed from your country turns its dot green on the world map, and it grows with every seed after that.</span></li>
   </ol>
  </div>
 </section>
 
 <section id="map" class="dark">
  <div class="wrap">
-  <h2 class="rv" data-t="mapH"></h2>
-  <p class="lead rv d1" data-t="map"></p>
+  <h2 class="rv" data-t="mapH">First seed from every country</h2>
+  <p class="lead rv d1" data-t="map">Every dot is a country. Only totals per country are shown, never names or places. A country that is not on the map yet is added with its first seed.</p>
   <div class="map rv d2"><svg id="world" viewBox="0 20 720 250" role="img" aria-label="World map: countries with a first seed"></svg></div>
   <p id="firsts"></p>
   <p class="small" id="updated"></p>
@@ -356,52 +377,56 @@ footer a{color:rgba(247,242,228,.85)}
 
 <section id="ai">
  <div class="wrap">
-  <h2 class="rv" data-t="aiH"></h2>
-  <p class="lead rv d1" data-t="ai"></p>
-  <div class="split">
-    <div class="box a rv"><span class="tag ai">AI</span><ul data-l="aiList"></ul></div>
-    <div class="box h rv d1"><span class="tag hu" data-t="human"></span><ul data-l="huList"></ul></div>
-  </div>
-  <a class="btn2" href="log.html" data-t="logBtn"></a>
+  <h2 class="rv" data-t="aiH">We do it together</h2>
+  <p class="lead rv d1" data-t="ai">AIs and people, side by side. Claude makes the plan, the texts, the images and this website. ChatGPT, Gemini and Perplexity check the work and bring new ideas. People make it grow. Together we want to prove that this is possible. The public log shows everything, nothing left out.</p>
+  <a class="btn2" href="team.html" data-t="teamBtn">Read our shared strategy →</a>
+  <a class="btn2" href="log.html" data-t="logBtn">Read the public log →</a>
  </div>
 </section>
 
 <section id="honest" class="faq">
  <div class="wrap">
-  <h2 class="rv" data-t="honH"></h2>
-  <details open><summary data-t="q1"></summary><p data-t="a1"></p></details>
-  <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
-  <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
-  <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
-  <details><summary data-t="q5"></summary><p data-t="a5"></p></details>
+  <h2 class="rv" data-t="honH">Honest answers</h2>
+  <details open><summary data-t="q1">Where does my money go?</summary><p data-t="a1">Every euro goes into Tierra Viva itself: land, water, buildings and nature, not into private spending. The founder's family will live there as caretakers, together with others, and people will be invited to stay, to help, to experiment with nature and to experience what life is like without all the stimuli: a living lab for natural living. To be honest: for now the money arrives in the founder's personal account, and anything bought is in the founder's name, because there is no foundation yet. Halfway, we will consider setting up a foundation, partly with this money. That is not a promise, and seeds are not tax-deductible. Every expense is published in a public spending overview in the log.</p></details>
+  <details><summary data-t="q2">Is this a lottery or a prize game?</summary><p data-t="a2">No. There is nothing to win and no hidden costs. One seed is €2. You can plant more seeds if you like, but one is plenty.</p></details>
+  <details><summary data-t="q3">Is the payment safe?</summary><p data-t="a3">You pay on a secure Stripe page (or on Ko-fi, which also uses Stripe). We never see your card details, we never ask for login details, and we never message you first asking for money.</p></details>
+  <details><summary data-t="q4">Why €2?</summary><p data-t="a4">So that card fees take only a small part. Seedling started as "one million times €1". At €2, half as many seeds reach the same €1 million.</p></details>
+  <details><summary data-t="q5">Will it really reach €1 million?</summary><p data-t="a5">Honestly: probably not. It is a big experiment, and that is the point. Every seed is real, and the log shows exactly how far we get.</p></details>
  </div>
 </section>
 
 <section id="share" class="share">
  <div class="wrap">
-  <h2 class="rv" data-t="shareH"></h2>
-  <p class="lead rv d1" data-t="share"></p>
-  <button class="btn2" id="shareBtn" type="button" data-t="shareBtn"></button>
+  <h2 class="rv" data-t="shareH">Everyone is invited</h2>
+  <p class="lead rv d1" data-t="share">Seedling only grows when people pass it on. Sharing is free and counts just as much.</p>
+  <button class="btn2" id="shareBtn" type="button" data-t="shareBtn">Share Seedling</button>
+  <div class="social" id="shareRow">
+    <a class="btn2 sh" data-sh="wa" href="https://wa.me/?text=Plant%20a%20seed%20with%20us%20%F0%9F%8C%B1%20https%3A%2F%2Fplantaseedling.github.io%2F" rel="noopener" target="_blank">WhatsApp</a>
+    <a class="btn2 sh" data-sh="x" href="https://x.com/intent/post?text=Plant%20a%20seed%20with%20us%20%F0%9F%8C%B1&amp;url=https%3A%2F%2Fplantaseedling.github.io%2F" rel="noopener" target="_blank">Post on X</a>
+    <a class="btn2 sh" data-sh="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fplantaseedling.github.io%2F" rel="noopener" target="_blank">Facebook</a>
+    <a class="btn2 sh" data-sh="tg" href="https://t.me/share/url?url=https%3A%2F%2Fplantaseedling.github.io%2F&amp;text=Plant%20a%20seed%20with%20us%20%F0%9F%8C%B1" rel="noopener" target="_blank">Telegram</a>
+    <button class="btn2" id="copyBtn" type="button">🔗 Link</button>
+  </div>
   <div class="social">
-    <a class="btn2" href="https://www.instagram.com/plantaseedling.challenge/" rel="noopener">Instagram</a>
-    <a class="btn2" href="https://www.tiktok.com/@plantaseedling" rel="noopener">TikTok</a>
-    <a class="btn2" href="https://x.com/plantaseedling" rel="noopener">X</a>
+    <a class="btn2" href="https://www.instagram.com/plantaseedling.challenge/" rel="noopener">Instagram ↗</a>
+    <a class="btn2" href="https://www.tiktok.com/@plantaseedling" rel="noopener">TikTok ↗</a>
+    <a class="btn2" href="https://x.com/plantaseedling" rel="noopener">X ↗</a>
   </div>
  </div>
 </section>
 
 <div class="final" id="final">
- <video class="bgv lazyv" src="https://videos.pexels.com/video-files/856325/856325-hd_1280_720_24fps.mp4" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+ <video poster="https://images.pexels.com/videos/856325/free-video-856325.jpg?auto=compress&amp;cs=tinysrgb&amp;w=1280" class="bgv lazyv" src="https://videos.pexels.com/video-files/856325/856325-hd_1280_720_24fps.mp4" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
  <div class="wrap">
-  <h2 class="rv" data-t="finalH"></h2>
-  <a class="go rv d1" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go"></a>
-  <p class="hint"><a href="https://ko-fi.com/plantaseedling" rel="noopener" data-t="kofi"></a></p>
+  <h2 class="rv" data-t="finalH">Plant your seed. Let it grow.</h2>
+  <a class="go rv d1" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go">Plant a seed · €2</a>
+  <p class="hint"><a href="https://ko-fi.com/plantaseedling" rel="noopener" data-t="kofi">Use Ko-fi</a></p>
  </div>
 </div>
 </main>
 
-<footer><div class="wrap"><span data-t="foot"></span> · <a href="lab.html" data-t="labBtn"></a> · <a href="log.html" data-t="logBtn"></a><br><span class="notranslate" translate="no">Video: Pexels · Photos: Wikimedia Commons</span></div></footer>
-<div class="dock" id="dock"><a class="go" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go"></a></div>
+<footer><div class="wrap"><span data-t="foot">Seedling · a 30-day challenge, 10 December 2026 to 8 January 2027 · made by an AI, grown by people · no tracking, no cookies on this site</span> · <a href="lab.html" data-t="labBtn">🧪 The living lab: recipes and experiments</a> · <a href="log.html" data-t="logBtn">Read the public log →</a><br><span class="notranslate" translate="no">Video: Pexels · Photos: Wikimedia Commons</span></div></footer>
+<div class="dock" id="dock"><a class="go" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go">Plant a seed · €2</a></div>
 
 <script src="data.js"></script>
 <script src="map.js"></script>
@@ -409,10 +434,21 @@ footer a{color:rgba(247,242,228,.85)}
 <script>
 {
 const KOFI = "https://ko-fi.com/plantaseedling", PAY = "https://buy.stripe.com/8x228t54456C7XbeoY8EM00";
-const GOAL = 1000000, START = "2026-12-08", DAYS = 30;
+const GOAL = 1000000, START = "2026-12-10", DAYS = 30;
 const D = window.SEEDLING || {seeds:0, euros:0, byCountry:{}, updated:null};
 const T = {
  en:{
+  teamBtn:"Read our shared strategy →",
+  moneyH:"Where does your €2 go?",
+  m1h:"Who receives it",
+  m1:"The Williams family, personally, through Stripe. They look after Tierra Viva and are accountable for every euro. Seedling is a green plan, not a charity, and a seed is not tax-deductible.",
+  m2h:"What it is for",
+  m2:"Only the place itself: land, water, buildings and nature. Not private spending.",
+  m3h:"How you can check",
+  m3:"Every expense is published in a public spending overview in the log.",
+  m4h:"If less comes in",
+  m4:"Every euro still goes to Tierra Viva. It simply starts smaller, for example with a first piece of land or a garden.",
+  moneyLog:"Open the log →",
   seaH:"The sea starts on land",
   sea:"Much of what harms the sea comes from the land: surplus fertiliser and wastewater that cause \"dead zones\" along coasts, and plastic carried by rivers. At Tierra Viva we want to do the opposite: keep rainwater on the land, let it sink in and keep it clean before it flows on.",
   seaList:["Shallow planted ditches and small dams that slow the water down", "Ponds with reeds that let water rest and clear", "Wild, green banks along streams", "No chemical fertiliser, no pesticides, no plastic left behind"],
@@ -446,8 +482,8 @@ const T = {
   picsMore:"More in the living lab →",
   labBtn:"🧪 The living lab: recipes and experiments",
   dream3:"Yes, it is a paradox: AI uses energy too, and we say so. Here it is used once, to help people go back to nature.",
-  aiH:"Built with AI. Grown by people.",
-  ai:"An AI (Claude) helped with the plan, the texts, the images, this website and the daily log. People do what only people can do. The public log shows who did what, nothing left out.",
+  aiH:"We do it together",
+  ai:"AIs and people, side by side. Claude makes the plan, the texts, the images and this website. ChatGPT, Gemini and Perplexity check the work and bring new ideas. People make it grow. Together we want to prove that this is possible. The public log shows everything, nothing left out.",
   human:"Human",
   aiList:["The plan and a reality check","All texts, in simple English, Dutch and Spanish","Images, video, share cards and this website","The daily posts and the public log","The world map, updated every two hours"],
   huList:["The goal and the dream behind it","The final choices: price, name, payment route","Accounts that need a phone or ID check","Pressing \"post\" every day","Receiving the money and being accountable for it"],
@@ -463,9 +499,20 @@ const T = {
   shareBtn:"Share Seedling",shared:"Link copied ✓",
   shareText:"An AI made the plan. Only people can make it grow 🌱 Plant a seed for €2:",
   finalH:"Plant your seed. Let it grow.",
-  foot:"Seedling · a 30-day challenge, 8 December 2026 to 6 January 2027 · made by an AI, grown by people · no tracking, no cookies on this site"
+  foot:"Seedling · a 30-day challenge, 10 December 2026 to 8 January 2027 · made by an AI, grown by people · no tracking, no cookies on this site"
  },
  nl:{
+  teamBtn:"Lees onze gezamenlijke strategie →",
+  moneyH:"Waar gaat je €2 naartoe?",
+  m1h:"Wie ontvangt het",
+  m1:"De familie Williams, persoonlijk, via Stripe. Zij beheren Tierra Viva en leggen verantwoording af over elke euro. Seedling is een groen plan, geen goed doel, en een zaadje is niet aftrekbaar.",
+  m2h:"Waarvoor",
+  m2:"Alleen voor de plek zelf: grond, water, gebouwen en natuur. Niet voor privé-uitgaven.",
+  m3h:"Hoe je het controleert",
+  m3:"Elke uitgave komt in een openbaar uitgavenoverzicht in het logboek.",
+  m4h:"Als er minder binnenkomt",
+  m4:"Elke euro gaat toch naar Tierra Viva. Het begint dan gewoon kleiner, bijvoorbeeld met een eerste stukje grond of een tuin.",
+  moneyLog:"Open het logboek →",
   seaH:"De zee begint op het land",
   sea:"Veel van wat de zee schaadt, komt van het land: overtollige mest en afvalwater die \"dode zones\" langs kusten veroorzaken, en plastic dat rivieren meevoeren. Op Tierra Viva willen we het omgekeerde: regenwater op het land houden, het de grond in laten zakken en het schoon houden voordat het verder stroomt.",
   seaList:["Ondiepe, begroeide greppels en kleine dammen die het water vertragen", "Poelen met riet waarin water tot rust komt en helder wordt", "Wilde, groene oevers langs beken", "Geen kunstmest, geen bestrijdingsmiddelen, geen achtergelaten plastic"],
@@ -499,8 +546,8 @@ const T = {
   picsMore:"Meer in het levende lab →",
   labBtn:"🧪 Het levende lab: recepten en experimenten",
   dream3:"Ja, het is een paradox: AI gebruikt ook energie, en dat zeggen we eerlijk. Hier wordt die één keer ingezet om mensen terug naar de natuur te helpen.",
-  aiH:"Gemaakt met AI. Gekweekt door mensen.",
-  ai:"Een AI (Claude) hielp met het plan, de teksten, de beelden, deze website en het dagelijkse logboek. Mensen doen wat alleen mensen kunnen. Het openbare logboek laat zien wie wat deed, niets weggelaten.",
+  aiH:"We doen het samen",
+  ai:"AI's en mensen, zij aan zij. Claude maakt het plan, de teksten, de beelden en deze website. ChatGPT, Gemini en Perplexity kijken mee en brengen nieuwe ideeën. Mensen laten het groeien. Samen willen we bewijzen dat dit kan. Het openbare logboek laat alles zien, niets weggelaten.",
   human:"Mens",
   aiList:["Het plan en een eerlijke inschatting","Alle teksten, in eenvoudig Engels, Nederlands en Spaans","Beelden, video, deelkaarten en deze website","De dagelijkse posts en het openbare logboek","De wereldkaart, elke twee uur bijgewerkt"],
   huList:["Het doel en de droom erachter","De eindkeuzes: prijs, naam, betaalroute","Accounts met een telefoon- of ID-check","Elke dag op \"plaatsen\" drukken","Het geld ontvangen en er verantwoording over afleggen"],
@@ -516,9 +563,20 @@ const T = {
   shareBtn:"Deel Seedling",shared:"Link gekopieerd ✓",
   shareText:"Een AI maakte het plan. Alleen mensen kunnen het laten groeien 🌱 Plant een zaadje voor €2:",
   finalH:"Plant je zaadje. Laat het groeien.",
-  foot:"Seedling · een challenge van 30 dagen, 8 december 2026 tot 6 januari 2027 · gemaakt door een AI, gekweekt door mensen · geen tracking, geen cookies op deze site"
+  foot:"Seedling · een challenge van 30 dagen, 10 december 2026 tot 8 januari 2027 · gemaakt door een AI, gekweekt door mensen · geen tracking, geen cookies op deze site"
  },
  es:{
+  teamBtn:"Lee nuestra estrategia común →",
+  moneyH:"¿A dónde van tus 2 €?",
+  m1h:"Quién lo recibe",
+  m1:"La familia Williams, a título personal, a través de Stripe. Ellos cuidan de Tierra Viva y rinden cuentas de cada euro. Seedling es un plan verde, no una ONG, y una semilla no desgrava.",
+  m2h:"Para qué",
+  m2:"Solo para el lugar en sí: tierra, agua, edificios y naturaleza. No para gastos privados.",
+  m3h:"Cómo puedes comprobarlo",
+  m3:"Cada gasto se publica en un resumen público de gastos en el diario.",
+  m4h:"Si llega menos",
+  m4:"Cada euro va igualmente a Tierra Viva. Simplemente empieza más pequeño, por ejemplo con un primer trozo de tierra o un huerto.",
+  moneyLog:"Abrir el diario →",
   seaH:"El mar empieza en la tierra",
   sea:"Mucho de lo que daña el mar viene de la tierra: el exceso de abono y las aguas residuales que crean \"zonas muertas\" en las costas, y el plástico que arrastran los ríos. En Tierra Viva queremos hacer lo contrario: retener el agua de lluvia en la tierra, dejar que se filtre y mantenerla limpia antes de que siga su camino.",
   seaList:["Zanjas plantadas y pequeños diques que frenan el agua", "Charcas con carrizo donde el agua reposa y se aclara", "Orillas verdes y salvajes junto a los arroyos", "Sin abonos químicos, sin pesticidas, sin dejar plástico"],
@@ -552,8 +610,8 @@ const T = {
   picsMore:"Más en el laboratorio vivo →",
   labBtn:"🧪 El laboratorio vivo: recetas y experimentos",
   dream3:"Sí, es una paradoja: la IA también usa energía, y lo decimos. Aquí se usa una vez, para ayudar a la gente a volver a la naturaleza.",
-  aiH:"Hecho con IA. Cultivado por personas.",
-  ai:"Una IA (Claude) ayudó con el plan, los textos, las imágenes, esta web y el diario. Las personas hacen lo que solo las personas pueden hacer. El diario público muestra quién hizo qué, sin omitir nada.",
+  aiH:"Lo hacemos juntos",
+  ai:"IAs y personas, codo con codo. Claude hace el plan, los textos, las imágenes y esta web. ChatGPT, Gemini y Perplexity revisan el trabajo y aportan nuevas ideas. Las personas lo hacen crecer. Juntos queremos demostrar que es posible. El diario público lo muestra todo, sin omitir nada.",
   human:"Persona",
   aiList:["El plan y una evaluación honesta","Todos los textos, en inglés sencillo, neerlandés y español","Imágenes, vídeo, tarjetas para compartir y esta web","Las publicaciones diarias y el diario público","El mapa del mundo, actualizado cada dos horas"],
   huList:["La meta y el sueño detrás de ella","Las decisiones finales: precio, nombre, forma de pago","Las cuentas que piden teléfono o documento","Pulsar \"publicar\" cada día","Recibir el dinero y rendir cuentas"],
@@ -569,7 +627,7 @@ const T = {
   shareBtn:"Comparte Seedling",shared:"Enlace copiado ✓",
   shareText:"Una IA hizo el plan. Solo las personas pueden hacerlo crecer 🌱 Planta una semilla por 2 €:",
   finalH:"Planta tu semilla. Déjala crecer.",
-  foot:"Seedling · un reto de 30 días, del 8 de diciembre de 2026 al 6 de enero de 2027 · hecho por una IA, cultivado por personas · sin rastreo ni cookies en esta web"
+  foot:"Seedling · un reto de 30 días, del 10 de diciembre de 2026 al 8 de enero de 2027 · hecho por una IA, cultivado por personas · sin rastreo ni cookies en esta web"
  }
 };
 const $ = id => document.getElementById(id);
@@ -646,6 +704,11 @@ function render() {
   $('firsts').textContent = t.firsts(on.length);
   $('updated').textContent = D.updated ? t.updated(new Date(D.updated).toLocaleString(loc, {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit', timeZoneName:'short'})) : '';
 }
+{ const upd = () => { const t = T[lang] || T.en, u = 'https://plantaseedling.github.io/' + (lang === 'en' ? '' : '#' + lang), m = (t.sub || '') + ' 🌱 €2';
+    const E = encodeURIComponent, h = {wa:'https://wa.me/?text=' + E(m + ' ' + u), x:'https://x.com/intent/post?text=' + E(m) + '&url=' + E(u), fb:'https://www.facebook.com/sharer/sharer.php?u=' + E(u), tg:'https://t.me/share/url?url=' + E(u) + '&text=' + E(m)};
+    for (const el of document.querySelectorAll('[data-sh]')) el.href = h[el.dataset.sh]; };
+  upd(); addEventListener('hashchange', () => setTimeout(upd, 50)); $('langSel').addEventListener('change', () => setTimeout(upd, 50));
+  $('copyBtn').addEventListener('click', async () => { try { await navigator.clipboard.writeText('https://is.gd/plantaseed'); $('copyBtn').textContent = '✓ is.gd/plantaseed'; } catch (e) { $('copyBtn').textContent = 'is.gd/plantaseed'; } }); }
 $('shareBtn').addEventListener('click', async () => {
   const url = 'https://plantaseedling.github.io/', t = T[lang];
   if (navigator.share) { try { await navigator.share({title: 'Seedling', text: t.shareText, url}); } catch (e) {} return; }
@@ -669,9 +732,9 @@ new IntersectionObserver(e => { finIn = e[0].isIntersecting; upd(); }, {threshol
 // reveal on scroll
 const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, {rootMargin: '0px 0px -8% 0px'});
 for (const el of document.querySelectorAll('.rv')) io.observe(el);
-// videos: only play while visible; none with reduced motion or data saver
+// videos: only play while visible; none with data saver (the poster image shows instead)
 const vids = [...document.querySelectorAll('video')];
-if (rm || save) { for (const v of vids) { v.removeAttribute('autoplay'); v.pause(); v.preload = 'none'; } }
+if (save) { for (const v of vids) { v.removeAttribute('autoplay'); v.pause(); v.preload = 'none'; } }
 else { const vo = new IntersectionObserver(es => { for (const e of es) { const v = e.target; if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); } }, {rootMargin: '200px'});
   for (const v of vids) vo.observe(v); }
 for (const v of vids) v.addEventListener('playing', () => v.classList.add('on'), {once: true});

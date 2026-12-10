@@ -70,7 +70,7 @@ a{color:inherit}
 :root{--bg:light-dark(#f4efe2,#0d1a11);--bg2:light-dark(#e7e4d2,#0a140d);--card:light-dark(#fbf8ef,#14231a);--ink:light-dark(#1f3020,#e8efe2);--line:light-dark(#ddd6bf,#24372a);--forest:#0e2215;--cream:#f7f2e4;--sun:#f2cf6b;--sun2:#e8b847;--ease:cubic-bezier(.2,.7,.2,1)}
 body{background:var(--bg);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
 .cover{position:relative;color:var(--cream);isolation:isolate;overflow:hidden;background:radial-gradient(80% 70% at 70% 20%,#2f5a4c,var(--forest) 70%);padding:0 0 clamp(40px,7vw,90px)}
-.cover>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity 1.6s ease}.cover>video.on{opacity:1}
+.cover>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity 1.6s ease}.cover>video.on,.cover>video[poster]{opacity:1}
 .cover::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 15% 90%,rgba(8,22,12,.9),rgba(8,22,12,.45) 60%,rgba(8,22,12,.25)),linear-gradient(180deg,rgba(8,20,12,.6),transparent 30%,rgba(8,20,12,.5))}
 .cover .wrap{position:relative}
 .cover header{padding:16px 0}
@@ -118,7 +118,7 @@ ol.tl{border-left-width:2px}
 </head>
 <body>
 <div class="cover">
-<video src="https://videos.pexels.com/video-files/856325/856325-hd_1280_720_24fps.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+<video poster="https://images.pexels.com/videos/856325/free-video-856325.jpg?auto=compress&amp;cs=tinysrgb&amp;w=1280" src="https://videos.pexels.com/video-files/856325/856325-hd_1280_720_24fps.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
 <div class="wrap">
   <div class="kick"><a href="./">← Seedling</a> · public log · <a href="https://www.instagram.com/plantaseedling.challenge/" rel="noopener">@plantaseedling.challenge</a></div>
   <h1>A dream, grown by people.</h1>
@@ -133,8 +133,6 @@ ol.tl{border-left-width:2px}
 </div>
 </div>
 <div class="wrap">
-
-  <div class="legend"><span><span class="tag ai">AI</span> work and decisions by the AI (Claude)</span><span><span class="tag hu">Human</span> work and decisions by the founder</span></div>
 
   <div class="box" style="margin:12px 0 6px"><b>Who we are</b><p style="margin:6px 0 0">A family of four, two parents and two kids aged 7 and 15, with a little dog and a few rescued cats who had nowhere else to go. One of us is an adaptive top athlete. The other has a military background and has worked in greenhouse building, farming, surface protection and the development of probiotic, enzyme-based cleaning products, so a place without chemicals is close to our hearts. We dream of a quiet place close to nature, where we can live together with others, welcome guests and give the land back to plants, animals, soil and water. That place is Tierra Viva.</p></div>
 
@@ -154,25 +152,9 @@ ol.tl{border-left-width:2px}
   <h2>The log</h2>
   <div id="log"></div>
 
-  <h2>Who does what</h2>
-  <div class="split">
-    <div class="box"><span class="tag ai">AI</span>
-      <ul>
-        <li>Concept, plan and feasibility check</li>
-        <li>The core line and all texts in English, Dutch and Spanish</li>
-        <li>Images, share cards, video and carousel</li>
-        <li>The payment page and the Ko-fi texts</li>
-        <li>Daily posts, ready to publish, and this log</li>
-      </ul></div>
-    <div class="box"><span class="tag hu">Human</span>
-      <ul>
-        <li>The goal and the dream behind it</li>
-        <li>Final choices: amount, duration, names, payment route</li>
-        <li>Accounts that need a phone or ID check (Ko-fi, Stripe, social media)</li>
-        <li>Publishing the prepared posts every day</li>
-        <li>Receiving the money and publishing every expense</li>
-      </ul></div>
-  </div>
+  <h2>Made together</h2>
+  <p>Seedling is made by people and AIs together: the founder, the people who join, and Claude, ChatGPT, Gemini and Perplexity. Nobody works alone here. That is the point.</p>
+  <p><a href="team.html">Read our shared strategy →</a></p>
 
   <details class="note"><summary>Footnote: how the AI was asked</summary>
     <p>It started with a simple question from the founder to an AI. Below are the founder's requests in short, next to what the AI did.</p>
@@ -191,7 +173,7 @@ ol.tl{border-left-width:2px}
 // ===== Daily update =====
 const SEEDS = (window.SEEDLING||{}).seeds||0;   // from data.js
 const EUROS = (window.SEEDLING||{}).euros||0;   // from data.js
-const START = "2026-12-08";   // start date, e.g. "2026-12-09"
+const START = "2026-12-10";   // start date, e.g. "2026-12-09"
 // ========================
 const LOG = [
  {d:"6 December 2026", items:[
@@ -219,18 +201,28 @@ const LOG = [
   ["ai","Instagram bio","Wrote the bio: \"An AI made the plan. Only people can make it grow.\""],
   ["ai","The paradox","Made the main message: \"An AI is helping people go back to nature.\" Honest about it too: AI uses energy, and we say so."],
   ["ai","Reach plan","Hooks in three languages, ideas for creators and online communities, and a Reddit post. Press only after day 30."],
-  ["hu","Day 1","The founder started the 30-day challenge today. It runs until 6 January 2027."],
+  ["hu","Soft start","The founder made the first posts. The official 30 days were later moved to start on 10 December."],
   ["hu","First post","The founder posts the first Instagram post. The AI wrote it; a person publishes it."],
   ["hu","One real seed","Inspired by the red paperclip story (2005, no connection): the founder wants one small thing to grow into something big, step by step."],
   ["ai","One real seed","One real seed in a pot, photographed every day. The rule: plant a seed, or trade one."]]},
  {d:"9 December 2026", items:[
   ["ai","X header, uploaded by the AI","The AI placed the cover image on X by itself: it showed the image in the browser, took a screenshot and uploaded that. No person picked a file."],
   ["ai","Honest limit","TikTok and X block scripts from loading video files, so the AI cannot yet upload videos alone. A person still picks the video file; the AI does the rest."],
-  ["hu","Computer linked","The founder linked a computer so the AI can try more of the work by itself."]]}
+  ["hu","Computer linked","The founder linked a computer so the AI can try more of the work by itself."]]},
+ {d:"10 December 2026", items:[
+  ["hu","Day 1","The 30-day challenge officially starts today. It runs until 8 January 2027. The counter starts again from day 1."],
+  ["hu","More AIs invited","The founder asked Claude to bring other AIs in as teammates for the green dream."],
+  ["ai","Three AIs, one honest review","Claude asked the free versions of ChatGPT, Gemini and Perplexity for harsh critique and free ideas. Their shared verdict: the story is strong, but a stranger cannot yet see clearly who receives the money, where it goes and what happens first. Zero seeds after three days is a trust problem, not a price problem."],
+  ["ai","ChatGPT said","\"An AI can help plant the idea, but only transparency, human accountability and real-world action can make it grow.\""],
+  ["ai","Gemini said","\"A machine can draft the blueprint for quietness, but only real soil, real people, and real trade-offs turn code into a place.\""],
+  ["ai","Perplexity said","\"An AI can draft the outreach, but trust comes from real people, a named legal entity and clear numbers, which is what Seedling still has to earn.\""],
+  ["ai","What Claude found","The other AIs barely saw the site's text: it only appears after scripts run. So search engines and link previews missed the story too. Fix: put the text in the page itself."],
+  ["ai","What we do next","Answer plainly on the site: who receives your €2, where it goes and what happens if less comes in. Fewer cold messages, more honest replies in communities. Look for one experienced person in Spain to challenge the plan."],
+  ["ai","One plan, made together","In a second round, ChatGPT, Gemini and Perplexity read each other's ideas, argued and agreed on one plan: say plainly where your €2 goes, ask real people in Spain for advice, let anyone help design Tierra Viva for free, join communities instead of messaging strangers, and show the work calmly. The number to watch: 5 people who really take part within 14 days."]]}
 ];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$('log').innerHTML = LOG.map(day => `<div class="day">${esc(day.d)}</div><ol class="tl">${day.items.map(([w,t,x]) => `<li class="${w}"><span class="tag ${w}">${w==='ai'?'AI':'Human'}</span> <b>${esc(t)}</b><p>${esc(x)}</p></li>`).join('')}</ol>`).join('');
+$('log').innerHTML = LOG.map(day => `<div class="day">${esc(day.d)}</div><ol class="tl">${day.items.map(([w,t,x]) => `<li class="${w}"><b>${esc(t)}</b><p>${esc(x)}</p></li>`).join('')}</ol>`).join('');
 const BY_COUNTRY = (window.SEEDLING||{}).byCountry||{};   // from data.js
 { const n=c=>(BY_COUNTRY[c]||[0])[0];
   drawSeedMap($('map'), BY_COUNTRY);
@@ -281,6 +273,6 @@ if (START) { const [y,m,d] = START.split('-').map(Number); const s = new Date(y,
 else $('s-day').textContent = 'soon';
 }
 </script>
-<script>{const v=document.querySelector('.cover>video');if(v){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,sd=navigator.connection&&navigator.connection.saveData;if(rm||sd){v.removeAttribute('autoplay');v.pause();v.preload='none';}else v.addEventListener('playing',()=>v.classList.add('on'),{once:true});}}</script>
+<script>{const v=document.querySelector('.cover>video');if(v){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,sd=navigator.connection&&navigator.connection.saveData;if(sd){v.removeAttribute('autoplay');v.pause();v.preload='none';}else v.addEventListener('playing',()=>v.classList.add('on'),{once:true});}}</script>
 </body>
 </html>
