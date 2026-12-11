@@ -92,8 +92,9 @@ h1{font:600 clamp(44px,8.2vw,104px)/.98 Fraunces,Georgia,serif;letter-spacing:-.
 .cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--cream);animation:cue 1.8s infinite}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 .thanks{position:fixed;z-index:60;left:50%;top:80px;translate:-50% 0;width:min(560px,calc(100% - 28px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:16px 20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);font-size:16px}
+.seedcard{margin-top:14px;padding:14px;border-radius:14px;background:rgba(120,170,80,.12)}.seedcard p{margin:0 0 10px;font:600 18px Fraunces,Georgia,serif}.scrow{display:flex;flex-wrap:wrap;gap:8px}.scb{border:0;border-radius:999px;padding:10px 16px;font:600 15px inherit;font-family:inherit;cursor:pointer;background:#2f5a2a;color:#fff}.scb.alt{background:transparent;color:inherit;border:1px solid currentColor}
 .thanks b{font:600 20px Fraunces,Georgia,serif;display:block}
-.thanks button{position:absolute;top:8px;inset-inline-end:10px;border:0;background:none;font-size:22px;color:var(--mute);cursor:pointer}
+#thanksX{position:absolute;top:8px;inset-inline-end:10px;border:0;background:none;font-size:22px;color:var(--mute);cursor:pointer}
 .ainote{position:relative;z-index:2;font-size:13px;text-align:center;margin:0;padding:8px 16px;background:var(--forest);color:rgba(247,242,228,.75)}
 
 /* ---------- ribbon of languages ---------- */
@@ -261,7 +262,7 @@ footer a{color:rgba(247,242,228,.85)}
  </div>
 </header>
 
-<div class="thanks" id="thanks" role="status" hidden><button type="button" aria-label="Close" id="thanksX">×</button><b data-t="thanksH">Your seed is planted 🌱</b> <span data-t="thanks">Thank you! The counter and the map are updated every two hours. Sharing Seedling helps it grow even more.</span></div>
+<div class="thanks" id="thanks" role="status" hidden><button type="button" aria-label="Close" id="thanksX">×</button><b data-t="thanksH">Your seed is planted 🌱</b> <span data-t="thanks">Thank you! The counter and the map are updated every two hours. Sharing Seedling helps it grow even more.</span><div class="seedcard"><p id="seedNo"></p><div class="scrow"><button type="button" class="scb" id="passBtn" data-t="passBtn">Pass one seed on</button><button type="button" class="scb alt" id="cardBtn" data-t="cardBtn">Save my seed card</button></div></div></div>
 
 <main id="top">
 <div class="hero">
@@ -461,6 +462,7 @@ const T = {
   kofi:"Use Ko-fi",
 
   thanksH:"Your seed is planted 🌱",
+  seedNo:"I planted about seed #{n} for Tierra Viva 🌱",passBtn:"Pass one seed on",cardBtn:"Save my seed card",passText:"I planted a seed for Tierra Viva, a free haven for nature. Pass one on: €2 🌱",cardPlant:"Plant one too:",
   thanks:"Thank you! The counter and the map are updated every two hours. Sharing Seedling helps it grow even more.",
   one:"one seed",go:"Plant a seed · €2",hint:"Apple Pay, Google Pay, iDEAL, Bizum, Bancontact or any card, from any country. Prefer Ko-fi?",
   people:(n,e)=>`${n} seeds planted · €${e} of €1,000,000`,
@@ -525,6 +527,7 @@ const T = {
   kofi:"Gebruik Ko-fi",
 
   thanksH:"Je zaadje is geplant 🌱",
+  seedNo:"Ik plantte ongeveer zaadje #{n} voor Tierra Viva 🌱",passBtn:"Geef een zaadje door",cardBtn:"Bewaar mijn zaadjeskaart",passText:"Ik plantte een zaadje voor Tierra Viva, een vrijplaats voor de natuur. Geef er een door: €2 🌱",cardPlant:"Plant er ook een:",
   thanks:"Dankjewel! De teller en de kaart worden elke twee uur bijgewerkt. Seedling delen helpt hem nog harder groeien.",
   one:"één zaadje",go:"Plant een zaadje · €2",hint:"Apple Pay, Google Pay, iDEAL, Bizum, Bancontact of elke pas, uit elk land. Liever Ko-fi?",
   people:(n,e)=>`${n} zaadjes geplant · €${e} van €1.000.000`,
@@ -589,6 +592,7 @@ const T = {
   kofi:"Usa Ko-fi",
 
   thanksH:"Tu semilla está plantada 🌱",
+  seedNo:"Planté más o menos la semilla n.º {n} para Tierra Viva 🌱",passBtn:"Pasa una semilla",cardBtn:"Guardar mi tarjeta",passText:"Planté una semilla para Tierra Viva, un refugio libre para la naturaleza. Pasa una: 2 € 🌱",cardPlant:"Planta una tú también:",
   thanks:"¡Gracias! El contador y el mapa se actualizan cada dos horas. Compartir Seedling le ayuda a crecer aún más.",
   one:"una semilla",go:"Planta una semilla · 2 €",hint:"Apple Pay, Google Pay, iDEAL, Bizum, Bancontact o cualquier tarjeta, desde cualquier país. ¿Prefieres Ko-fi?",
   people:(n,e)=>`${n} semillas plantadas · ${e} € de 1.000.000 €`,
@@ -683,6 +687,30 @@ function leaf(x, y, ang, L, W, dark, light) {
   <ellipse cx="128" cy="170" rx="6" ry="3.5" fill="#c9ad79"/>`; }
 
 if (new URLSearchParams(location.search).get('planted') === '1') { $('thanks').hidden = false; }
+{ const N = Number(D.seeds || 0) + 1, URL1 = 'https://is.gd/plantaseed';
+  const tt = k => (T[lang] && T[lang][k]) || T.en[k];
+  const upd = () => { $('seedNo').textContent = fill(tt('seedNo'), {n: N.toLocaleString(LOC[lang] || 'en')}); };
+  upd(); new MutationObserver(upd).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+  $('passBtn').addEventListener('click', async () => {
+    const text = tt('passText');
+    if (navigator.share) { try { await navigator.share({text, url: URL1}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(text + ' ' + URL1); $('passBtn').textContent = tt('shared'); } catch (e) { prompt('', text + ' ' + URL1); } });
+  $('cardBtn').addEventListener('click', () => {
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 0, 1080); g.addColorStop(0, '#f6eedb'); g.addColorStop(1, '#f3df9f'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1080);
+    x.fillStyle = 'rgba(120,90,50,.18)'; x.beginPath(); x.ellipse(540, 742, 250, 18, 0, 0, 7); x.fill();
+    x.fillStyle = '#8a6a4a'; x.beginPath(); x.ellipse(540, 736, 240, 52, 0, Math.PI, 0); x.fill();
+    const lf = (px, py, a, L, W) => { x.save(); x.translate(px, py); x.rotate(a); const lg = x.createLinearGradient(0, -W, 0, W); lg.addColorStop(0, '#6fae4e'); lg.addColorStop(1, '#3f7f34'); x.fillStyle = lg; x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(L / 2, -W, L, 0); x.quadraticCurveTo(L / 2, W, 0, 0); x.fill(); x.restore(); };
+    x.strokeStyle = '#7fb85a'; x.lineWidth = 12; x.lineCap = 'round'; x.beginPath(); x.moveTo(540, 700); x.quadraticCurveTo(526, 610, 540, 520); x.stroke();
+    lf(540, 520, -Math.PI + .25, 130, 40); lf(540, 520, -.3, 140, 42);
+    x.textAlign = 'center'; x.fillStyle = '#24361f';
+    x.font = 'bold 64px Georgia, serif'; x.fillText('#' + N.toLocaleString(LOC[lang] || 'en'), 540, 200);
+    const words = $('seedNo').textContent.split(' '); let line = '', y = 290; x.font = '40px Georgia, serif';
+    for (const w of words) { if (x.measureText(line + w).width > 860) { x.fillText(line.trim(), 540, y); line = ''; y += 54; } line += w + ' '; } x.fillText(line.trim(), 540, y);
+    x.fillStyle = '#3f5a2e'; x.font = '34px Arial, sans-serif'; x.fillText(tt('cardPlant') + ' is.gd/plantaseed', 540, 860);
+    x.fillStyle = '#6b6450'; x.font = '26px Arial, sans-serif'; x.fillText('Seedling · €2', 540, 920);
+    c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'seedling-seed-' + N + '.png'; document.body.appendChild(a); a.click(); a.remove(); }, 'image/png'); });
+}
 const on = drawSeedMap($('world'), D.byCountry || {});
 
 function render() {
