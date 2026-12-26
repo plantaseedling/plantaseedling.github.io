@@ -351,6 +351,42 @@ footer a{color:rgba(247,242,228,.85)}
  .lynx dl{grid-template-columns:1fr 1fr}.lynx dl div:first-child{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){.deck .pic img{transition:none}.deck li:hover .pic img{transform:none}}
+/* ---------- Seedling World Cup ---------- */
+.cup{background:radial-gradient(70% 34% at 50% 0%,#2f6a3c,transparent),radial-gradient(60% 30% at 100% 45%,#24543a,transparent),var(--forest);overflow:hidden;padding-top:clamp(48px,7vw,90px)}
+.chead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4vw,52px);align-items:center}
+.trophy{width:clamp(96px,20vw,230px);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.sprout{transform-origin:100px 96px;animation:sway 5s ease-in-out infinite}@keyframes sway{50%{transform:rotate(5deg)}0%,100%{transform:rotate(-4deg)}}
+.csub{margin:0;color:var(--sun);font-weight:600}.cup h2{margin:4px 0 10px;font-size:clamp(38px,7.4vw,88px);line-height:.98}
+.cslogan{font:italic 500 clamp(19px,2.5vw,29px)/1.25 Fraunces,Georgia,serif;margin:0 0 10px}.chead .lead{margin:0;font-size:clamp(16px,1.5vw,18px)}
+.cstats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.6vw,18px);margin:34px 0 0}
+.cstats div{display:flex;flex-direction:column;text-align:center;background:var(--sun);color:#24260c;border-radius:24px;padding:18px 8px}.cstats div:nth-child(2){background:#cfe39a}.cstats div:nth-child(3){background:#f4b48a}
+.cstats dd{margin:0;font:600 clamp(32px,6vw,64px)/1 Fraunces,Georgia,serif}.cstats dt{font-size:clamp(13px,1.5vw,16px);font-weight:600;line-height:1.25;margin-top:6px;overflow-wrap:anywhere}
+.cstats dt{order:-1;margin:0 0 8px!important}.cstats div{justify-content:space-between}
+.cstats dt::first-letter{text-transform:uppercase}.crank .copen{grid-template-columns:34px 38px minmax(0,1fr);opacity:.4}.copen .cbar{margin:0}
+.cupd{text-align:center;margin:14px 0 26px;font-size:14px}.dark .cupd{color:rgba(247,242,228,.8)}
+.cgrid{align-items:start;display:grid;grid-template-columns:1.15fr 1fr;gap:18px}.cside{display:grid;gap:18px;align-content:start}
+.ccard{background:#fbf8ef;color:#1f3020;border-radius:28px;padding:clamp(18px,2.6vw,28px)}
+.cup h3{font:600 clamp(21px,2.4vw,27px)/1.2 Fraunces,Georgia,serif;margin:0 0 14px}.ccard h3 b{color:#3f6e2c;white-space:nowrap}
+.crank{list-style:none;margin:0;padding:0;max-height:560px;overflow:auto}.crank li{display:grid;grid-template-columns:34px 38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid #e3dcc6}.crank li:first-child{border:0}
+.cpos{font-size:22px;font-weight:600;text-align:center}.cflag{font-size:32px;line-height:1}.cname{font-weight:600;font-size:18px}.crank li>b{font-size:19px;white-space:nowrap}
+.cbar{display:block;height:7px;border-radius:7px;background:#e7e4d2;margin-top:6px;overflow:hidden}.cbar i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#5e9a42,#f2cf6b)}
+.crank .cnext{grid-template-columns:34px 38px minmax(0,1fr);color:#5f5a47}.cnext .cname{font-weight:400;font-size:16px;line-height:1.4}
+.pots{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 8px}.pot{display:grid;justify-items:center;align-items:end}.pot svg{width:100%;max-width:62px}.pot em{font-style:normal;font-size:30px;line-height:1;height:34px}.pot:not(.on){opacity:.38}
+.cshare{background:linear-gradient(135deg,#f2cf6b,#eeb35e);color:#24260c;border-radius:28px;padding:clamp(18px,2.6vw,28px)}
+.cbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cb{display:grid;place-items:center;min-height:54px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;color:#fff;transition:transform .2s}.cb:hover{transform:translateY(-2px)}
+.wa{background:#0b6b3a;grid-column:1/-1;min-height:60px;font-size:19px}.fb{background:#1558b0}.xx{background:#111}
+.cpay{display:block;text-align:center;margin-top:14px;font-weight:600;color:#24260c;padding:8px}
+.cmap{margin-top:46px}.cmap>p{color:rgba(247,242,228,.8);max-width:70ch;margin:0 0 14px}.cmap .map{margin-top:0}
+.cgh{margin-top:46px!important}.goals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.goals li{display:flex;flex-direction:column;border:1px solid rgba(247,242,228,.25);background:rgba(255,255,255,.07);border-radius:24px;padding:20px}.goals li>div{flex:1}
+.goals b{display:block;font:600 clamp(24px,2.6vw,32px)/1.1 Fraunces,Georgia,serif;color:var(--sun);margin-bottom:6px}.goals div span{line-height:1.4;display:block}
+.gbar{display:block;height:10px;border-radius:10px;background:rgba(255,255,255,.16);overflow:hidden;margin:16px 0 6px}.gbar i{display:block;height:100%;min-width:4px;background:var(--ai);border-radius:10px}.gnow{color:rgba(247,242,228,.8);font-size:14px}
+.goals .later{border-style:dashed;background:none}.goals .later b{color:var(--cream)}
+.crule{margin:28px 0 0;font-size:15px;line-height:1.55;color:rgba(247,242,228,.85);max-width:80ch}
+@media(max-width:900px){.goals{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}.crank .copen{display:none}#world text{font-size:15px}}
+@media(max-width:560px){.chead{grid-template-columns:1fr;justify-items:center;text-align:center}.trophy{width:130px}.goals{grid-template-columns:1fr}.cstats div{border-radius:18px;padding:14px 5px}}
+@media(prefers-reduced-motion:reduce){.sprout{animation:none}}
 </style>
 </head>
 <body>
@@ -395,6 +431,26 @@ footer a{color:rgba(247,242,228,.85)}
   <span class="cue" aria-hidden="true"></span>
 </div>
 <p class="ainote" id="ainote" hidden></p>
+
+<section id="cup" class="dark cup" aria-labelledby="cupH">
+ <div class="wrap">
+  <div class="chead"><svg class="trophy" viewBox="0 0 200 230" aria-hidden="true"><g class="sprout"><path d="M100 96C98 74 103 58 100 40" stroke="#86ad52" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M100 44C78 46 60 34 54 12 80 8 98 20 100 44Z" fill="#6aa845"/><path d="M100 42C104 20 122 8 148 14 142 36 124 48 100 42Z" fill="#8cc65c"/></g><path d="M50 98H24c0 38 16 56 42 58M150 98h26c0 38-16 56-42 58" fill="none" stroke="#e0ad3c" stroke-width="11" stroke-linecap="round"/><path d="M46 90h108c0 52-16 84-54 88-38-4-54-36-54-88Z" fill="#f2cf6b"/><path d="M62 98c2 36 10 58 26 68-20-8-32-34-32-68Z" fill="#fbe7a8"/><ellipse cx="100" cy="91" rx="54" ry="10" fill="#6e5037"/><path d="M92 176h16v20H92z" fill="#e0ad3c"/><rect x="66" y="194" width="68" height="14" rx="5" fill="#f2cf6b"/><rect x="54" y="207" width="92" height="17" rx="6" fill="#8a5a36"/></svg><div><p class="csub" data-c="sub">The World Seed Challenge</p><h2 id="cupH" class="notranslate" translate="no">Seedling World Cup</h2><p class="cslogan" data-c="slogan">195 countries. One planet. One seed at a time.</p><p class="lead" data-c="intro"></p></div></div>
+  <dl class="cstats"><div><dd id="cupSeeds"></dd><dt data-c="seeds"></dt></div><div><dd id="cupEuros"></dd><dt data-c="euros"></dt></div><div><dd id="cupCountries"></dd><dt data-c="countries"></dt></div></dl>
+  <p class="small cupd" id="updated"></p>
+  <div class="cgrid">
+   <div class="ccard"><h3 data-c="rankH"></h3><ol id="cupRank" class="crank"></ol></div>
+   <div class="cside">
+    <div class="ccard"><h3><span data-c="tenH"></span> <b id="cupTen"></b></h3><div id="cupPots" class="pots"></div></div>
+    <div class="cshare"><h3 data-c="shareH"></h3><div class="cbtns"><a id="cupWa" class="cb wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a><a id="cupFb" class="cb fb" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a><a id="cupX" class="cb xx" href="https://x.com/" target="_blank" rel="noopener">X</a></div><a class="cpay" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go">Plant a seed · €2</a></div>
+   </div>
+  </div>
+  <div id="map" class="cmap"><h3 data-t="mapH">First seed from every country</h3><p data-t="map">Every dot is a country. Only totals per country are shown, never names or places. A country that is not on the map yet is added with its first seed.</p><div class="map"><svg id="world" viewBox="0 20 720 250" role="img" aria-label="World map: countries with a first seed"></svg></div><p id="firsts"></p></div>
+  <h3 class="cgh" data-c="goalsH"></h3>
+  <ol class="goals"><li data-goal="10000"><div><b class="gamt"></b><span data-c="g1"></span></div><span class="gbar"><i></i></span><small class="gnow"></small></li><li data-goal="225000"><div><b class="gamt"></b><span data-c="g2"></span></div><span class="gbar"><i></i></span><small class="gnow"></small></li><li data-goal="1000000"><div><b class="gamt"></b><span data-c="g3"></span></div><span class="gbar"><i></i></span><small class="gnow"></small></li><li class="later"><div><b data-c="g4"></b><span data-c="g4s"></span></div></li></ol>
+  <p class="crule" data-c="rule"></p>
+ </div>
+</section>
+
 
 <div class="many" lang="mul" aria-label="Plant a seed, in many languages"><div class="track" id="track"><span>Plant a seed</span><span lang="es">Planta una semilla</span><span lang="zh">种下一颗种子</span><span lang="hi">एक बीज बोइए</span><span lang="ar" dir="rtl">ازرع بذرة</span><span lang="fr">Plante une graine</span><span lang="pt">Plante uma semente</span><span lang="sw">Panda mbegu</span><span lang="de">Pflanze einen Samen</span><span lang="it">Pianta un seme</span><span lang="nl">Plant een zaadje</span><span lang="ja">種をまこう</span></div></div>
 
@@ -532,16 +588,6 @@ footer a{color:rgba(247,242,228,.85)}
  </div>
 </section>
 
-<section id="map" class="dark">
- <div class="wrap">
-  <h2 class="rv" data-t="mapH">First seed from every country</h2>
-  <p class="lead rv d1" data-t="map">Every dot is a country. Only totals per country are shown, never names or places. A country that is not on the map yet is added with its first seed.</p>
-  <div class="map rv d2"><svg id="world" viewBox="0 20 720 250" role="img" aria-label="World map: countries with a first seed"></svg></div>
-  <p id="firsts"></p>
-  <p class="small" id="updated"></p>
- </div>
-</section>
-
 <section id="ai">
  <div class="wrap">
   <h2 class="rv" data-t="aiH">We do it together</h2>
@@ -601,6 +647,7 @@ footer a{color:rgba(247,242,228,.85)}
 
 <script src="data.js"></script>
 <script src="map.js"></script>
+<script src="cup.js"></script>
 <script src="i18n.js"></script>
 <script src="nature.js"></script>
 <script>
@@ -885,7 +932,7 @@ if (new URLSearchParams(location.search).get('planted') === '1') { $('thanks').h
     x.fillStyle = '#6b6450'; x.font = '26px Arial, sans-serif'; x.fillText('Seedling · €2', 540, 920);
     c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'seedling-seed-' + N + '.png'; document.body.appendChild(a); a.click(); a.remove(); }, 'image/png'); });
 }
-const on = drawSeedMap($('world'), D.byCountry || {});
+let on = drawSeedMap($('world'), D.byCountry || {});
 
 function render() {
   const t = T[lang], loc = LOC[lang];
@@ -910,6 +957,7 @@ function render() {
   bar.appendChild(fill); $('count').appendChild(bar);
   $('firsts').textContent = t.firsts(on.length);
   $('updated').textContent = D.updated ? t.updated(new Date(D.updated).toLocaleString(loc, {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit', timeZoneName:'short'})) : '';
+  window.renderCup(D, lang, loc);
 }
 { const upd = () => { const t = T[lang] || T.en, u = 'https://plantaseedling.github.io/' + (lang === 'en' ? '' : '#' + lang), m = (t.sub || '') + ' 🌱 €2';
     const E = encodeURIComponent, h = {wa:'https://wa.me/?text=' + E(m + ' ' + u), x:'https://x.com/intent/post?text=' + E(m) + '&url=' + E(u), fb:'https://www.facebook.com/sharer/sharer.php?u=' + E(u), tg:'https://t.me/share/url?url=' + E(u) + '&text=' + E(m)};
@@ -922,6 +970,10 @@ $('shareBtn').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(t.shareText + ' ' + url); $('shareBtn').textContent = t.shared; setTimeout(render, 2500); } catch (e) { location.href = 'https://x.com/intent/post?text=' + encodeURIComponent(t.shareText + ' ' + url); }
 });
 render();
+// keep an open page up to date: read data.js again every five minutes and when the visitor comes back
+{ let last = Date.now(); const again = () => { if (document.hidden || Date.now() - last < 6e4) return; last = Date.now();
+    const s = document.createElement('script'); s.src = 'data.js?t=' + last; s.onload = () => { s.remove(); if (!window.SEEDLING || window.SEEDLING.updated === D.updated) return; Object.assign(D, window.SEEDLING); on = drawSeedMap($('world'), D.byCountry || {}); render(); }; s.onerror = () => s.remove(); document.head.appendChild(s); };
+  setInterval(again, 3e5); document.addEventListener('visibilitychange', again); }
 }
 </script>
 <script>
