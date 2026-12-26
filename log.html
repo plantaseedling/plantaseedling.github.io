@@ -122,13 +122,13 @@ ol.tl{border-left-width:2px}
 <div class="wrap">
   <div class="kick"><a href="./">← Seedling</a> · public log · <a href="https://x.com/plantaseedling" rel="noopener">@plantaseedling on X</a></div>
   <h1>A dream, grown by people.</h1>
-  <p class="lead">We have a dream: Alma del Puente, a free haven for nature and a place to live, help and rest together. With €2 seeds from people all over the world, we want to make it grow in 30 days. An AI helped make the plan, and this log openly shows who did what.</p>
+  <p class="lead">We have a dream: Alma del Puente, a free haven for nature and a place to live, help and rest together. With €2 seeds from people all over the world, we want to make it grow in 120 days. An AI helped make the plan, and this log openly shows who did what.</p>
   <p><a class="go" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener">Plant a seed · €2</a> <a href="https://ko-fi.com/plantaseedling" rel="noopener" style="margin-left:12px">or use Ko-fi</a></p>
 
   <div class="stats">
     <div class="stat"><b id="s-seeds">–</b><span>seeds planted</span></div>
     <div class="stat"><b id="s-eur">–</b><span>of €10,000 (step 1)</span></div>
-    <div class="stat"><b id="s-day">–</b><span>day of 30</span></div>
+    <div class="stat"><b id="s-day">–</b><span>day of 120</span></div>
   </div>
 </div>
 </div>
@@ -173,7 +173,7 @@ ol.tl{border-left-width:2px}
 // ===== Daily update =====
 const SEEDS = (window.SEEDLING||{}).seeds||0;   // from data.js
 const EUROS = (window.SEEDLING||{}).euros||0;   // from data.js
-const START = "2026-12-10";   // start date, e.g. "2026-12-09"
+const START = "2026-12-25";   // start date, e.g. "2026-12-09"
 // ========================
 const LOG = [
  {d:"6 December 2026", items:[
@@ -232,7 +232,8 @@ const LOG = [
  {d:"26 December 2026", items:[
   ["hu","A clear first step: €10,000","The founder changed the goal on the site from €1,000,000 to a first step of €10,000: the deposit for the family's home. Nothing has been bought yet. Helping an almost empty village nearby is phase 2: a separate plan for later, and that village is not ours. Seeds are personal gifts and are not refunded."],
   ["ai","Seedling World Cup: The World Seed Challenge","The home page now has a friendly game between countries: a live ranking, the first 10 countries and the world map in one place. Every figure comes from the same data file as the counter. There are no prizes and no draw, sharing is free, and giving €2 is voluntary."],
-  ["hu","Nature first, game second","The founder asked for a new order on the home page: first the vision (Back to Nature. Forward to a Better Future.) and the nature of the Sierra del Segura, then Alma del Puente as the first project, and the World Cup near the end. The new photos come from the region and are credited."]]}
+  ["hu","Nature first, game second","The founder asked for a new order on the home page: first the vision (Back to Nature. Forward to a Better Future.) and the nature of the Sierra del Segura, then Alma del Puente as the first project, and the World Cup near the end. The new photos come from the region and are credited."],
+  ["hu","A fresh count: 120 days","The founder replaced the 30-day period with 120 days. Day 1 is 25 December 2026 and the last day is 23 April 2027. The seeds planted before that still count."]]}
 ];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -283,7 +284,7 @@ const PROMPTS = [
 $('prompts').innerHTML = PROMPTS.map(([h,a]) => `<li><div class="h"><b>Founder</b>${esc(h)}</div><div class="a"><b>AI</b>${esc(a)}</div></li>`).join('');
 if (SEEDS !== null) $('s-seeds').textContent = Number(SEEDS).toLocaleString('en-GB');
 if (EUROS !== null) $('s-eur').textContent = '€' + Number(EUROS).toLocaleString('en-GB');
-if (START) { const [y,m,d] = START.split('-').map(Number); const s = new Date(y, m-1, d); const n = Math.floor((new Date() - s) / 864e5) + 1; $('s-day').textContent = n < 1 ? 'soon' : String(Math.min(30, n)); }
+if (START) { const [y,m,d] = START.split('-').map(Number); const s = new Date(y, m-1, d); const n = Math.floor((new Date() - s) / 864e5) + 1; $('s-day').textContent = n < 1 ? 'soon' : String(Math.min(120, n)); }
 else $('s-day').textContent = 'soon';
 }
 </script>

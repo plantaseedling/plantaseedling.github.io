@@ -2,7 +2,7 @@
 window.SEEDLING_NATURE = {
  "en": {
   "sub": "One planet. Many roots. One shared future.",
-  "lead": "Seedling is the beginning of a worldwide movement of small, independent places that restore nature and live simply. Our first is Alma del Puente, a dream for the Sierra del Segura in Spain. With €2 seeds from people all over the world, we want to help it grow in 30 days. An AI helped make the plan, and the public log openly shows who did what.",
+  "lead": "Seedling is the beginning of a worldwide movement of small, independent places that restore nature and live simply. Our first is Alma del Puente, a dream for the Sierra del Segura in Spain. With €2 seeds from people all over the world, we want to help it grow in 120 days. An AI helped make the plan, and the public log openly shows who did what.",
   "metaT": "Seedling: a dream, grown by people",
   "metaD": "One planet. Many roots. One shared future. Meet the wildlife of the Sierra del Segura and our dream, Alma del Puente: a free haven for nature and a place to live, help and rest together. Everyone is invited: plant a seed for €2.",
   "meet": "Meet the lynx",
@@ -133,7 +133,7 @@ window.SEEDLING_NATURE = {
  },
  "nl": {
   "sub": "Eén planeet. Veel wortels. Eén gedeelde toekomst.",
-  "lead": "Seedling is het begin van een wereldwijde beweging van kleine, onafhankelijke plekken die de natuur herstellen en eenvoudig leven. De eerste is Alma del Puente, een droom voor de Sierra del Segura in Spanje. Met zaadjes van €2 van mensen over de hele wereld willen we hem in 30 dagen helpen groeien. Een AI hielp het plan te maken, en het openbare logboek laat eerlijk zien wie wat deed.",
+  "lead": "Seedling is het begin van een wereldwijde beweging van kleine, onafhankelijke plekken die de natuur herstellen en eenvoudig leven. De eerste is Alma del Puente, een droom voor de Sierra del Segura in Spanje. Met zaadjes van €2 van mensen over de hele wereld willen we hem in 120 dagen helpen groeien. Een AI hielp het plan te maken, en het openbare logboek laat eerlijk zien wie wat deed.",
   "metaT": "Seedling: een droom, gekweekt door mensen",
   "metaD": "Eén planeet. Veel wortels. Eén gedeelde toekomst. Ontdek de natuur van de Sierra del Segura en onze droom, Alma del Puente: een vrijplaats voor de natuur en een plek om samen te wonen, te helpen en tot rust te komen. Plant een zaadje voor €2.",
   "meet": "Ontmoet de lynx",
@@ -264,7 +264,7 @@ window.SEEDLING_NATURE = {
  },
  "es": {
   "sub": "Un planeta. Muchas raíces. Un futuro compartido.",
-  "lead": "Seedling es el comienzo de un movimiento mundial de lugares pequeños e independientes que recuperan la naturaleza y viven con sencillez. El primero es Alma del Puente, un sueño para la Sierra del Segura, en España. Con semillas de 2 € de personas de todo el mundo queremos ayudarlo a crecer en 30 días. Una IA ayudó a hacer el plan, y el diario público muestra abiertamente quién hizo qué.",
+  "lead": "Seedling es el comienzo de un movimiento mundial de lugares pequeños e independientes que recuperan la naturaleza y viven con sencillez. El primero es Alma del Puente, un sueño para la Sierra del Segura, en España. Con semillas de 2 € de personas de todo el mundo queremos ayudarlo a crecer en 120 días. Una IA ayudó a hacer el plan, y el diario público muestra abiertamente quién hizo qué.",
   "metaT": "Seedling: un sueño que crece gracias a la gente",
   "metaD": "Un planeta. Muchas raíces. Un futuro compartido. Descubre la naturaleza de la Sierra del Segura y nuestro sueño, Alma del Puente: un refugio libre para la naturaleza y un lugar para vivir, ayudar y descansar juntos. Planta una semilla por 2 €.",
   "meet": "Conoce al lince",
