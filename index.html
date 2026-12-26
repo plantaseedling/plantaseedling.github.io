@@ -88,6 +88,15 @@ h1{font:600 clamp(44px,8.2vw,104px)/.98 Fraunces,Georgia,serif;letter-spacing:-.
 .qr svg{flex:none;width:150px;height:auto;background:#fff;border-radius:18px;padding:8px}
 .glass .go{width:100%;margin-top:18px}
 .glass .hint{color:rgba(247,242,228,.72);text-align:center}.glass .hint a{color:var(--cream)}
+.glass .fx{margin:10px 0 0;text-align:center;font-size:14px;font-weight:600}
+.amts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.amts[hidden]{display:none}
+.amts a{flex:1 1 84px;display:grid;place-items:center;min-height:58px;padding:6px;border-radius:16px;text-decoration:none;color:var(--cream);background:rgba(255,255,255,.13);border:1px solid rgba(242,207,107,.55)}
+.amts a:hover,.amts a:focus-visible{background:var(--sun);color:#2a2208}.amts b{font:600 20px/1.1 Fraunces,Georgia,serif}.amts small{font-size:12px}
+.pm{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px 0 0;padding:0}.pm li{font-size:12.5px;font-weight:600;padding:4px 9px;border-radius:8px;background:rgba(247,242,228,.94);color:#1f3020}
+.safe{display:flex;justify-content:center;align-items:center;gap:7px;margin:12px 0 0;font-size:13px;color:rgba(247,242,228,.9)}.safe svg{flex:none}
+.glass .kf{margin-top:8px}.proof{margin:12px 0 0;font-size:14px;line-height:1.45;color:rgba(247,242,228,.85)}.proof b{color:var(--cream)}
+.lbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.lbs button{font:600 14px Archivo,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,25,15,.35);color:var(--cream);cursor:pointer}.lbs button[aria-pressed=true]{background:var(--cream);color:#1f3020}
+@media(max-width:700px){.glass .qr{display:none}}
 .cue{position:absolute;left:50%;bottom:22px;translate:-50% 0;width:26px;height:42px;border:2px solid rgba(255,255,255,.55);border-radius:14px}
 .cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--cream);animation:cue 1.8s infinite}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
@@ -430,6 +439,7 @@ footer a{color:rgba(247,242,228,.85)}
   <div class="wrap">
     <div>
       <div class="kick" id="day"></div>
+      <div class="lbs notranslate" translate="no" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="es" lang="es">Español</button><button type="button" data-lang="nl" lang="nl">Nederlands</button><button type="button" data-lang="zh" lang="zh">简体中文</button><button type="button" data-lang="ru" lang="ru">Русский</button></div>
       <h1 data-t="h1">A dream, grown by people.</h1>
       <p class="sub" data-t="sub">One planet. Many roots. One shared future.</p>
       <p class="lead" data-v="lead">For everyone who loves nature, lives off-grid, grows their own food or cares for living soil. Seedling is the beginning of a worldwide movement of small, independent places that restore nature and live simply. Our first project is Alma del Puente, in the Sierra del Segura in Spain.</p>
@@ -445,11 +455,16 @@ footer a{color:rgba(247,242,228,.85)}
         <div class="price"><b>€2</b><small data-t="one">one seed</small></div>
       </div>
       <div class="count" id="count"></div>
+      <p class="proof"><span data-v="any">Plant a seed for Alma del Puente from anywhere in the world.</span> <b id="proofN"></b></p>
       <a class="ph1" href="#step1" data-v="ph1">Phase 1 · €225,000 for Alma del Puente</a>
       <div class="qr"><svg viewBox="0 0 450 450" width="230" height="230" role="img" aria-label="QR code"><path transform="scale(10)" class="qrline" stroke="#1f4d2b" d="M2 2.5h7m1 0h2m2 0h3m1 0h1m6 0h1m1 0h1m1 0h2m1 0h3m1 0h7m-41 1h1m5 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h5m1 0h1m3 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h2m2 0h1m3 0h2m1 0h2m2 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m3 0h5m1 0h3m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m7 0h3m2 0h4m1 0h1m3 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h2m3 0h1m1 0h1m2 0h1m4 0h1m1 0h3m1 0h2m1 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m1 0h2m2 0h1m2 0h1m2 0h3m2 0h3m2 0h3m-31 1h3m1 0h1m1 0h2m1 0h1m8 0h1m1 0h5m1 0h2m1 0h1m1 0h3m2 0h3m-40 1h2m1 0h1m2 0h1m2 0h3m1 0h6m1 0h4m1 0h1m1 0h2m1 0h3m1 0h2m1 0h1m1 0h1m-41 1h1m1 0h1m3 0h5m2 0h2m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2m1 0h1m1 0h2m5 0h1m-38 1h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h1m2 0h4m7 0h3m2 0h3m1 0h1m-38 1h3m1 0h4m1 0h3m1 0h1m4 0h1m2 0h1m1 0h5m1 0h1m1 0h1m3 0h3m-37 1h3m1 0h1m2 0h1m4 0h1m1 0h1m2 0h2m3 0h3m4 0h1m2 0h2m1 0h1m1 0h1m-40 1h2m3 0h2m1 0h1m6 0h1m1 0h4m2 0h1m1 0h3m2 0h1m1 0h1m3 0h1m1 0h1m-40 1h1m3 0h2m1 0h1m1 0h1m2 0h1m3 0h1m4 0h1m2 0h2m1 0h1m3 0h2m1 0h2m1 0h1m-38 1h4m2 0h2m1 0h1m2 0h4m2 0h2m5 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-38 1h1m1 0h2m3 0h1m1 0h1m3 0h2m1 0h1m2 0h2m1 0h10m1 0h4m1 0h2m-38 1h1m2 0h3m1 0h2m1 0h1m1 0h2m1 0h2m1 0h3m3 0h1m1 0h1m3 0h1m2 0h1m-36 1h1m5 0h3m2 0h1m2 0h3m1 0h2m1 0h6m1 0h2m3 0h1m1 0h1m2 0h2m-39 1h1m1 0h3m1 0h4m3 0h1m1 0h1m1 0h4m2 0h2m1 0h1m2 0h1m4 0h4m-40 1h1m2 0h2m5 0h6m4 0h1m1 0h1m1 0h2m4 0h2m1 0h3m3 0h2m-40 1h1m1 0h1m1 0h2m6 0h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m4 0h2m-34 1h1m2 0h3m1 0h2m1 0h1m1 0h2m2 0h1m2 0h3m1 0h1m8 0h1m1 0h2m3 0h2m-39 1h1m2 0h2m3 0h4m1 0h2m1 0h2m1 0h5m1 0h3m1 0h1m1 0h1m1 0h1m4 0h1m-41 1h3m2 0h1m1 0h1m2 0h3m3 0h1m2 0h2m1 0h1m3 0h1m1 0h2m1 0h1m2 0h1m1 0h2m2 0h1m-41 1h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m4 0h2m4 0h3m2 0h1m1 0h1m1 0h3m2 0h1m-39 1h4m3 0h2m2 0h1m1 0h3m2 0h1m4 0h1m1 0h1m1 0h1m1 0h8m-38 1h1m1 0h1m2 0h2m2 0h3m3 0h2m2 0h1m1 0h4m4 0h4m1 0h1m2 0h2m1 0h1m-41 1h3m1 0h1m2 0h7m2 0h2m3 0h2m1 0h6m3 0h1m2 0h1m3 0h1m-41 1h1m1 0h1m3 0h1m1 0h3m1 0h3m4 0h2m2 0h1m1 0h1m3 0h1m2 0h5m2 0h1m-40 1h1m2 0h1m1 0h1m1 0h2m2 0h1m2 0h1m1 0h3m3 0h2m2 0h1m1 0h1m4 0h5m1 0h1m-40 1h1m1 0h1m1 0h5m7 0h2m6 0h1m1 0h1m1 0h1m3 0h5m1 0h1m-31 1h1m3 0h2m1 0h1m2 0h1m1 0h1m3 0h1m6 0h2m3 0h2m2 0h1m-41 1h7m2 0h1m2 0h1m1 0h2m1 0h4m2 0h6m1 0h1m1 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m3 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h2m3 0h1m2 0h1m-40 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m1 0h5m1 0h1m3 0h1m1 0h1m1 0h7m-39 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h5m1 0h3m1 0h2m2 0h1m1 0h3m1 0h1m3 0h2m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h6m2 0h2m1 0h4m2 0h1m-40 1h1m5 0h1m2 0h2m2 0h2m4 0h1m3 0h1m1 0h2m5 0h1m1 0h1m1 0h1m2 0h1m-40 1h7m2 0h4m1 0h2m1 0h3m2 0h1m2 0h3m1 0h3m2 0h3"/></svg><span data-t="scan">Scan with a phone camera to plant a seed for €2, or tap the button.</span></div>
       <a class="go" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go">Plant a seed · €2</a>
-      <p class="hint" data-v="more">Want to give more? Choose more seeds on the payment page: 5 is €10, 50 is €100.</p>
-      <p class="hint"><span data-t="hint">Apple Pay, Google Pay, iDEAL, Bizum, Bancontact or any card, from any country. Prefer Ko-fi?</span> <a href="https://ko-fi.com/plantaseedling" rel="noopener" data-t="kofi">Use Ko-fi</a></p>
+      <p class="fx notranslate" translate="no">€2 ≈ US$2.25 · A$3.40</p>
+      <div class="amts" id="amts" hidden></div>
+      <p class="hint" data-v="more" id="moreHint">Want to give more? Choose more seeds on the payment page: 5 is €10, 50 is €100.</p>
+      <ul class="pm notranslate" translate="no" aria-label="Payment methods"><li>Apple Pay</li><li>Google Pay</li><li>Visa · Mastercard</li><li>iDEAL</li><li>Bizum</li><li>Bancontact</li></ul>
+      <p class="safe"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="10" width="14" height="10" rx="2.5" fill="currentColor"/></svg><span data-v="safe">Secure payment through Stripe. We never see your card number.</span></p>
+      <p class="hint kf"><a href="https://ko-fi.com/plantaseedling" rel="noopener" data-t="kofi">Use Ko-fi</a></p>
     </div>
   </div>
   <span class="cue" aria-hidden="true"></span>
@@ -522,7 +537,7 @@ footer a{color:rgba(247,242,228,.85)}
 
 <section id="possible" class="possible" data-n>
  <div class="wrap"><h2 class="rv" data-t="ctH">Plant a seed. Protect the possibility.</h2><p class="lead rv" data-t="ct1">Every small contribution helps us take the next steps toward our first demonstration project and the wider Seedling vision.</p><p class="lead rv" data-t="ct2">You are not simply supporting an idea. You are helping give a new beginning a chance.</p>
-  <div class="cta"><a class="go" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go">Plant a seed · €2</a><a class="ghost" href="https://ko-fi.com/plantaseedling" rel="noopener" data-t="kofi">Use Ko-fi</a></div>
+  <div class="cta"><a class="go" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go">Plant a seed · €2</a></div>
   <p class="fine"><span data-t="ctN">Seeds are received by the family behind Seedling through Stripe or Ko-fi and are meant for this plan, starting with step 1. We cannot promise ecological results, and there is no financial return.</span> <a href="#money" data-t="ctM">See where your €2 goes</a></p>
  </div>
 </section>
@@ -669,7 +684,6 @@ footer a{color:rgba(247,242,228,.85)}
   <div data-n><h2 class="rv long" data-t="clH">We cannot save everything alone. But together, we can help something beautiful grow.</h2><p class="say rv" data-t="cl1">Somewhere in the Sierra del Segura, a new beginning could take root. Not a promise of perfection. Not a miracle. Just people choosing to care. For the land. For wildlife. For each other. And for the generations who will inherit what we leave behind.</p><p class="say rv" data-t="cl2">One small beginning can inspire another. And another. Until thousands of small beginnings become something extraordinary.</p></div>
   <p class="sub" data-t="finalH">Plant your seed. Let it grow.</p>
   <a class="go rv d1" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go">Plant a seed · €2</a>
-  <p class="hint"><a href="https://ko-fi.com/plantaseedling" rel="noopener" data-t="kofi">Use Ko-fi</a></p>
  </div>
 </div>
 <section class="srcs" id="sources" data-n>
@@ -682,8 +696,9 @@ footer a{color:rgba(247,242,228,.85)}
 <div class="dock" id="dock"><a class="go" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go">Plant a seed · €2</a></div>
 
 <script src="data.js"></script>
+<script src="pay.js"></script>
 <script src="map.js"></script>
-<script src="vision.js?v=5"></script>
+<script src="vision.js?v=6"></script>
 <script src="cup.js?v=3"></script>
 <script src="i18n.js?v=4"></script>
 <script src="nature.js?v=4"></script>
@@ -910,7 +925,7 @@ const GT = {pl:'Polski', uk:'Українська', ro:'Română', el:'Ελλη�
 const gtURL = l => 'https://plantaseedling-github-io.translate.goog' + location.pathname + '?_x_tr_sl=en&_x_tr_tl=' + l + '&_x_tr_hl=' + l;
 const viaGT = /translate\.goog$/.test(location.hostname);
 let lang = 'en';
-const nav = (navigator.language || 'en').slice(0, 2); if (T[nav]) lang = nav;
+try { const s = localStorage.getItem('lang'); if (T[s]) lang = s; } catch (e) {} // English first, then the visitor's own choice
 const h0 = location.hash.slice(1); if (T[h0]) lang = h0;
 if (viaGT) lang = 'en';
 { const sel = $('langSel');
@@ -918,7 +933,8 @@ if (viaGT) lang = 'en';
   const g = document.createElement('optgroup'); g.label = 'Google Translate';
   for (const [l, n] of Object.entries(GT)) g.appendChild(new Option(n + ' ↗', 'gt:' + l));
   sel.appendChild(g);
-  sel.addEventListener('change', () => { const v = sel.value; if (v.startsWith('gt:')) { location.href = gtURL(v.slice(3)); return; } if (viaGT) { location.href = 'https://plantaseedling.github.io' + location.pathname + '#' + v; return; } lang = v; try { history.replaceState(null, '', '#' + lang); } catch (e) {} render(); }); }
+  sel.addEventListener('change', () => { const v = sel.value; if (v.startsWith('gt:')) { location.href = gtURL(v.slice(3)); return; } if (viaGT) { location.href = 'https://plantaseedling.github.io' + location.pathname + '#' + v; return; } lang = v; try { history.replaceState(null, '', '#' + lang); localStorage.setItem('lang', lang); } catch (e) {} render(); });
+  for (const b of document.querySelectorAll('.lbs button')) b.addEventListener('click', () => { sel.value = b.dataset.lang; sel.dispatchEvent(new Event('change', {bubbles: true})); }); }
 
 // plant, same drawing as the payment page; grows a little with the number of seeds
 const soilDots = (() => { let s = '', r = 11; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
@@ -970,12 +986,18 @@ if (new URLSearchParams(location.search).get('planted') === '1') { $('thanks').h
     x.fillStyle = '#6b6450'; x.font = '26px Arial, sans-serif'; x.fillText('Seedling · €2', 540, 920);
     c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'seedling-seed-' + N + '.png'; document.body.appendChild(a); a.click(); a.remove(); }, 'image/png'); });
 }
+{ const P = window.SEEDLING_PAY || {}, box = $('amts'), ok = u => /^https:\/\/(buy|donate)\.stripe\.com\//.test(u || '');
+  const add = (u, big, small, label) => { if (!ok(u)) return; const a = document.createElement('a'); a.href = u; a.rel = 'noopener'; a.setAttribute('aria-label', label); const b = document.createElement('b'), s = document.createElement('small'); b.textContent = big; s.textContent = small; a.append(b, s); box.appendChild(a); };
+  for (const n of [2, 3, 4, 5]) add(P[n], '€' + 2 * n, n + ' × 🌱', n + ' seeds, €' + 2 * n);
+  add(P.more, '€10+', '🌱🌱🌱', 'Choose your own amount, €10 or more');
+  box.hidden = !box.children.length; $('moreHint').hidden = ok(P.more); }
 let on = drawSeedMap($('world'), D.byCountry || {});
 
 function render() {
   const t = T[lang], loc = LOC[lang];
   document.documentElement.lang = lang; document.documentElement.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
   $('langSel').value = lang;
+  for (const b of document.querySelectorAll('.lbs button')) b.setAttribute('aria-pressed', b.dataset.lang === lang);
   $('ainote').hidden = !t.ainote || lang === 'en'; $('ainote').textContent = t.ainote || '';
   for (const el of document.querySelectorAll('[data-t]')) { const v = t[el.dataset.t]; if (typeof v === 'string') el.textContent = v; }
   // nature story exists in en/nl/es; other languages show it in English, marked as such
@@ -996,6 +1018,7 @@ function render() {
   $('firsts').textContent = t.firsts(on.length);
   $('updated').textContent = D.updated ? t.updated(new Date(D.updated).toLocaleString(loc, {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit', timeZoneName:'short'})) : '';
   window.renderVision(lang);
+  $('proofN').textContent = Object.keys(D.byCountry || {}).slice(0, 12).map(c => String.fromCodePoint(...[...c].map(x => 127397 + x.charCodeAt()))).join(' ') + ' ' + t.firsts(on.length);
   window.renderCup(D, lang, loc);
 }
 { const upd = () => { const t = T[lang] || T.en, u = 'https://plantaseedling.github.io/' + (lang === 'en' ? '' : '#' + lang), m = (t.sub || '') + ' 🌱 €2';
