@@ -54,10 +54,9 @@ window.renderCup = (D, lang, loc) => {
   for (const g of document.querySelectorAll('[data-goal]')) { const G = Number(g.dataset.goal), p = Math.min(100, s.euros / G * 100);
     g.querySelector('.gamt').textContent = eur(G); g.querySelector('.gbar i').style.width = p + '%';
     g.querySelector('.gnow').textContent = eur(s.euros) + ' · ' + new Intl.NumberFormat(loc, {style: 'percent', maximumFractionDigits: p < 1 ? 4 : 1}).format(p / 100); }
-  const u = 'https://plantaseedling.github.io/?cup=1#' + lang, m = '🏆🌱 Seedling World Cup. ' + t.slogan + ' ' + t.shareT, E = encodeURIComponent;
+  const u = 'https://plantaseedling.github.io/#' + lang, m = '🏆🌱 Seedling World Cup. ' + t.slogan + ' ' + t.shareT, E = encodeURIComponent;
   $('cupWa').href = 'https://wa.me/?text=' + E(m + ' ' + u);
   $('cupFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + E(u);
   $('cupX').href = 'https://x.com/intent/post?text=' + E(m) + '&url=' + E(u);
 };
-if (new URLSearchParams(location.search).has('cup')) addEventListener('load', () => $('cup').scrollIntoView());
 }

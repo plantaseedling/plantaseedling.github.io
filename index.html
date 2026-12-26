@@ -366,7 +366,7 @@ footer a{color:rgba(247,242,228,.85)}
 .cupd{text-align:center;margin:14px 0 26px;font-size:14px}.dark .cupd{color:rgba(247,242,228,.8)}
 .cgrid{align-items:start;display:grid;grid-template-columns:1.15fr 1fr;gap:18px}.cside{display:grid;gap:18px;align-content:start}
 .ccard{background:#fbf8ef;color:#1f3020;border-radius:28px;padding:clamp(18px,2.6vw,28px)}
-.cup h3{font:600 clamp(21px,2.4vw,27px)/1.2 Fraunces,Georgia,serif;margin:0 0 14px}.ccard h3 b{color:#3f6e2c;white-space:nowrap}
+.cup h3,.first h3{font:600 clamp(21px,2.4vw,27px)/1.2 Fraunces,Georgia,serif;margin:0 0 14px}.ccard h3 b{color:#3f6e2c;white-space:nowrap}
 .crank{list-style:none;margin:0;padding:0;max-height:560px;overflow:auto}.crank li{display:grid;grid-template-columns:34px 38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid #e3dcc6}.crank li:first-child{border:0}
 .cpos{font-size:22px;font-weight:600;text-align:center}.cflag{font-size:32px;line-height:1}.cname{font-weight:600;font-size:18px}.crank li>b{font-size:19px;white-space:nowrap}
 .cbar{display:block;height:7px;border-radius:7px;background:#e7e4d2;margin-top:6px;overflow:hidden}.cbar i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#5e9a42,#f2cf6b)}
@@ -387,6 +387,20 @@ footer a{color:rgba(247,242,228,.85)}
 @media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}.crank .copen{display:none}#world text{font-size:15px}}
 @media(max-width:560px){.chead{grid-template-columns:1fr;justify-items:center;text-align:center}.trophy{width:130px}.goals{grid-template-columns:1fr}.cstats div{border-radius:18px;padding:14px 5px}}
 @media(prefers-reduced-motion:reduce){.sprout{animation:none}}
+/* ---------- Back to Nature: vision ---------- */
+.vision{background:linear-gradient(180deg,#0a1a10,var(--forest) 30%,#17301f);color:var(--cream)}
+.vision h2{font-size:clamp(38px,6.6vw,88px);line-height:1;max-width:15ch;margin:0 0 18px}.vision .lead{color:rgba(247,242,228,.85);max-width:50ch;margin:0}
+.vgrid{list-style:none;padding:0;margin:clamp(28px,4.6vw,56px) 0 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.vgrid li{position:relative;overflow:hidden;border-radius:26px;min-height:clamp(330px,36vw,440px);display:flex;align-items:flex-end;grid-column:span 4;isolation:isolate;background:#1b3524}
+.vgrid .v2{grid-column:span 7;min-height:clamp(360px,44vw,540px)}.vgrid .v1{grid-column:span 5}.v2 img{object-position:60% 40%}.vgrid .v6{grid-column:1/-1;min-height:clamp(360px,40vw,500px)}
+.vgrid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.8s var(--ease)}.vgrid li:hover img{transform:scale(1.035)}
+.vgrid li::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(6,18,10,.93),rgba(6,18,10,.68) 32%,rgba(6,18,10,.08) 66%)}
+.vgrid li>div{padding:clamp(18px,2.2vw,30px)}.vgrid h3{font:600 clamp(25px,2.7vw,37px)/1.08 Fraunces,Georgia,serif;margin:0 0 8px;text-wrap:balance}.vgrid p{margin:0;font-size:clamp(16px,1.3vw,18px);line-height:1.45;max-width:42ch}
+.vgrid .vph{font-size:12px;margin-top:12px;color:rgba(247,242,228,.78)}.vph a{color:inherit}.vnote{font-size:14px;color:rgba(247,242,228,.75);margin:18px 0 0}
+.first h2{font-size:clamp(44px,8vw,104px);line-height:1;margin:0 0 22px}.first .eyebrow{color:var(--sun)}
+.ftext{display:grid;grid-template-columns:1fr 1fr;gap:14px clamp(24px,5vw,70px)}.ftext .lead{margin:0;color:rgba(247,242,228,.9)}.fgift{margin:26px 0 0;color:rgba(247,242,228,.85)}.first .cta{margin-top:18px}
+@media(max-width:900px){.vgrid li,.vgrid .v1,.vgrid .v2{grid-column:span 6}.vgrid .v1,.vgrid .v6{grid-column:1/-1}.vgrid .v2{grid-column:1/-1}}
+@media(max-width:620px){.vgrid li,.vgrid .v1,.vgrid .v2,.vgrid .v6{grid-column:1/-1;min-height:min(112vw,440px)}.ftext{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -410,7 +424,7 @@ footer a{color:rgba(247,242,228,.85)}
       <div class="kick" id="day"></div>
       <h1 data-t="h1">A dream, grown by people.</h1>
       <p class="sub" data-t="sub">One planet. Many roots. One shared future.</p>
-      <p class="lead" data-t="lead">Seedling is the beginning of a worldwide movement of small, independent places that restore nature and live simply. Our first is Alma del Puente, a dream for the Sierra del Segura in Spain. With €2 seeds from people all over the world, we want to help it grow in 30 days. An AI helped make the plan, and the public log openly shows who did what.</p>
+      <p class="lead" data-v="lead">For everyone who loves nature, lives off-grid, grows their own food or cares for living soil. Seedling is the beginning of a worldwide movement of small, independent places that restore nature and live simply. Our first project is Alma del Puente, in the Sierra del Segura in Spain.</p>
       <div class="cta">
         <a class="go" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go">Plant a seed · €2</a>
         <a class="ghost" href="#lynx" data-t="meet">Meet the lynx</a>
@@ -432,32 +446,15 @@ footer a{color:rgba(247,242,228,.85)}
 </div>
 <p class="ainote" id="ainote" hidden></p>
 
-<section id="cup" class="dark cup" aria-labelledby="cupH">
- <div class="wrap">
-  <div class="chead"><svg class="trophy" viewBox="0 0 200 230" aria-hidden="true"><g class="sprout"><path d="M100 96C98 74 103 58 100 40" stroke="#86ad52" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M100 44C78 46 60 34 54 12 80 8 98 20 100 44Z" fill="#6aa845"/><path d="M100 42C104 20 122 8 148 14 142 36 124 48 100 42Z" fill="#8cc65c"/></g><path d="M50 98H24c0 38 16 56 42 58M150 98h26c0 38-16 56-42 58" fill="none" stroke="#e0ad3c" stroke-width="11" stroke-linecap="round"/><path d="M46 90h108c0 52-16 84-54 88-38-4-54-36-54-88Z" fill="#f2cf6b"/><path d="M62 98c2 36 10 58 26 68-20-8-32-34-32-68Z" fill="#fbe7a8"/><ellipse cx="100" cy="91" rx="54" ry="10" fill="#6e5037"/><path d="M92 176h16v20H92z" fill="#e0ad3c"/><rect x="66" y="194" width="68" height="14" rx="5" fill="#f2cf6b"/><rect x="54" y="207" width="92" height="17" rx="6" fill="#8a5a36"/></svg><div><p class="csub" data-c="sub">The World Seed Challenge</p><h2 id="cupH" class="notranslate" translate="no">Seedling World Cup</h2><p class="cslogan" data-c="slogan">195 countries. One planet. One seed at a time.</p><p class="lead" data-c="intro"></p></div></div>
-  <dl class="cstats"><div><dd id="cupSeeds"></dd><dt data-c="seeds"></dt></div><div><dd id="cupEuros"></dd><dt data-c="euros"></dt></div><div><dd id="cupCountries"></dd><dt data-c="countries"></dt></div></dl>
-  <p class="small cupd" id="updated"></p>
-  <div class="cgrid">
-   <div class="ccard"><h3 data-c="rankH"></h3><ol id="cupRank" class="crank"></ol></div>
-   <div class="cside">
-    <div class="ccard"><h3><span data-c="tenH"></span> <b id="cupTen"></b></h3><div id="cupPots" class="pots"></div></div>
-    <div class="cshare"><h3 data-c="shareH"></h3><div class="cbtns"><a id="cupWa" class="cb wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a><a id="cupFb" class="cb fb" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a><a id="cupX" class="cb xx" href="https://x.com/" target="_blank" rel="noopener">X</a></div><a class="cpay" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go">Plant a seed · €2</a></div>
-   </div>
-  </div>
-  <div id="map" class="cmap"><h3 data-t="mapH">First seed from every country</h3><p data-t="map">Every dot is a country. Only totals per country are shown, never names or places. A country that is not on the map yet is added with its first seed.</p><div class="map"><svg id="world" viewBox="0 20 720 250" role="img" aria-label="World map: countries with a first seed"></svg></div><p id="firsts"></p></div>
-  <h3 class="cgh" data-c="goalsH"></h3>
-  <ol class="goals"><li data-goal="10000"><div><b class="gamt"></b><span data-c="g1"></span></div><span class="gbar"><i></i></span><small class="gnow"></small></li><li data-goal="225000"><div><b class="gamt"></b><span data-c="g2"></span></div><span class="gbar"><i></i></span><small class="gnow"></small></li><li data-goal="1000000"><div><b class="gamt"></b><span data-c="g3"></span></div><span class="gbar"><i></i></span><small class="gnow"></small></li><li class="later"><div><b data-c="g4"></b><span data-c="g4s"></span></div></li></ol>
-  <p class="crule" data-c="rule"></p>
+<section id="vision" class="vision" aria-labelledby="visH">
+ <div class="wrap"><h2 class="rv" id="visH" data-v="vH">Back to Nature. Forward to a Better Future.</h2><p class="lead rv d1" data-v="vI"></p>
+  <ul class="vgrid"><li class="v1 rv"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Picos_del_Padr%C3%B3n_y_del_Padroncillo_(2355948492).jpg/960px-Picos_del_Padr%C3%B3n_y_del_Padroncillo_(2355948492).jpg" alt="Green mountain slopes and olive trees under a blue sky at the Picos del Padrón"><div><h3 data-v="t1"></h3><p data-v="x1"></p><p class="vph notranslate" translate="no">Gabriel Villena · <a href="https://commons.wikimedia.org/wiki/File:Picos_del_Padr%C3%B3n_y_del_Padroncillo_(2355948492).jpg" rel="noopener">CC BY 2.0</a> · Picos del Padrón, ES</p></div></li><li class="v2 rv"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Lynx_pardinus_-_Christoph_Moning_-_482334959.jpg/960px-Lynx_pardinus_-_Christoph_Moning_-_482334959.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Lynx_pardinus_-_Christoph_Moning_-_482334959.jpg/960px-Lynx_pardinus_-_Christoph_Moning_-_482334959.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Lynx_pardinus_-_Christoph_Moning_-_482334959.jpg/1920px-Lynx_pardinus_-_Christoph_Moning_-_482334959.jpg 1920w" sizes="(max-width:760px) 100vw, 680px" alt="Iberian lynx sitting on a thick branch in the mist"><div><h3 data-v="t2"></h3><p data-v="x2"></p><p class="vph notranslate" translate="no">Christoph Moning · <a href="https://commons.wikimedia.org/wiki/File:Lynx_pardinus_-_Christoph_Moning_-_482334959.jpg" rel="noopener">CC BY 4.0</a> · Jaén, ES</p></div></li><li class="v3 rv"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Cueva_de_los_Chorros-Riopar-DSC_0026.jpg/960px-Cueva_de_los_Chorros-Riopar-DSC_0026.jpg" alt="Water running out of the Cueva de los Chorros, seen from inside the cave"><div><h3 data-v="t3"></h3><p data-v="x3"></p><p class="vph notranslate" translate="no">JABerrocal · <a href="https://commons.wikimedia.org/wiki/File:Cueva_de_los_Chorros-Riopar-DSC_0026.jpg" rel="noopener">CC BY-SA 4.0</a> · Riópar, Albacete, ES</p></div></li><li class="v4 rv"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/J23_251_Olivenplantagen.jpg/960px-J23_251_Olivenplantagen.jpg" alt="Olive groves with a flowering oleander and mountains behind"><div><h3 data-v="t4"></h3><p data-v="x4"></p><p class="vph notranslate" translate="no">Falk2 · <a href="https://commons.wikimedia.org/wiki/File:J23_251_Olivenplantagen.jpg" rel="noopener">CC BY-SA 4.0</a> · Jaén, ES</p></div></li><li class="v5 rv"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Puerta_antigua_en_Letur.jpg/960px-Puerta_antigua_en_Letur.jpg" alt="Old wooden door in a weathered lime wall in Letur"><div><h3 data-v="t5"></h3><p data-v="x5"></p><p class="vph notranslate" translate="no">Hetemacaba · <a href="https://commons.wikimedia.org/wiki/File:Puerta_antigua_en_Letur.jpg" rel="noopener">CC0</a> · Letur, Albacete, ES</p></div></li><li class="v6 rv"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Ayna_Spain_15.JPG/960px-Ayna_Spain_15.JPG" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Ayna_Spain_15.JPG/960px-Ayna_Spain_15.JPG 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Ayna_Spain_15.JPG/1920px-Ayna_Spain_15.JPG 1920w" sizes="(max-width:760px) 100vw, 1160px" alt="Ayna between terraced fields and wooded mountains"><div><h3 data-v="t6"></h3><p data-v="x6"></p><p class="vph notranslate" translate="no">Superchilum · <a href="https://commons.wikimedia.org/wiki/File:Ayna_Spain_15.JPG" rel="noopener">CC BY-SA 4.0</a> · Ayna, Albacete, ES</p></div></li></ul>
+  <p class="vnote" data-v="note"></p>
  </div>
 </section>
 
-
 <div class="many" lang="mul" aria-label="Plant a seed, in many languages"><div class="track" id="track"><span>Plant a seed</span><span lang="es">Planta una semilla</span><span lang="zh">种下一颗种子</span><span lang="hi">एक बीज बोइए</span><span lang="ar" dir="rtl">ازرع بذرة</span><span lang="fr">Plante une graine</span><span lang="pt">Plante uma semente</span><span lang="sw">Panda mbegu</span><span lang="de">Pflanze einen Samen</span><span lang="it">Pianta un seme</span><span lang="nl">Plant een zaadje</span><span lang="ja">種をまこう</span></div></div>
 
-
-<section id="step1" class="possible" data-n>
- <div class="wrap"><span class="eyebrow" style="color:#9fe0d2" data-t="vlE">Step 1 · €10,000</span><h2 class="rv" data-t="vlH">A home in nature, as a first step</h2><p class="lead rv" data-t="vl1">We are a family that has lived in Spain for five years. In the Sierra del Segura we want to buy a house with land, live there and restore the nature around it. Step 1 is €10,000: the deposit for that house. Nothing has been bought yet.</p><p class="lead rv" data-t="vl2">Phase 2 comes later and is separate from this purchase. A little further on there is a village where almost nobody lives anymore. We would like to help bring people back there. The village is not ours, and we first want to talk with the owners and the town hall.</p><p class="fine" data-t="vl3">What you give is a personal gift to our family.</p></div>
-</section>
 
 <!-- nature story: wonder, connection, concern, hope, action. Texts: nature.js -->
 <section id="sierra" class="wild" data-n>
@@ -500,6 +497,16 @@ footer a{color:rgba(247,242,228,.85)}
   <p class="hope rv" data-t="lyQ">And hope matters.</p><p class="lead rv" data-t="ly3">Because every species has a place in the living world. Every habitat has a purpose. And every generation inherits the consequences of the choices made before it. Seedling exists because we believe that the future is still worth protecting.</p>
   <p class="note" data-t="lyNote">The 2025 census includes lynx in parts of Albacete province, such as Campos de Hellín. It does not list the Sierra del Segura, and we do not claim that lynx live there. Seedling does not run a lynx programme and your seed does not pay for one. The lynx is our example of what care can do.</p><p class="ph notranslate" translate="no">Diego Delso · <a href="https://commons.wikimedia.org/wiki/File:Lince_ib%C3%A9rico_(Lynx_pardinus),_Almuradiel,_Ciudad_Real,_Espa%C3%B1a,_2021-12-19,_DD_02.jpg" rel="noopener">CC BY-SA 4.0</a> · Almuradiel, Ciudad Real, ES</p>
  </div></div>
+</section>
+
+<section id="step1" class="dark first" aria-labelledby="almaH">
+ <div class="wrap"><span class="eyebrow" data-v="pE">Our first project</span><h2 class="rv notranslate" translate="no" id="almaH">Alma del Puente</h2>
+  <div class="ftext"><p class="lead rv" data-v="p1"></p><p class="lead rv d1" data-v="p2"></p></div>
+  <h3 class="cgh" data-c="goalsH"></h3>
+  <ol class="goals"><li data-goal="10000"><div><b class="gamt"></b><span data-c="g1"></span></div><span class="gbar"><i></i></span><small class="gnow"></small></li><li data-goal="225000"><div><b class="gamt"></b><span data-c="g2"></span></div><span class="gbar"><i></i></span><small class="gnow"></small></li><li data-goal="1000000"><div><b class="gamt"></b><span data-c="g3"></span></div><span class="gbar"><i></i></span><small class="gnow"></small></li><li class="later"><div><b data-c="g4"></b><span data-c="g4s"></span></div></li></ol>
+  <p class="fgift" data-v="p3"></p>
+  <div class="cta"><a class="go" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go">Plant a seed · €2</a></div>
+ </div>
 </section>
 
 <section id="possible" class="possible" data-n>
@@ -608,6 +615,24 @@ footer a{color:rgba(247,242,228,.85)}
  </div>
 </section>
 
+<section id="cup" class="dark cup" aria-labelledby="cupH">
+ <div class="wrap">
+  <div class="chead"><svg class="trophy" viewBox="0 0 200 230" aria-hidden="true"><g class="sprout"><path d="M100 96C98 74 103 58 100 40" stroke="#86ad52" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M100 44C78 46 60 34 54 12 80 8 98 20 100 44Z" fill="#6aa845"/><path d="M100 42C104 20 122 8 148 14 142 36 124 48 100 42Z" fill="#8cc65c"/></g><path d="M50 98H24c0 38 16 56 42 58M150 98h26c0 38-16 56-42 58" fill="none" stroke="#e0ad3c" stroke-width="11" stroke-linecap="round"/><path d="M46 90h108c0 52-16 84-54 88-38-4-54-36-54-88Z" fill="#f2cf6b"/><path d="M62 98c2 36 10 58 26 68-20-8-32-34-32-68Z" fill="#fbe7a8"/><ellipse cx="100" cy="91" rx="54" ry="10" fill="#6e5037"/><path d="M92 176h16v20H92z" fill="#e0ad3c"/><rect x="66" y="194" width="68" height="14" rx="5" fill="#f2cf6b"/><rect x="54" y="207" width="92" height="17" rx="6" fill="#8a5a36"/></svg><div><p class="csub" data-c="sub">The World Seed Challenge</p><h2 id="cupH" class="notranslate" translate="no">Seedling World Cup</h2><p class="cslogan" data-c="slogan">195 countries. One planet. One seed at a time.</p><p class="lead" data-c="intro"></p></div></div>
+  <dl class="cstats"><div><dd id="cupSeeds"></dd><dt data-c="seeds"></dt></div><div><dd id="cupEuros"></dd><dt data-c="euros"></dt></div><div><dd id="cupCountries"></dd><dt data-c="countries"></dt></div></dl>
+  <p class="small cupd" id="updated"></p>
+  <div class="cgrid">
+   <div class="ccard"><h3 data-c="rankH"></h3><ol id="cupRank" class="crank"></ol></div>
+   <div class="cside">
+    <div class="ccard"><h3><span data-c="tenH"></span> <b id="cupTen"></b></h3><div id="cupPots" class="pots"></div></div>
+    <div class="cshare"><h3 data-c="shareH"></h3><div class="cbtns"><a id="cupWa" class="cb wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a><a id="cupFb" class="cb fb" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a><a id="cupX" class="cb xx" href="https://x.com/" target="_blank" rel="noopener">X</a></div><a class="cpay" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go">Plant a seed · €2</a></div>
+   </div>
+  </div>
+  <div id="map" class="cmap"><h3 data-t="mapH">First seed from every country</h3><p data-t="map">Every dot is a country. Only totals per country are shown, never names or places. A country that is not on the map yet is added with its first seed.</p><div class="map"><svg id="world" viewBox="0 20 720 250" role="img" aria-label="World map: countries with a first seed"></svg></div><p id="firsts"></p></div>
+  <p class="crule" data-c="rule"></p>
+ </div>
+</section>
+
+
 <section id="share" class="share">
  <div class="wrap">
   <h2 class="rv" data-t="shareH">Everyone is invited</h2>
@@ -647,6 +672,7 @@ footer a{color:rgba(247,242,228,.85)}
 
 <script src="data.js"></script>
 <script src="map.js"></script>
+<script src="vision.js"></script>
 <script src="cup.js"></script>
 <script src="i18n.js"></script>
 <script src="nature.js"></script>
@@ -957,6 +983,7 @@ function render() {
   bar.appendChild(fill); $('count').appendChild(bar);
   $('firsts').textContent = t.firsts(on.length);
   $('updated').textContent = D.updated ? t.updated(new Date(D.updated).toLocaleString(loc, {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit', timeZoneName:'short'})) : '';
+  window.renderVision(lang);
   window.renderCup(D, lang, loc);
 }
 { const upd = () => { const t = T[lang] || T.en, u = 'https://plantaseedling.github.io/' + (lang === 'en' ? '' : '#' + lang), m = (t.sub || '') + ' 🌱 €2';
