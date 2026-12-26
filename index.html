@@ -97,6 +97,8 @@ h1{font:600 clamp(44px,8.2vw,104px)/.98 Fraunces,Georgia,serif;letter-spacing:-.
 .glass .kf{margin-top:8px}.proof{margin:12px 0 0;font-size:14px;line-height:1.45;color:rgba(247,242,228,.85)}.proof b{color:var(--cream)}
 .lbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.lbs button{font:600 14px Archivo,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,25,15,.35);color:var(--cream);cursor:pointer}.lbs button[aria-pressed=true]{background:var(--cream);color:#1f3020}
 @media(max-width:700px){.glass .qr{display:none}}
+.film{background:var(--forest);padding:clamp(40px,6vw,80px) 16px}.fbox{position:relative;width:min(100%,400px);margin:0 auto;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);background:#0c1c12}.fbox video{display:block;width:100%;height:auto;aspect-ratio:9/16}
+.fend{position:absolute;inset-inline:0;bottom:0;padding:14px;display:grid;gap:8px;animation:fup .5s var(--ease)}.fend[hidden]{display:none}.fend .go{min-height:52px;font-size:17px}.fend div{display:flex;gap:8px}.fend button{flex:1;min-height:44px;border-radius:999px;border:1px solid rgba(247,242,228,.5);background:rgba(10,25,15,.72);color:var(--cream);font:600 15px Archivo,system-ui,sans-serif;cursor:pointer}.fend #fagain{flex:0 0 52px;font-size:20px}@keyframes fup{from{opacity:0;transform:translateY(16px)}}
 .cue{position:absolute;left:50%;bottom:22px;translate:-50% 0;width:26px;height:42px;border:2px solid rgba(255,255,255,.55);border-radius:14px}
 .cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--cream);animation:cue 1.8s infinite}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
@@ -470,6 +472,11 @@ footer a{color:rgba(247,242,228,.85)}
   <span class="cue" aria-hidden="true"></span>
 </div>
 <p class="ainote" id="ainote" hidden></p>
+
+<section id="film" class="film" aria-label="Seedling film">
+ <div class="fbox"><video id="film1" src="seedling.mp4" poster="film.jpg" width="720" height="1280" playsinline controls preload="none"></video>
+  <div class="fend" id="fend" hidden><a class="go" href="https://buy.stripe.com/8x228t54456C7XbeoY8EM00" rel="noopener" data-t="go">Plant a seed · €2</a><div><button type="button" id="fpass" data-t="passBtn">Pass it on to 3 people</button><button type="button" id="fagain" aria-label="Play again">↻</button></div></div></div>
+</section>
 
 <section id="vision" class="vision" aria-labelledby="visH">
  <div class="wrap"><h2 class="rv" id="visH" data-v="vH">Back to Nature. Forward to a Better Future.</h2><p class="lead rv d1" data-v="vI"></p>
@@ -991,6 +998,10 @@ if (new URLSearchParams(location.search).get('planted') === '1') { $('thanks').h
   for (const n of [2, 3, 4, 5]) add(P[n], '€' + 2 * n, n + ' × 🌱', n + ' seeds, €' + 2 * n);
   add(P.more, '€10+', '🌱🌱🌱', 'Choose your own amount, €10 or more');
   box.hidden = !box.children.length; $('moreHint').hidden = ok(P.more); }
+{ const v = $('film1'), e = $('fend'); // from the end screen on, real buttons lie over the film
+  v.addEventListener('timeupdate', () => { const end = v.currentTime > 22.9; if (e.hidden === end) { e.hidden = !end; v.controls = !end; } });
+  $('fagain').addEventListener('click', () => { v.currentTime = 0; v.play(); });
+  $('fpass').addEventListener('click', () => { $('passBtn').click(); setTimeout(() => { $('fpass').textContent = $('passBtn').textContent; }, 400); }); }
 let on = drawSeedMap($('world'), D.byCountry || {});
 
 function render() {
