@@ -33,7 +33,7 @@ window.cupStand = D => {
   return {rows, seeds: Number(D.seeds) || 0, euros: Number(D.euros) || 0, countries: rows.length};
 };
 window.renderCup = (D, lang, loc) => {
-  const t = Object.fromEntries(K.map((k, i) => [k, (L[lang] || L.en)[i]])), s = window.cupStand(D), num = n => n.toLocaleString(loc);
+  const t = Object.fromEntries(K.map((k, i) => [k, (L[lang] || (window.SEEDLING_CUP || {})[lang] || L.en)[i]])), s = window.cupStand(D), num = n => n.toLocaleString(loc);
   const eur = n => new Intl.NumberFormat(loc, {style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0}).format(n);
   let dn; try { dn = new Intl.DisplayNames([lang, 'en'], {type: 'region'}); } catch (e) {}
   const name = c => { try { return dn.of(c) || c; } catch (e) { return c; } };
