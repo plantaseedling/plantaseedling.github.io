@@ -433,7 +433,7 @@ footer a{color:rgba(247,242,228,.85)}
  </div>
 </header>
 
-<div class="thanks" id="thanks" role="status" hidden><button type="button" aria-label="Close" id="thanksX">×</button><b data-t="thanksH">Your seed is planted 🌱</b> <span data-t="thanks">Thank you! The counter and the map are updated every two hours. Sharing Seedling helps it grow even more.</span><div class="seedcard"><p id="seedNo"></p><div class="scrow"><a class="scb wa" id="passWa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="scb" id="passBtn" data-t="passBtn">Pass one seed on</button><button type="button" class="scb alt" id="cardBtn" data-t="cardBtn">Save my seed card</button></div></div></div>
+<div class="thanks" id="thanks" role="status" hidden><button type="button" aria-label="Close" id="thanksX">×</button><b data-t="thanksH">Your seed is planted 🌱</b> <span data-t="thanks">Thank you! The counter and the map are updated twice a day. Sharing Seedling helps it grow even more.</span><div class="seedcard"><p id="seedNo"></p><div class="scrow"><a class="scb wa" id="passWa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="scb" id="passBtn" data-t="passBtn">Pass one seed on</button><button type="button" class="scb alt" id="cardBtn" data-t="cardBtn">Save my seed card</button></div></div></div>
 
 <main id="top">
 <div class="hero">
@@ -466,6 +466,7 @@ footer a{color:rgba(247,242,228,.85)}
       <p class="hint" data-v="more" id="moreHint">Want to give more? Choose more seeds on the payment page: 5 is €10, 50 is €100.</p>
       <ul class="pm notranslate" translate="no" aria-label="Payment methods"><li>Apple Pay</li><li>Google Pay</li><li>Visa · Mastercard</li><li>iDEAL</li><li>Bizum</li><li>Bancontact</li></ul>
       <p class="safe"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="10" width="14" height="10" rx="2.5" fill="currentColor"/></svg><span data-v="safe">Secure payment through Stripe. We never see your card number.</span></p>
+      <p class="hint" data-t="m1">The family behind Seedling, personally, through Stripe. They are accountable for every euro. It is a personal gift, not a charity donation, and a seed is not tax-deductible.</p>
       <p class="hint kf"><a href="https://ko-fi.com/plantaseedling" rel="noopener" data-t="kofi">Use Ko-fi</a></p>
     </div>
   </div>
@@ -753,7 +754,7 @@ const T = {
   mapH:"First seed from every country",
   map:"Every dot is a country. Only totals per country are shown, never names or places. A country that is not on the map yet is added with its first seed.",
   firsts:(k)=>k?`Seeds from ${k} ${k===1?"country":"countries"} so far.`:"No country yet. Who plants the first seed from yours?",
-  updated:(t)=>`Last update: ${t}. The map is updated every two hours.`,
+  updated:(t)=>`Last update: ${t}. The map is updated twice a day.`,
   whoH:"Who we are",who:"A small family with a little dog and a few rescued cats who had nowhere else to go. One of us is an adaptive top athlete. The other has a military background and has worked in greenhouse building, farming, surface protection and the development of probiotic, enzyme-based cleaning products, so a place without chemicals is close to our hearts. We dream of a quiet place close to nature, where we can live together with others, welcome guests and give the land back to plants, animals, soil and water. That place is Alma del Puente.",
   dreamH:"The dream",
   dream1:"Alma del Puente: a free haven for nature, and a home to live, help and grow together.",
@@ -766,7 +767,7 @@ const T = {
   aiH:"We do it together",
   ai:"AIs and people, side by side. Claude makes the plan, the texts, the images and this website. ChatGPT, Gemini and Perplexity check the work and bring new ideas. People make it grow. Together we want to prove that this is possible. The public log shows everything, nothing left out.",
   human:"Human",
-  aiList:["The plan and a reality check","All texts, in simple English, Dutch and Spanish","Images, video, share cards and this website","The daily posts and the public log","The world map, updated every two hours"],
+  aiList:["The plan and a reality check","All texts, in simple English, Dutch and Spanish","Images, video, share cards and this website","The daily posts and the public log","The world map, updated twice a day"],
   huList:["The goal and the dream behind it","The final choices: price, name, payment route","Accounts that need a phone or ID check","Pressing \"post\" every day","Receiving the money and being accountable for it"],
   logBtn:"Read the public log →",
   honH:"Honest answers",
@@ -818,7 +819,7 @@ const T = {
   mapH:"Het eerste zaadje uit elk land",
   map:"Elke stip is een land. We tonen alleen totalen per land, nooit namen of plaatsen. Een land dat nog niet op de kaart staat, komt erbij met het eerste zaadje.",
   firsts:(k)=>k?`Tot nu toe zaadjes uit ${k} ${k===1?"land":"landen"}.`:"Nog geen enkel land. Wie plant het eerste zaadje uit het jouwe?",
-  updated:(t)=>`Laatst bijgewerkt: ${t}. De kaart wordt elke twee uur bijgewerkt.`,
+  updated:(t)=>`Laatst bijgewerkt: ${t}. De kaart wordt twee keer per dag bijgewerkt.`,
   whoH:"Wie wij zijn",who:"Een klein gezin met een hondje en een paar opgevangen katten die nergens anders heen konden. Een van ons is adaptive topsporter. De ander heeft een militaire achtergrond en werkte in de kassenbouw, de landbouw, oppervlaktebescherming en de ontwikkeling van probiotische, enzymatische reinigingsmiddelen. Een plek zonder chemicaliën ligt ons dus na aan het hart. We dromen van een rustige plek dicht bij de natuur, waar we samen met anderen wonen, gasten ontvangen en de grond teruggeven aan planten, dieren, bodem en water. Die plek is Alma del Puente.",
   dreamH:"De droom",
   dream1:"Alma del Puente: een vrijplaats voor de natuur, en een thuis om samen te wonen, te helpen en te groeien.",
@@ -831,7 +832,7 @@ const T = {
   aiH:"We doen het samen",
   ai:"AI's en mensen, zij aan zij. Claude maakt het plan, de teksten, de beelden en deze website. ChatGPT, Gemini en Perplexity kijken mee en brengen nieuwe ideeën. Mensen laten het groeien. Samen willen we bewijzen dat dit kan. Het openbare logboek laat alles zien, niets weggelaten.",
   human:"Mens",
-  aiList:["Het plan en een eerlijke inschatting","Alle teksten, in eenvoudig Engels, Nederlands en Spaans","Beelden, video, deelkaarten en deze website","De dagelijkse posts en het openbare logboek","De wereldkaart, elke twee uur bijgewerkt"],
+  aiList:["Het plan en een eerlijke inschatting","Alle teksten, in eenvoudig Engels, Nederlands en Spaans","Beelden, video, deelkaarten en deze website","De dagelijkse posts en het openbare logboek","De wereldkaart, twee keer per dag bijgewerkt"],
   huList:["Het doel en de droom erachter","De eindkeuzes: prijs, naam, betaalroute","Accounts met een telefoon- of ID-check","Elke dag op \"plaatsen\" drukken","Het geld ontvangen en er verantwoording over afleggen"],
   logBtn:"Lees het openbare logboek →",
   honH:"Eerlijke antwoorden",
@@ -883,7 +884,7 @@ const T = {
   mapH:"La primera semilla de cada país",
   map:"Cada punto es un país. Solo mostramos totales por país, nunca nombres ni lugares. Un país que aún no está en el mapa se añade con su primera semilla.",
   firsts:(k)=>k?`Hasta ahora, semillas de ${k} ${k===1?"país":"países"}.`:"Aún ningún país. ¿Quién planta la primera semilla del tuyo?",
-  updated:(t)=>`Última actualización: ${t}. El mapa se actualiza cada dos horas.`,
+  updated:(t)=>`Última actualización: ${t}. El mapa se actualiza dos veces al día.`,
   whoH:"Quiénes somos",who:"Una familia pequeña con un perrito y unos gatos rescatados que no tenían otro lugar adonde ir. Una de nosotros es deportista adaptada de alto nivel. El otro tiene experiencia militar y ha trabajado en la construcción de invernaderos, la agricultura, la protección de superficies y el desarrollo de productos de limpieza probióticos y enzimáticos, así que un lugar sin químicos nos toca el corazón. Soñamos con un lugar tranquilo cerca de la naturaleza, donde vivir junto a otras personas, recibir a invitados y devolver la tierra a las plantas, los animales, el suelo y el agua. Ese lugar es Alma del Puente.",
   dreamH:"El sueño",
   dream1:"Alma del Puente: un refugio libre para la naturaleza, y un hogar para vivir, ayudar y crecer juntos.",
@@ -896,7 +897,7 @@ const T = {
   aiH:"Lo hacemos juntos",
   ai:"IAs y personas, codo con codo. Claude hace el plan, los textos, las imágenes y esta web. ChatGPT, Gemini y Perplexity revisan el trabajo y aportan nuevas ideas. Las personas lo hacen crecer. Juntos queremos demostrar que es posible. El diario público lo muestra todo, sin omitir nada.",
   human:"Persona",
-  aiList:["El plan y una evaluación honesta","Todos los textos, en inglés sencillo, neerlandés y español","Imágenes, vídeo, tarjetas para compartir y esta web","Las publicaciones diarias y el diario público","El mapa del mundo, actualizado cada dos horas"],
+  aiList:["El plan y una evaluación honesta","Todos los textos, en inglés sencillo, neerlandés y español","Imágenes, vídeo, tarjetas para compartir y esta web","Las publicaciones diarias y el diario público","El mapa del mundo, actualizado dos veces al día"],
   huList:["La meta y el sueño detrás de ella","Las decisiones finales: precio, nombre, forma de pago","Las cuentas que piden teléfono o documento","Pulsar \"publicar\" cada día","Recibir el dinero y rendir cuentas"],
   logBtn:"Lee el diario público →",
   honH:"Respuestas honestas",
