@@ -21,6 +21,29 @@ tr:["Dünya Tohum Yarışması","195 ülke. Tek gezegen. Her seferinde bir tohum
 id:["Tantangan Benih Dunia","195 negara. Satu planet. Satu benih setiap kali.","Permainan persahabatan antarnegara. Setiap benih yang tercatat bernilai satu poin untuk negara asalnya.","Peringkat negara","benih ditanam","euro tercatat","negara ikut serta","10 negara pertama","Negara mana berikutnya? Negaramu bisa ada di papan.","Tujuan pertumbuhan kami","Langkah pertama: uang muka rumah kami","Fase 1: mengamankan Alma del Puente","Ambisi internasional Seedling yang lebih besar","Fase 2: desa","Proyek terpisah untuk masa depan","Ajak negaramu ikut bermain","Apakah negaramu sudah ada di papan?","Berbagi itu gratis. Memberi €2 sepenuhnya sukarela dan merupakan hadiah pribadi untuk keluarga kami. Tidak ada hadiah dan tidak ada undian. Ini permainan persahabatan, tidak terkait dengan acara olahraga apa pun."],
 sw:["Shindano la Mbegu Duniani","Nchi 195. Sayari moja. Mbegu moja kwa wakati.","Mchezo wa kirafiki kati ya nchi. Kila mbegu iliyosajiliwa ni pointi moja kwa nchi ilikotoka.","Orodha ya nchi","mbegu zimepandwa","euro zimesajiliwa","nchi zinashiriki","Nchi 10 za kwanza","Ni nchi gani itafuata? Yako inaweza kuwa kwenye ubao.","Tunakokua kuelekea","Hatua ya kwanza: malipo ya awali ya nyumba yetu","Awamu ya 1: kuhakikisha Alma del Puente","Lengo kubwa la kimataifa la Seedling","Awamu ya 2: kijiji","Mradi tofauti wa baadaye","Ingiza nchi yako kwenye mchezo","Je, nchi yako iko kwenye ubao?","Kushiriki ni bure. Kutoa €2 ni kwa hiari kabisa na ni zawadi binafsi kwa familia yetu. Hakuna zawadi za kushinda wala bahati nasibu. Huu ni mchezo wa kirafiki, hauhusiani na tukio lolote la michezo."]
 };
+// Second ranking: conversations, separate from money. [title, how we count, legal line]
+const X = {
+en:["Who is talking with us", "People per country who had a real conversation with us and told us which country they live in. No money involved. Totals only, never names.", "Nothing has been bought yet. Your contribution is a personal gift to our family. We are not a registered charity, and gifts are not tax-deductible."],
+nl:["Wie praat er met ons mee", "Mensen per land die echt met ons in gesprek gingen en vertelden in welk land ze wonen. Los van geld. Alleen totalen, nooit namen.", "Er is nog niets gekocht. Je bijdrage is een persoonlijke gift aan ons gezin. Wij zijn geen geregistreerd goed doel en giften zijn niet fiscaal aftrekbaar."],
+es:["Quién conversa con nosotros", "Personas por país que han conversado de verdad con nosotros y nos han dicho en qué país viven. Sin dinero de por medio. Solo totales, nunca nombres.", "Todavía no se ha comprado nada. Tu aportación es un regalo personal a nuestra familia. No somos una entidad benéfica registrada y las donaciones no desgravan."],
+de:["Wer mit uns spricht", "Menschen pro Land, die wirklich mit uns ins Gespräch kamen und uns gesagt haben, in welchem Land sie leben. Ohne Geld. Nur Summen, nie Namen.", "Es wurde noch nichts gekauft. Dein Beitrag ist ein persönliches Geschenk an unsere Familie. Wir sind keine eingetragene gemeinnützige Organisation, und Geschenke sind nicht steuerlich absetzbar."],
+fr:["Qui parle avec nous", "Personnes par pays qui ont vraiment échangé avec nous et nous ont dit dans quel pays elles vivent. Sans argent. Seulement des totaux, jamais de noms.", "Rien n'a encore été acheté. Votre contribution est un cadeau personnel à notre famille. Nous ne sommes pas une association caritative enregistrée et les dons ne sont pas déductibles des impôts."],
+pt:["Quem conversa connosco", "Pessoas por país que tiveram uma conversa real connosco e nos disseram em que país vivem. Sem dinheiro envolvido. Só totais, nunca nomes.", "Ainda não foi comprado nada. A tua contribuição é uma oferta pessoal à nossa família. Não somos uma instituição de caridade registada e as ofertas não são dedutíveis nos impostos."],
+it:["Chi parla con noi", "Persone per paese che hanno avuto una vera conversazione con noi e ci hanno detto in quale paese vivono. Senza denaro. Solo totali, mai nomi.", "Non è stato ancora comprato nulla. Il tuo contributo è un regalo personale alla nostra famiglia. Non siamo un ente benefico registrato e le donazioni non sono deducibili dalle tasse."],
+ar:["من يتحدث معنا", "عدد الأشخاص في كل دولة الذين أجروا معنا محادثة حقيقية وأخبرونا في أي دولة يعيشون. دون أي مال. مجاميع فقط، بلا أسماء.", "لم يُشترَ أي شيء بعد. مساهمتك هدية شخصية لعائلتنا. لسنا جمعية خيرية مسجّلة، والهدايا غير قابلة للخصم الضريبي."],
+hi:["हमसे कौन बात कर रहा है", "हर देश के वे लोग जिन्होंने हमसे सच में बातचीत की और बताया कि वे किस देश में रहते हैं। पैसे से कोई संबंध नहीं। केवल कुल संख्या, नाम कभी नहीं।", "अभी तक कुछ भी खरीदा नहीं गया है। आपका योगदान हमारे परिवार के लिए एक निजी उपहार है। हम पंजीकृत धर्मार्थ संस्था नहीं हैं, और उपहारों पर कर में छूट नहीं मिलती।"],
+bn:["কারা আমাদের সঙ্গে কথা বলছেন", "প্রতিটি দেশের সেই মানুষ, যাঁরা আমাদের সঙ্গে সত্যিকারের আলাপ করেছেন এবং কোন দেশে থাকেন তা জানিয়েছেন। টাকার কোনো সম্পর্ক নেই। শুধু মোট সংখ্যা, কখনও নাম নয়।", "এখনও কিছুই কেনা হয়নি। আপনার অবদান আমাদের পরিবারের জন্য একটি ব্যক্তিগত উপহার। আমরা নিবন্ধিত দাতব্য সংস্থা নই, এবং উপহারে কর ছাড় পাওয়া যায় না।"],
+ur:["ہم سے کون بات کر رہا ہے", "ہر ملک کے وہ لوگ جنہوں نے ہم سے واقعی گفتگو کی اور بتایا کہ وہ کس ملک میں رہتے ہیں۔ پیسے کا کوئی تعلق نہیں۔ صرف کل تعداد، نام کبھی نہیں۔", "ابھی تک کچھ بھی خریدا نہیں گیا۔ آپ کا تعاون ہمارے خاندان کے لیے ایک ذاتی تحفہ ہے۔ ہم رجسٹرڈ خیراتی ادارہ نہیں ہیں، اور تحائف پر ٹیکس میں چھوٹ نہیں ملتی۔"],
+zh:["谁在和我们交流", "每个国家中与我们有过真实交流、并告诉我们居住国家的人数。与金钱无关。只显示总数，绝不显示姓名。", "目前还没有购买任何东西。您的支持是送给我们家庭的个人礼物。我们不是注册慈善机构，赠款不能抵税。"],
+ja:["私たちと話している人たち", "実際に私たちと会話をし、住んでいる国を教えてくれた人の国別の人数です。お金とは関係ありません。合計のみで、名前は載せません。", "まだ何も購入していません。ご支援は私たち家族への個人的な贈り物です。私たちは登録された慈善団体ではなく、贈り物は税控除の対象になりません。"],
+ko:["우리와 대화하는 사람들", "우리와 실제로 대화를 나누고 사는 나라를 알려 준 사람의 나라별 수입니다. 돈과는 관계없습니다. 합계만 표시하고 이름은 절대 표시하지 않습니다.", "아직 아무것도 구입하지 않았습니다. 여러분의 기여는 우리 가족에게 주는 개인적인 선물입니다. 우리는 등록된 자선단체가 아니며, 선물은 세금 공제 대상이 아닙니다."],
+ru:["Кто с нами общается", "Люди по странам, которые по-настоящему поговорили с нами и сказали, в какой стране живут. Без денег. Только итоги, никаких имён.", "Пока ничего не куплено. Ваш вклад — личный подарок нашей семье. Мы не являемся зарегистрированной благотворительной организацией, и подарки не дают налогового вычета."],
+tr:["Bizimle kim konuşuyor", "Bizimle gerçekten sohbet eden ve hangi ülkede yaşadığını söyleyen kişilerin ülkelere göre sayısı. Parayla ilgisi yok. Yalnızca toplamlar, asla isim yok.", "Henüz hiçbir şey satın alınmadı. Katkınız ailemize kişisel bir hediyedir. Kayıtlı bir hayır kurumu değiliz ve hediyeler vergiden düşülemez."],
+id:["Siapa yang berbincang dengan kami", "Orang per negara yang benar-benar berbincang dengan kami dan memberi tahu negara tempat tinggalnya. Tidak terkait uang. Hanya total, tidak pernah nama.", "Belum ada yang dibeli. Kontribusimu adalah hadiah pribadi untuk keluarga kami. Kami bukan lembaga amal terdaftar, dan hadiah tidak dapat mengurangi pajak."],
+sw:["Nani anazungumza nasi", "Watu kwa kila nchi waliozungumza nasi kwa kweli na kutuambia wanaishi nchi gani. Hakuna fedha. Jumla tu, kamwe si majina.", "Hakuna kilichonunuliwa bado. Mchango wako ni zawadi binafsi kwa familia yetu. Sisi si shirika la hisani lililosajiliwa, na zawadi hazipunguzi kodi."],
+pl:["Kto z nami rozmawia", "Osoby z każdego kraju, które naprawdę z nami rozmawiały i powiedziały nam, w jakim kraju mieszkają. Bez pieniędzy. Tylko sumy, nigdy nazwiska.", "Nic jeszcze nie zostało kupione. Twój wkład to osobisty prezent dla naszej rodziny. Nie jesteśmy zarejestrowaną organizacją charytatywną, a darowizn nie można odliczyć od podatku."],
+uk:["Хто з нами спілкується", "Люди з кожної країни, які справді поспілкувалися з нами й сказали, у якій країні живуть. Без грошей. Лише підсумки, жодних імен.", "Поки що нічого не куплено. Ваш внесок — особистий подарунок нашій родині. Ми не є зареєстрованою благодійною організацією, і подарунки не дають податкової знижки."]
+};
 const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const flag = c => String.fromCodePoint(...[...c].map(x => 127397 + x.charCodeAt(0)));
@@ -31,6 +54,19 @@ window.cupStand = D => {
     .sort((a, b) => b.n - a.n || a.c.localeCompare(b.c));
   rows.forEach((r, i) => { r.pos = i && rows[i - 1].n === r.n ? rows[i - 1].pos : i + 1; });
   return {rows, seeds: Number(D.seeds) || 0, euros: Number(D.euros) || 0, countries: rows.length};
+};
+// Conversations per country (D.talks) in their own card, plus the legal line by the pay buttons.
+const talk = (x, next, D, name, num) => {
+  let card = $('cupTalk');
+  if (!card) { card = el('div', 'ccard'); card.id = 'cupTalk'; card.style.marginTop = '18px'; const ol = el('ol', 'crank'), how = el('p', 'small'); how.style.cssText = 'margin:0 0 8px;color:#5f5a47'; card.append(el('h3'), how, ol); document.querySelector('#cup .cgrid').after(card);
+    const r = document.querySelector('#cup .crule'); if (r) r.after(el('p', 'crule cuplegal'));
+    const m = document.querySelector('.hero .hint[data-t="m1"]') || document.querySelector('.hint[data-t="m1"]'); if (m) m.before(el('p', 'hint cuplegal')); }
+  card.children[0].textContent = x[0]; card.children[1].textContent = x[1];
+  for (const e of document.querySelectorAll('.cuplegal')) e.textContent = x[2];
+  const rows = window.cupStand({byCountry: D.talks}).rows, ol = card.children[2], max = rows.length ? rows[0].n : 1; ol.textContent = '';
+  for (const r of rows) { const li = el('li'), bar = el('i'), b = el('span', 'cbar'), nm = el('span', 'cname', name(r.c)); bar.style.width = Math.max(6, r.n / max * 100) + '%'; b.append(bar); nm.append(b);
+    li.append(el('span', 'cpos', num(r.pos)), el('span', 'cflag', flag(r.c)), nm, el('b', '', num(r.n) + ' 💬')); ol.append(li); }
+  const nx = el('li', 'cnext'); nx.append(el('span', 'cpos', '?'), el('span', 'cflag', '🏳️'), el('span', 'cname', next)); ol.append(nx);
 };
 window.renderCup = (D, lang, loc) => {
   const t = Object.fromEntries(K.map((k, i) => [k, (L[lang] || (window.SEEDLING_CUP || {})[lang] || L.en)[i]])), s = window.cupStand(D), num = n => n.toLocaleString(loc);
@@ -46,6 +82,7 @@ window.renderCup = (D, lang, loc) => {
   const nx = el('li', 'cnext'); nx.append(el('span', 'cpos', '?'), el('span', 'cflag', '🏳️'), el('span', 'cname', t.next)); ol.append(nx);
   // open places on the board (clearly empty, no made-up countries)
   for (let i = s.rows.length + 1; i < 5; i++) { const o = el('li', 'copen'); o.setAttribute('aria-hidden', 'true'); const nm = el('span', 'cname'); nm.append(el('span', 'cbar')); o.append(el('span', 'cpos', num(i + 1)), el('span', 'cflag', '🏳️'), nm); ol.append(o); }
+  talk(X[lang] || X.en, t.next, D, name, num);
   const k = Math.min(10, s.countries); $('cupTen').textContent = num(k) + ' / ' + num(10);
   const pots = $('cupPots'); pots.textContent = '';
   const first = [...s.rows].slice(0, 10);
